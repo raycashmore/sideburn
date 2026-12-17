@@ -17,10 +17,13 @@ opener=$!
 tail -f "$log" &
 tailer=$!
 trap 'kill $tailer 2>/dev/null || true' EXIT
-trap 'pid=$(awk "/^STARTING: pid/ {print \$3 + 0}" "$log"); [[ -n "$pid" ]] && kill -TERM $pid' INT TERM
+trap 'pid=$(awk "/^STARTING: pid/ {print \$3 + 0}" "$log"); [[ -n "$pid" ]] && kill -TERM $pid' INT TERM HUP
 
 while kill -0 $opener 2>/dev/null; do wait $opener || true; done
 sleep 0.3
-grep -q '^SAVED' "$log" || exit 1
-! grep -q '^FAILED' "$log"
+if ! grep -q '^SAVED' "$log"; then
+  echo "The recorder stopped before finishing. Anything it captured is in $output" >&2
+  exit 1
+fi
 echo "$output"
+if grep -q '^FAILED' "$log"; then exit 1; fi

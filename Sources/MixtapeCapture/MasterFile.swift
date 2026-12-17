@@ -22,17 +22,6 @@ final class MasterFile {
             "create \(url.lastPathComponent)")
     }
 
-    /// Audio arriving at another sample rate is converted to the master's rate.
-    func accept(_ format: AudioStreamBasicDescription) throws {
-        guard let file else { return }
-        var format = format
-        try check(
-            ExtAudioFileSetProperty(
-                file, kExtAudioFileProperty_ClientDataFormat,
-                UInt32(MemoryLayout<AudioStreamBasicDescription>.size), &format),
-            "match the audio format")
-    }
-
     func write(_ samples: UnsafeMutableBufferPointer<Float>) throws {
         guard let file else { return }
         let channels = StereoRing.channels

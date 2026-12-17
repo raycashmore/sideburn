@@ -37,15 +37,6 @@ final class Take: @unchecked Sendable {
         self.timer = timer
     }
 
-    /// Call only while no tap is delivering audio.
-    func beginStream(_ format: AudioStreamBasicDescription) throws {
-        try queue.sync {
-            try save()
-            expectedSampleTime = nil
-            try master.accept(format)
-        }
-    }
-
     /// Real-time thread: no locks, allocation or file access.
     func receive(_ input: UnsafePointer<AudioBufferList>, at time: AudioTimeStamp) {
         let buffer = input.pointee.mBuffers
@@ -62,6 +53,11 @@ final class Take: @unchecked Sendable {
         if missing > 0 { droppedFrames.add(missing, ordering: .relaxed) }
     }
 
+    func secondsSaved() -> Double {
+        queue.sync { Double(master.framesWritten) / master.sampleRate }
+    }
+
+    /// The loudest sample since the last call.
     func takeRecentPeak() -> Float {
         queue.sync {
             defer { recentPeak = 0 }

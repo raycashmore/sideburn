@@ -13,7 +13,10 @@ let arguments = CommandLine.arguments.dropFirst()
 guard let path = arguments.first else {
     fail("usage: MixtapeRecorder <output.caf> [seconds]")
 }
-let seconds = arguments.dropFirst().first.flatMap(Double.init)
+let seconds = arguments.dropFirst().first.map { text in
+    guard let seconds = Double(text), seconds > 0 else { fail("\(text) is not a number of seconds") }
+    return seconds
+}
 
 @Sendable func finish(_ recorder: Recorder, after failure: Error? = nil) -> Never {
     do {

@@ -3,12 +3,17 @@ import Foundation
 
 /// What the Mac is playing through, and which apps are playing.
 enum AudioSystem {
-    static func defaultOutputName() throws -> String {
+    static func outputDevice() throws -> (id: AudioObjectID, name: String) {
         let device = try AudioObjectID.system.read(
             kAudioHardwarePropertyDefaultOutputDevice,
             initial: AudioObjectID(kAudioObjectUnknown),
             action: "find the current output device")
-        return device.readString(kAudioObjectPropertyName) ?? "unknown device"
+        return (device, device.readString(kAudioObjectPropertyName) ?? "unknown device")
+    }
+
+    static func sampleRate(of device: AudioObjectID) throws -> Double {
+        try device.read(
+            kAudioDevicePropertyNominalSampleRate, initial: Double(0), action: "read the output sample rate")
     }
 
     static func appsPlayingAudio() -> [String] {
