@@ -1,0 +1,10 @@
+.build/
+build/
+recordings/
+.DS_Store
+*.caf
+*.wav
+*.aiff
+*.aif
+*.m4a
+*.mp3
