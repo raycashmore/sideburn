@@ -1,11 +1,14 @@
-# Mixtape
+# Sideburn
 
 Record a mix together from whatever the Mac is playing, then burn it to an audio CD.
 
-- The spec, task cards and session handoff live in the "Mixtape" page in Ray's
-  personal Notion. Pick the lowest numbered Ready card, record its Result there,
-  and refresh the handoff at the end of a session.
+- Use Notion → Projects → Sideburn for the spec and project decisions.
+  Resume Active, Waiting or Review before taking the lowest Ready rank.
+  Update the issue’s State, Next action, handoff and evidence at session end.
 - Capture system output only. Never open the microphone.
+- Offer playback only when recording has stopped. The tap would record it.
 - The master recording is lossless and never edited in place.
 - Recordings stay on this Mac. Never commit audio.
 - Native Core Audio taps only; do not install an audio driver.
+- This repo is public. Keep family details and private Notion content out of it.
+- For UI work, start with `Design/Sideburn/AGENTS.md`.

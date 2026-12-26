@@ -1,0 +1,1851 @@
+import "blocks/AquaParts.elyx" as parts
+import "resources/assets/stop.svg" as stopIcon
+import "resources/assets/marker.svg" as markerIcon
+import "resources/assets/pause.svg" as pauseIcon
+import "resources/assets/brushed.svg" as brushedTexture
+import "resources/assets/level-metal-left.svg" as leftMeter
+import "resources/assets/level-metal-right.svg" as rightMeter
+
+MetalNowRecording = frame {
+  doc: "Recording together. The disc sits in a machined well and fills outward, one ring per track. Blue is only ever the next step.",
+  left: 0px,
+  top: 0px,
+  width: 840px,
+  height: 540px,
+  fill: {
+    linear-gradient: {
+      angle: 165deg,
+      stops: [
+        stop(0%, rgb(95.6863%, 96.0784%, 96.4706%)),
+        stop(25%, rgb(87.451%, 88.2353%, 89.4118%)),
+        stop(50%, rgb(81.1765%, 82.3529%, 83.9216%)),
+        stop(75%, rgb(86.2745%, 87.0588%, 88.2353%)),
+        stop(100%, rgb(76.4706%, 77.6471%, 79.6078%))
+      ]
+    }
+  },
+  border: {color: rgb(100%, 100%, 100%, 81.5686%), width: 1.5px},
+  shadow: {
+    drop-shadow: {
+      color: rgb(0%, 0%, 0%, 21.9608%),
+      offset: point(0px, 10px),
+      blur-radius: 28px
+    }
+  },
+  corner-radius: 18px,
+  overflow: .clip,
+  children: [
+    grain,
+    lights,
+    windowTitle,
+    discWell,
+    lcd,
+    newTrack,
+    stop,
+    pause,
+    remaining,
+    microphone
+  ],
+
+  grain = asset {
+    left: 0px,
+    top: 0px,
+    width: 840px,
+    height: 540px,
+    opacity: 0.3,
+    contents: brushedTexture
+  }
+
+  lights = frame : parts.TrafficLights {
+    left: 18px,
+    top: 16px
+  }
+
+  windowTitle = text {
+    left: 0px,
+    top: 14px,
+    width: 840px,
+    fill: rgb(8.6275%, 12.549%, 16.4706%),
+    contents: "Mixtape",
+    font-size: 13,
+    font-family: "Lucida Grande",
+    font-style: "Bold",
+    align: .center
+  }
+
+  discWell = frame {
+    left: 32px,
+    top: 56px,
+    width: 420px,
+    height: 420px,
+    fill: {
+      angular-gradient: {
+        at: point(50%, 50%),
+        angle: 20deg,
+        stops: [
+          stop(0%, rgb(64.3137%, 66.2745%, 69.0196%)),
+          stop(12.5%, rgb(89.4118%, 90.1961%, 91.3726%)),
+          stop(25%, rgb(60.3922%, 62.7451%, 65.8824%)),
+          stop(37.5%, rgb(83.1373%, 84.3137%, 85.8824%)),
+          stop(50%, rgb(64.3137%, 66.2745%, 69.0196%)),
+          stop(62.5%, rgb(92.549%, 93.3333%, 94.1176%)),
+          stop(75%, rgb(60.7843%, 63.1373%, 66.2745%)),
+          stop(87.5%, rgb(85.098%, 86.2745%, 87.8431%)),
+          stop(100%, rgb(64.3137%, 66.2745%, 69.0196%))
+        ]
+      }
+    },
+    border: rgb(49.8039%, 52.549%, 55.6863%),
+    shadow: [
+      {
+        inner-shadow: {
+          color: rgb(0%, 0%, 0%, 41.9608%),
+          offset: point(0px, 4px),
+          blur-radius: 10px
+        }
+      },
+      {
+        drop-shadow: {
+          color: .white,
+          offset: point(0px, 1.5px),
+          blur-radius: 0px
+        }
+      }
+    ],
+    corner-radius: 210px,
+    children: cd,
+
+    cd = frame {
+      left: 18px,
+      top: 18px,
+      width: 384px,
+      height: 384px,
+      shadow: {
+        drop-shadow: {
+          color: rgb(6.2745%, 15.6863%, 28.6275%, 31.3726%),
+          offset: point(0px, 7.68px),
+          blur-radius: 23.04px
+        }
+      },
+      corner-radius: 192px,
+      children: [
+        rim,
+        foil,
+        track6,
+        track5,
+        track4,
+        track3,
+        track2,
+        track1,
+        clamp,
+        hub,
+        ring,
+        hole
+      ],
+
+      rim = frame {
+        left: 0px,
+        top: 0px,
+        width: 384px,
+        height: 384px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, .white),
+              stop(25%, rgb(90.1961%, 92.1569%, 94.902%)),
+              stop(50%, rgb(63.1373%, 69.8039%, 78.8235%)),
+              stop(75%, rgb(77.6471%, 83.1373%, 90.5882%)),
+              stop(100%, rgb(96.8627%, 98.4314%, 100%))
+            ]
+          }
+        },
+        border: {color: rgb(6.2745%, 15.6863%, 28.6275%), width: 2px},
+        corner-radius: 192px
+      }
+
+      foil = frame {
+        left: 6.4px,
+        top: 6.4px,
+        width: 371.2px,
+        height: 371.2px,
+        fill: {
+          angular-gradient: {
+            at: point(50%, 50%),
+            angle: 25deg,
+            stops: [
+              stop(0%, rgb(53.7255%, 59.6078%, 72.9412%)),
+              stop(7.6923%, .white),
+              stop(15.3846%, rgb(65.8824%, 80%, 100%)),
+              stop(23.0769%, rgb(49.8039%, 94.902%, 92.549%)),
+              stop(30.7692%, rgb(100%, 96.0784%, 65.8824%)),
+              stop(38.4615%, rgb(98.8235%, 73.3333%, 91.7647%)),
+              stop(46.1538%, rgb(58.0392%, 59.6078%, 80.3922%)),
+              stop(53.8462%, rgb(85.098%, 88.6274%, 93.3333%)),
+              stop(61.5385%, .white),
+              stop(69.2308%, rgb(61.1765%, 68.6275%, 78.4314%)),
+              stop(76.9231%, rgb(47.451%, 54.1176%, 75.2941%)),
+              stop(84.6154%, rgb(71.7647%, 96.4706%, 100%)),
+              stop(92.3077%, .white),
+              stop(100%, rgb(53.7255%, 59.6078%, 72.9412%))
+            ]
+          }
+        },
+        corner-radius: 185.6px
+      }
+
+      track6 = frame {
+        left: 75.51px,
+        top: 75.51px,
+        width: 232.98px,
+        height: 232.98px,
+        fill: rgb(88.6274%, 21.1765%, 11.3725%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 116.49px
+      }
+
+      track5 = frame {
+        left: 78.88px,
+        top: 78.88px,
+        width: 226.23px,
+        height: 226.23px,
+        fill: rgb(15.2941%, 29.0196%, 57.2549%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 113.12px
+      }
+
+      track4 = frame {
+        left: 85.92px,
+        top: 85.92px,
+        width: 212.16px,
+        height: 212.16px,
+        fill: rgb(100%, 100%, 100%, 0%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 106.08px
+      }
+
+      track3 = frame {
+        left: 93.67px,
+        top: 93.67px,
+        width: 196.66px,
+        height: 196.66px,
+        fill: rgb(100%, 100%, 100%, 0%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 98.33px
+      }
+
+      track2 = frame {
+        left: 101.05px,
+        top: 101.05px,
+        width: 181.9px,
+        height: 181.9px,
+        fill: rgb(100%, 100%, 100%, 0%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 90.95px
+      }
+
+      track1 = frame {
+        left: 109.71px,
+        top: 109.71px,
+        width: 164.58px,
+        height: 164.58px,
+        fill: rgb(100%, 100%, 100%, 0%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 82.29px
+      }
+
+      clamp = frame {
+        left: 118.4px,
+        top: 118.4px,
+        width: 147.2px,
+        height: 147.2px,
+        fill: rgb(51.3726%, 56.4706%, 64.7059%),
+        corner-radius: 73.6px
+      }
+
+      hub = frame {
+        left: 126.4px,
+        top: 126.4px,
+        width: 131.2px,
+        height: 131.2px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, .white),
+              stop(25%, rgb(90.1961%, 92.1569%, 94.902%)),
+              stop(50%, rgb(63.1373%, 69.8039%, 78.8235%)),
+              stop(75%, rgb(77.6471%, 83.1373%, 90.5882%)),
+              stop(100%, rgb(96.8627%, 98.4314%, 100%))
+            ]
+          }
+        },
+        corner-radius: 65.6px
+      }
+
+      ring = frame {
+        left: 150.4px,
+        top: 150.4px,
+        width: 83.2px,
+        height: 83.2px,
+        fill: rgb(47.0588%, 52.549%, 63.5294%),
+        corner-radius: 41.6px
+      }
+
+      hole = frame {
+        left: 168px,
+        top: 168px,
+        width: 48px,
+        height: 48px,
+        fill: rgb(93.7255%, 95.2941%, 97.6471%),
+        corner-radius: 24px
+      }
+    }
+  }
+
+  lcd = frame {
+    left: 484px,
+    top: 56px,
+    width: 324px,
+    height: 200px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, rgb(76.4706%, 81.1765%, 65.8824%)),
+          stop(50%, rgb(84.7059%, 88.2353%, 74.1176%)),
+          stop(100%, rgb(90.5882%, 92.9412%, 80%))
+        ]
+      }
+    },
+    border: {color: rgb(34.902%, 38.8235%, 30.9804%), width: 1.5px},
+    shadow: [
+      {
+        inner-shadow: {
+          color: rgb(0%, 0%, 0%, 31.3726%),
+          offset: point(0px, 3px),
+          blur-radius: 8px
+        }
+      },
+      {
+        drop-shadow: {
+          color: .white,
+          offset: point(0px, 1.5px),
+          blur-radius: 0px
+        }
+      }
+    ],
+    corner-radius: 12px,
+    children: [
+      recordLight,
+      status,
+      trackTime,
+      leftLabel,
+      leftLevel,
+      rightLabel,
+      rightLevel
+    ],
+
+    recordLight = frame {
+      left: 22px,
+      top: 24px,
+      width: 12px,
+      height: 12px,
+      fill: rgb(75.2941%, 12.549%, 4.7059%),
+      corner-radius: 6px
+    }
+
+    status = text {
+      left: 42px,
+      top: 19px,
+      fill: rgb(13.7255%, 18.8235%, 10.1961%),
+      contents: "Recording track 6",
+      font-size: 15,
+      font-family: "Lucida Grande",
+      font-style: "Bold"
+    }
+
+    trackTime = text {
+      left: 18px,
+      top: 42px,
+      fill: rgb(13.7255%, 18.8235%, 10.1961%),
+      contents: "2:08",
+      font-size: 76,
+      font-family: "Lucida Grande",
+      font-style: "Bold",
+      letter-spacing: -2%
+    }
+
+    leftLabel = text {
+      left: 22px,
+      top: 150px,
+      fill: rgb(25.4902%, 29.8039%, 17.2549%),
+      contents: "L",
+      font-size: 11,
+      font-family: "Lucida Grande",
+      font-style: "Bold"
+    }
+
+    leftLevel = asset {
+      left: 42px,
+      top: 152px,
+      width: 260px,
+      height: 9px,
+      contents: leftMeter,
+      sizing: .stretch
+    }
+
+    rightLabel = text {
+      left: 22px,
+      top: 170px,
+      fill: rgb(25.4902%, 29.8039%, 17.2549%),
+      contents: "R",
+      font-size: 11,
+      font-family: "Lucida Grande",
+      font-style: "Bold"
+    }
+
+    rightLevel = asset {
+      left: 42px,
+      top: 172px,
+      width: 260px,
+      height: 9px,
+      contents: rightMeter,
+      sizing: .stretch
+    }
+  }
+
+  newTrack = frame {
+    left: 484px,
+    top: 280px,
+    width: 324px,
+    height: 92px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, rgb(43.5294%, 70.5882%, 100%)),
+          stop(25%, rgb(16.8627%, 49.0196%, 94.902%)),
+          stop(50%, rgb(3.9216%, 35.6863%, 87.8431%)),
+          stop(75%, rgb(3.9216%, 40%, 91.7647%)),
+          stop(100%, rgb(24.7059%, 65.098%, 100%))
+        ]
+      }
+    },
+    border: rgb(4.3137%, 29.0196%, 65.098%),
+    shadow: {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 21.9608%),
+        offset: point(0px, 2px),
+        blur-radius: 4px
+      }
+    },
+    corner-radius: 16px,
+    children: [sheen, glyph, label],
+
+    sheen = frame {
+      left: 1.5px,
+      top: 1.5px,
+      width: 321px,
+      height: 40.48px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(100%, 100%, 100%, 65.8824%)),
+            stop(100%, rgb(100%, 100%, 100%, 6.2745%))
+          ]
+        }
+      },
+      corner-radius: 15px
+    }
+
+    glyph = asset {
+      left: 81.62px,
+      top: 32px,
+      width: 28px,
+      height: 28px,
+      fill: .white,
+      contents: markerIcon
+    }
+
+    label = text {
+      left: 119.62px,
+      top: 32.36px,
+      fill: .white,
+      contents: "New Track",
+      font-size: 22,
+      font-family: "Lucida Grande",
+      font-style: "Bold"
+    }
+  }
+
+  stop = frame {
+    left: 484px,
+    top: 392px,
+    width: 156px,
+    height: 60px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, .white),
+          stop(50%, rgb(92.549%, 93.3333%, 94.1176%)),
+          stop(100%, rgb(82.7451%, 83.9216%, 85.4902%))
+        ]
+      }
+    },
+    border: rgb(52.549%, 55.2941%, 58.4314%),
+    shadow: {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 21.9608%),
+        offset: point(0px, 2px),
+        blur-radius: 4px
+      }
+    },
+    corner-radius: 12px,
+    children: [glyph, label],
+
+    glyph = asset {
+      left: 45.64px,
+      top: 20px,
+      width: 20px,
+      height: 20px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: stopIcon
+    }
+
+    label = text {
+      left: 75.64px,
+      top: 21.32px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: "Stop",
+      font-size: 14,
+      font-family: "Lucida Grande",
+      font-style: "Bold"
+    }
+  }
+
+  pause = frame {
+    left: 652px,
+    top: 392px,
+    width: 156px,
+    height: 60px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, .white),
+          stop(50%, rgb(92.549%, 93.3333%, 94.1176%)),
+          stop(100%, rgb(82.7451%, 83.9216%, 85.4902%))
+        ]
+      }
+    },
+    border: rgb(52.549%, 55.2941%, 58.4314%),
+    shadow: {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 21.9608%),
+        offset: point(0px, 2px),
+        blur-radius: 4px
+      }
+    },
+    corner-radius: 12px,
+    children: [glyph, label],
+
+    glyph = asset {
+      left: 41.3px,
+      top: 20px,
+      width: 20px,
+      height: 20px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: pauseIcon
+    }
+
+    label = text {
+      left: 71.3px,
+      top: 21.32px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: "Pause",
+      font-size: 14,
+      font-family: "Lucida Grande",
+      font-style: "Bold"
+    }
+  }
+
+  remaining = text {
+    left: 32px,
+    top: 492px,
+    width: 420px,
+    fill: rgb(8.6275%, 12.549%, 16.4706%),
+    contents: "57:32 left on the disc",
+    font-size: 14,
+    font-family: "Lucida Grande",
+    font-style: "Bold",
+    align: .center
+  }
+
+  microphone = text {
+    left: 484px,
+    top: 492px,
+    width: 324px,
+    fill: rgb(27.451%, 31.3726%, 35.2941%),
+    contents: "Microphone off",
+    font-size: 13,
+    font-family: "Lucida Grande",
+    font-style: "Regular",
+    align: .center
+  }
+}
+
+MetalNowReady = frame {
+  doc: "Ready to burn. Same machine, same positions: the disc never moves, and Burn CD takes over the blue.",
+  left: 1160px,
+  top: 0px,
+  width: 840px,
+  height: 540px,
+  fill: {
+    linear-gradient: {
+      angle: 165deg,
+      stops: [
+        stop(0%, rgb(95.6863%, 96.0784%, 96.4706%)),
+        stop(25%, rgb(87.451%, 88.2353%, 89.4118%)),
+        stop(50%, rgb(81.1765%, 82.3529%, 83.9216%)),
+        stop(75%, rgb(86.2745%, 87.0588%, 88.2353%)),
+        stop(100%, rgb(76.4706%, 77.6471%, 79.6078%))
+      ]
+    }
+  },
+  border: {color: rgb(100%, 100%, 100%, 81.5686%), width: 1.5px},
+  shadow: {
+    drop-shadow: {
+      color: rgb(0%, 0%, 0%, 21.9608%),
+      offset: point(0px, 10px),
+      blur-radius: 28px
+    }
+  },
+  corner-radius: 18px,
+  overflow: .clip,
+  children: [
+    grain,
+    lights,
+    windowTitle,
+    discWell,
+    lcd,
+    tracks,
+    editMix,
+    burn,
+    remaining,
+    warning
+  ],
+
+  grain = asset {
+    left: 0px,
+    top: 0px,
+    width: 840px,
+    height: 540px,
+    opacity: 0.3,
+    contents: brushedTexture
+  }
+
+  lights = frame : parts.TrafficLights {
+    left: 18px,
+    top: 16px
+  }
+
+  windowTitle = text {
+    left: 0px,
+    top: 14px,
+    width: 840px,
+    fill: rgb(8.6275%, 12.549%, 16.4706%),
+    contents: "Summer Signal",
+    font-size: 13,
+    font-family: "Lucida Grande",
+    font-style: "Bold",
+    align: .center
+  }
+
+  discWell = frame {
+    left: 32px,
+    top: 56px,
+    width: 420px,
+    height: 420px,
+    fill: {
+      angular-gradient: {
+        at: point(50%, 50%),
+        angle: 20deg,
+        stops: [
+          stop(0%, rgb(64.3137%, 66.2745%, 69.0196%)),
+          stop(12.5%, rgb(89.4118%, 90.1961%, 91.3726%)),
+          stop(25%, rgb(60.3922%, 62.7451%, 65.8824%)),
+          stop(37.5%, rgb(83.1373%, 84.3137%, 85.8824%)),
+          stop(50%, rgb(64.3137%, 66.2745%, 69.0196%)),
+          stop(62.5%, rgb(92.549%, 93.3333%, 94.1176%)),
+          stop(75%, rgb(60.7843%, 63.1373%, 66.2745%)),
+          stop(87.5%, rgb(85.098%, 86.2745%, 87.8431%)),
+          stop(100%, rgb(64.3137%, 66.2745%, 69.0196%))
+        ]
+      }
+    },
+    border: rgb(49.8039%, 52.549%, 55.6863%),
+    shadow: [
+      {
+        inner-shadow: {
+          color: rgb(0%, 0%, 0%, 41.9608%),
+          offset: point(0px, 4px),
+          blur-radius: 10px
+        }
+      },
+      {
+        drop-shadow: {
+          color: .white,
+          offset: point(0px, 1.5px),
+          blur-radius: 0px
+        }
+      }
+    ],
+    corner-radius: 210px,
+    children: cd,
+
+    cd = frame {
+      left: 18px,
+      top: 18px,
+      width: 384px,
+      height: 384px,
+      shadow: {
+        drop-shadow: {
+          color: rgb(6.2745%, 15.6863%, 28.6275%, 31.3726%),
+          offset: point(0px, 7.68px),
+          blur-radius: 23.04px
+        }
+      },
+      corner-radius: 192px,
+      children: [
+        rim,
+        foil,
+        track6,
+        track5,
+        track4,
+        track3,
+        track2,
+        track1,
+        clamp,
+        hub,
+        ring,
+        hole
+      ],
+
+      rim = frame {
+        left: 0px,
+        top: 0px,
+        width: 384px,
+        height: 384px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, .white),
+              stop(25%, rgb(90.1961%, 92.1569%, 94.902%)),
+              stop(50%, rgb(63.1373%, 69.8039%, 78.8235%)),
+              stop(75%, rgb(77.6471%, 83.1373%, 90.5882%)),
+              stop(100%, rgb(96.8627%, 98.4314%, 100%))
+            ]
+          }
+        },
+        border: {color: rgb(6.2745%, 15.6863%, 28.6275%), width: 2px},
+        corner-radius: 192px
+      }
+
+      foil = frame {
+        left: 6.4px,
+        top: 6.4px,
+        width: 371.2px,
+        height: 371.2px,
+        fill: {
+          angular-gradient: {
+            at: point(50%, 50%),
+            angle: 25deg,
+            stops: [
+              stop(0%, rgb(53.7255%, 59.6078%, 72.9412%)),
+              stop(7.6923%, .white),
+              stop(15.3846%, rgb(65.8824%, 80%, 100%)),
+              stop(23.0769%, rgb(49.8039%, 94.902%, 92.549%)),
+              stop(30.7692%, rgb(100%, 96.0784%, 65.8824%)),
+              stop(38.4615%, rgb(98.8235%, 73.3333%, 91.7647%)),
+              stop(46.1538%, rgb(58.0392%, 59.6078%, 80.3922%)),
+              stop(53.8462%, rgb(85.098%, 88.6274%, 93.3333%)),
+              stop(61.5385%, .white),
+              stop(69.2308%, rgb(61.1765%, 68.6275%, 78.4314%)),
+              stop(76.9231%, rgb(47.451%, 54.1176%, 75.2941%)),
+              stop(84.6154%, rgb(71.7647%, 96.4706%, 100%)),
+              stop(92.3077%, .white),
+              stop(100%, rgb(53.7255%, 59.6078%, 72.9412%))
+            ]
+          }
+        },
+        corner-radius: 185.6px
+      }
+
+      track6 = frame {
+        left: 72.74px,
+        top: 72.74px,
+        width: 238.52px,
+        height: 238.52px,
+        fill: rgb(11.3725%, 24.7059%, 56.0784%, 69.0196%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 119.26px
+      }
+
+      track5 = frame {
+        left: 78.88px,
+        top: 78.88px,
+        width: 226.23px,
+        height: 226.23px,
+        fill: rgb(100%, 100%, 100%, 0%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 113.12px
+      }
+
+      track4 = frame {
+        left: 85.92px,
+        top: 85.92px,
+        width: 212.16px,
+        height: 212.16px,
+        fill: rgb(100%, 100%, 100%, 0%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 106.08px
+      }
+
+      track3 = frame {
+        left: 93.67px,
+        top: 93.67px,
+        width: 196.66px,
+        height: 196.66px,
+        fill: rgb(100%, 100%, 100%, 0%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 98.33px
+      }
+
+      track2 = frame {
+        left: 101.05px,
+        top: 101.05px,
+        width: 181.9px,
+        height: 181.9px,
+        fill: rgb(100%, 100%, 100%, 0%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 90.95px
+      }
+
+      track1 = frame {
+        left: 109.71px,
+        top: 109.71px,
+        width: 164.58px,
+        height: 164.58px,
+        fill: rgb(100%, 100%, 100%, 0%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 82.29px
+      }
+
+      clamp = frame {
+        left: 118.4px,
+        top: 118.4px,
+        width: 147.2px,
+        height: 147.2px,
+        fill: rgb(51.3726%, 56.4706%, 64.7059%),
+        corner-radius: 73.6px
+      }
+
+      hub = frame {
+        left: 126.4px,
+        top: 126.4px,
+        width: 131.2px,
+        height: 131.2px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, .white),
+              stop(25%, rgb(90.1961%, 92.1569%, 94.902%)),
+              stop(50%, rgb(63.1373%, 69.8039%, 78.8235%)),
+              stop(75%, rgb(77.6471%, 83.1373%, 90.5882%)),
+              stop(100%, rgb(96.8627%, 98.4314%, 100%))
+            ]
+          }
+        },
+        corner-radius: 65.6px
+      }
+
+      ring = frame {
+        left: 150.4px,
+        top: 150.4px,
+        width: 83.2px,
+        height: 83.2px,
+        fill: rgb(47.0588%, 52.549%, 63.5294%),
+        corner-radius: 41.6px
+      }
+
+      hole = frame {
+        left: 168px,
+        top: 168px,
+        width: 48px,
+        height: 48px,
+        fill: rgb(93.7255%, 95.2941%, 97.6471%),
+        corner-radius: 24px
+      }
+    }
+  }
+
+  lcd = frame {
+    left: 484px,
+    top: 56px,
+    width: 324px,
+    height: 88px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, rgb(76.4706%, 81.1765%, 65.8824%)),
+          stop(50%, rgb(84.7059%, 88.2353%, 74.1176%)),
+          stop(100%, rgb(90.5882%, 92.9412%, 80%))
+        ]
+      }
+    },
+    border: {color: rgb(34.902%, 38.8235%, 30.9804%), width: 1.5px},
+    shadow: [
+      {
+        inner-shadow: {
+          color: rgb(0%, 0%, 0%, 31.3726%),
+          offset: point(0px, 3px),
+          blur-radius: 8px
+        }
+      },
+      {
+        drop-shadow: {
+          color: .white,
+          offset: point(0px, 1.5px),
+          blur-radius: 0px
+        }
+      }
+    ],
+    corner-radius: 12px,
+    children: [mixTitle, mixDetail, mixTime],
+
+    mixTitle = text {
+      left: 20px,
+      top: 18px,
+      fill: rgb(13.7255%, 18.8235%, 10.1961%),
+      contents: "Summer Signal",
+      font-size: 20,
+      font-family: "Lucida Grande",
+      font-style: "Bold"
+    }
+
+    mixDetail = text {
+      left: 20px,
+      top: 49px,
+      fill: rgb(25.4902%, 29.8039%, 17.2549%),
+      contents: "6 songs",
+      font-size: 13,
+      font-family: "Lucida Grande",
+      font-style: "Regular"
+    }
+
+    mixTime = text {
+      left: 190px,
+      top: 20px,
+      width: 114px,
+      fill: rgb(13.7255%, 18.8235%, 10.1961%),
+      contents: "24:16",
+      font-size: 38,
+      font-family: "Lucida Grande",
+      font-style: "Bold",
+      letter-spacing: -2%,
+      align: .right
+    }
+  }
+
+  tracks = frame {
+    left: 484px,
+    top: 164px,
+    width: 324px,
+    height: 228px,
+    border: rgb(49.8039%, 52.549%, 55.6863%),
+    shadow: {
+      drop-shadow: {color: .white, offset: point(0px, 1.5px), blur-radius: 0px}
+    },
+    corner-radius: 10px,
+    overflow: .clip,
+    children: [track1, track2, track3, track4, track5, track6],
+
+    track1 = frame {
+      left: 0px,
+      top: 0px,
+      width: 324px,
+      height: 38px,
+      fill: rgb(93.3333%, 94.902%, 88.6274%),
+      children: [number, song, artist, time],
+
+      number = text {
+        left: 14px,
+        top: 10px,
+        fill: rgb(27.451%, 31.3726%, 35.2941%),
+        contents: "1",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      song = text {
+        left: 38px,
+        top: 9px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Satellite Town",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      artist = text {
+        left: 178px,
+        top: 10px,
+        fill: rgb(27.451%, 31.3726%, 35.2941%),
+        contents: "Soft Focus",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      time = text {
+        left: 262px,
+        top: 10px,
+        width: 48px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "3:44",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular",
+        align: .right
+      }
+    }
+
+    track2 = frame {
+      left: 0px,
+      top: 38px,
+      width: 324px,
+      height: 38px,
+      fill: rgb(98.8235%, 99.2157%, 97.2549%),
+      children: [number, song, artist, time],
+
+      number = text {
+        left: 14px,
+        top: 10px,
+        fill: rgb(27.451%, 31.3726%, 35.2941%),
+        contents: "2",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      song = text {
+        left: 38px,
+        top: 9px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Headlights",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      artist = text {
+        left: 178px,
+        top: 10px,
+        fill: rgb(27.451%, 31.3726%, 35.2941%),
+        contents: "Nova Club",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      time = text {
+        left: 262px,
+        top: 10px,
+        width: 48px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "4:08",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular",
+        align: .right
+      }
+    }
+
+    track3 = frame {
+      left: 0px,
+      top: 76px,
+      width: 324px,
+      height: 38px,
+      fill: rgb(93.3333%, 94.902%, 88.6274%),
+      children: [number, song, artist, time],
+
+      number = text {
+        left: 14px,
+        top: 10px,
+        fill: rgb(27.451%, 31.3726%, 35.2941%),
+        contents: "3",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      song = text {
+        left: 38px,
+        top: 9px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Sunbleach",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      artist = text {
+        left: 178px,
+        top: 10px,
+        fill: rgb(27.451%, 31.3726%, 35.2941%),
+        contents: "June Lake",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      time = text {
+        left: 262px,
+        top: 10px,
+        width: 48px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "3:51",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular",
+        align: .right
+      }
+    }
+
+    track4 = frame {
+      left: 0px,
+      top: 114px,
+      width: 324px,
+      height: 38px,
+      fill: rgb(98.8235%, 99.2157%, 97.2549%),
+      children: [number, song, artist, time],
+
+      number = text {
+        left: 14px,
+        top: 10px,
+        fill: rgb(27.451%, 31.3726%, 35.2941%),
+        contents: "4",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      song = text {
+        left: 38px,
+        top: 9px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Blue Hour",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      artist = text {
+        left: 178px,
+        top: 10px,
+        fill: rgb(27.451%, 31.3726%, 35.2941%),
+        contents: "Stereo Park",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      time = text {
+        left: 262px,
+        top: 10px,
+        width: 48px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "4:22",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular",
+        align: .right
+      }
+    }
+
+    track5 = frame {
+      left: 0px,
+      top: 152px,
+      width: 324px,
+      height: 38px,
+      fill: rgb(93.3333%, 94.902%, 88.6274%),
+      children: [number, song, artist, time],
+
+      number = text {
+        left: 14px,
+        top: 10px,
+        fill: rgb(27.451%, 31.3726%, 35.2941%),
+        contents: "5",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      song = text {
+        left: 38px,
+        top: 9px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Last Train Home",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      artist = text {
+        left: 178px,
+        top: 10px,
+        fill: rgb(27.451%, 31.3726%, 35.2941%),
+        contents: "Airwaves",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      time = text {
+        left: 262px,
+        top: 10px,
+        width: 48px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "4:15",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular",
+        align: .right
+      }
+    }
+
+    track6 = frame {
+      left: 0px,
+      top: 190px,
+      width: 324px,
+      height: 38px,
+      fill: rgb(98.8235%, 99.2157%, 97.2549%),
+      children: [number, song, artist, time],
+
+      number = text {
+        left: 14px,
+        top: 10px,
+        fill: rgb(27.451%, 31.3726%, 35.2941%),
+        contents: "6",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      song = text {
+        left: 38px,
+        top: 9px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Afterglow",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      artist = text {
+        left: 178px,
+        top: 10px,
+        fill: rgb(27.451%, 31.3726%, 35.2941%),
+        contents: "Nova Club",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      time = text {
+        left: 262px,
+        top: 10px,
+        width: 48px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "3:56",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular",
+        align: .right
+      }
+    }
+  }
+
+  editMix = frame {
+    left: 484px,
+    top: 412px,
+    width: 112px,
+    height: 64px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, .white),
+          stop(50%, rgb(92.549%, 93.3333%, 94.1176%)),
+          stop(100%, rgb(82.7451%, 83.9216%, 85.4902%))
+        ]
+      }
+    },
+    border: rgb(52.549%, 55.2941%, 58.4314%),
+    shadow: {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 21.9608%),
+        offset: point(0px, 2px),
+        blur-radius: 4px
+      }
+    },
+    corner-radius: 12px,
+    children: label,
+
+    label = text {
+      left: 0px,
+      top: 23.32px,
+      width: 112px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: "Edit Mix",
+      font-size: 14,
+      font-family: "Lucida Grande",
+      font-style: "Bold",
+      align: .center
+    }
+  }
+
+  burn = frame {
+    left: 608px,
+    top: 412px,
+    width: 200px,
+    height: 64px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, rgb(43.5294%, 70.5882%, 100%)),
+          stop(25%, rgb(16.8627%, 49.0196%, 94.902%)),
+          stop(50%, rgb(3.9216%, 35.6863%, 87.8431%)),
+          stop(75%, rgb(3.9216%, 40%, 91.7647%)),
+          stop(100%, rgb(24.7059%, 65.098%, 100%))
+        ]
+      }
+    },
+    border: rgb(4.3137%, 29.0196%, 65.098%),
+    shadow: {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 21.9608%),
+        offset: point(0px, 2px),
+        blur-radius: 4px
+      }
+    },
+    corner-radius: 16px,
+    children: [sheen, label],
+
+    sheen = frame {
+      left: 1.5px,
+      top: 1.5px,
+      width: 197px,
+      height: 28.16px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(100%, 100%, 100%, 65.8824%)),
+            stop(100%, rgb(100%, 100%, 100%, 6.2745%))
+          ]
+        }
+      },
+      corner-radius: 15px
+    }
+
+    label = text {
+      left: 0px,
+      top: 19.6px,
+      width: 200px,
+      fill: .white,
+      contents: "Burn CD",
+      font-size: 20,
+      font-family: "Lucida Grande",
+      font-style: "Bold",
+      align: .center
+    }
+  }
+
+  remaining = text {
+    left: 32px,
+    top: 492px,
+    width: 420px,
+    fill: rgb(8.6275%, 12.549%, 16.4706%),
+    contents: "55:44 left on the disc",
+    font-size: 14,
+    font-family: "Lucida Grande",
+    font-style: "Bold",
+    align: .center
+  }
+
+  warning = text {
+    left: 484px,
+    top: 492px,
+    width: 324px,
+    fill: rgb(27.451%, 31.3726%, 35.2941%),
+    contents: "A CD-R can only be burned once.",
+    font-size: 13,
+    font-family: "Lucida Grande",
+    font-style: "Regular",
+    align: .center
+  }
+}
+
+MetalNowCompact = frame {
+  doc: "Recording together, small. Sits beside the music app while you choose the next song.",
+  left: 2320px,
+  top: 0px,
+  width: 640px,
+  height: 168px,
+  fill: {
+    linear-gradient: {
+      angle: 165deg,
+      stops: [
+        stop(0%, rgb(95.6863%, 96.0784%, 96.4706%)),
+        stop(25%, rgb(87.451%, 88.2353%, 89.4118%)),
+        stop(50%, rgb(81.1765%, 82.3529%, 83.9216%)),
+        stop(75%, rgb(86.2745%, 87.0588%, 88.2353%)),
+        stop(100%, rgb(76.4706%, 77.6471%, 79.6078%))
+      ]
+    }
+  },
+  border: {color: rgb(100%, 100%, 100%, 81.5686%), width: 1.5px},
+  shadow: {
+    drop-shadow: {
+      color: rgb(0%, 0%, 0%, 21.9608%),
+      offset: point(0px, 10px),
+      blur-radius: 28px
+    }
+  },
+  corner-radius: 16px,
+  overflow: .clip,
+  children: [grain, lights, windowTitle, discWell, lcd, newTrack, stop],
+
+  grain = asset {
+    left: 0px,
+    top: 0px,
+    width: 840px,
+    height: 540px,
+    opacity: 0.3,
+    contents: brushedTexture
+  }
+
+  lights = frame : parts.TrafficLights {
+    left: 18px,
+    top: 16px
+  }
+
+  windowTitle = text {
+    left: 0px,
+    top: 14px,
+    width: 640px,
+    fill: rgb(8.6275%, 12.549%, 16.4706%),
+    contents: "Mixtape",
+    font-size: 13,
+    font-family: "Lucida Grande",
+    font-style: "Bold",
+    align: .center
+  }
+
+  discWell = frame {
+    left: 20px,
+    top: 44px,
+    width: 104px,
+    height: 104px,
+    fill: {
+      angular-gradient: {
+        at: point(50%, 50%),
+        angle: 20deg,
+        stops: [
+          stop(0%, rgb(64.3137%, 66.2745%, 69.0196%)),
+          stop(12.5%, rgb(89.4118%, 90.1961%, 91.3726%)),
+          stop(25%, rgb(60.3922%, 62.7451%, 65.8824%)),
+          stop(37.5%, rgb(83.1373%, 84.3137%, 85.8824%)),
+          stop(50%, rgb(64.3137%, 66.2745%, 69.0196%)),
+          stop(62.5%, rgb(92.549%, 93.3333%, 94.1176%)),
+          stop(75%, rgb(60.7843%, 63.1373%, 66.2745%)),
+          stop(87.5%, rgb(85.098%, 86.2745%, 87.8431%)),
+          stop(100%, rgb(64.3137%, 66.2745%, 69.0196%))
+        ]
+      }
+    },
+    border: rgb(49.8039%, 52.549%, 55.6863%),
+    shadow: [
+      {
+        inner-shadow: {
+          color: rgb(0%, 0%, 0%, 41.9608%),
+          offset: point(0px, 4px),
+          blur-radius: 10px
+        }
+      },
+      {
+        drop-shadow: {
+          color: .white,
+          offset: point(0px, 1.5px),
+          blur-radius: 0px
+        }
+      }
+    ],
+    corner-radius: 52px,
+    children: cd,
+
+    cd = frame {
+      left: 5px,
+      top: 5px,
+      width: 94px,
+      height: 94px,
+      shadow: {
+        drop-shadow: {
+          color: rgb(6.2745%, 15.6863%, 28.6275%, 31.3726%),
+          offset: point(0px, 1.88px),
+          blur-radius: 5.64px
+        }
+      },
+      corner-radius: 47px,
+      children: [rim, foil, track2, track1, clamp, hub, ring, hole],
+
+      rim = frame {
+        left: 0px,
+        top: 0px,
+        width: 94px,
+        height: 94px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, .white),
+              stop(25%, rgb(90.1961%, 92.1569%, 94.902%)),
+              stop(50%, rgb(63.1373%, 69.8039%, 78.8235%)),
+              stop(75%, rgb(77.6471%, 83.1373%, 90.5882%)),
+              stop(100%, rgb(96.8627%, 98.4314%, 100%))
+            ]
+          }
+        },
+        border: rgb(6.2745%, 15.6863%, 28.6275%),
+        corner-radius: 47px
+      }
+
+      foil = frame {
+        left: 1.57px,
+        top: 1.57px,
+        width: 90.87px,
+        height: 90.87px,
+        fill: {
+          angular-gradient: {
+            at: point(50%, 50%),
+            angle: 25deg,
+            stops: [
+              stop(0%, rgb(53.7255%, 59.6078%, 72.9412%)),
+              stop(7.6923%, .white),
+              stop(15.3846%, rgb(65.8824%, 80%, 100%)),
+              stop(23.0769%, rgb(49.8039%, 94.902%, 92.549%)),
+              stop(30.7692%, rgb(100%, 96.0784%, 65.8824%)),
+              stop(38.4615%, rgb(98.8235%, 73.3333%, 91.7647%)),
+              stop(46.1538%, rgb(58.0392%, 59.6078%, 80.3922%)),
+              stop(53.8462%, rgb(85.098%, 88.6274%, 93.3333%)),
+              stop(61.5385%, .white),
+              stop(69.2308%, rgb(61.1765%, 68.6275%, 78.4314%)),
+              stop(76.9231%, rgb(47.451%, 54.1176%, 75.2941%)),
+              stop(84.6154%, rgb(71.7647%, 96.4706%, 100%)),
+              stop(92.3077%, .white),
+              stop(100%, rgb(53.7255%, 59.6078%, 72.9412%))
+            ]
+          }
+        },
+        corner-radius: 45.43px
+      }
+
+      track2 = frame {
+        left: 18.48px,
+        top: 18.48px,
+        width: 57.03px,
+        height: 57.03px,
+        fill: rgb(88.6274%, 21.1765%, 11.3725%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 28.52px
+      }
+
+      track1 = frame {
+        left: 19.31px,
+        top: 19.31px,
+        width: 55.38px,
+        height: 55.38px,
+        fill: rgb(15.2941%, 29.0196%, 57.2549%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 27.69px
+      }
+
+      clamp = frame {
+        left: 28.98px,
+        top: 28.98px,
+        width: 36.03px,
+        height: 36.03px,
+        fill: rgb(51.3726%, 56.4706%, 64.7059%),
+        corner-radius: 18.02px
+      }
+
+      hub = frame {
+        left: 30.94px,
+        top: 30.94px,
+        width: 32.12px,
+        height: 32.12px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, .white),
+              stop(25%, rgb(90.1961%, 92.1569%, 94.902%)),
+              stop(50%, rgb(63.1373%, 69.8039%, 78.8235%)),
+              stop(75%, rgb(77.6471%, 83.1373%, 90.5882%)),
+              stop(100%, rgb(96.8627%, 98.4314%, 100%))
+            ]
+          }
+        },
+        corner-radius: 16.06px
+      }
+
+      ring = frame {
+        left: 36.82px,
+        top: 36.82px,
+        width: 20.37px,
+        height: 20.37px,
+        fill: rgb(47.0588%, 52.549%, 63.5294%),
+        corner-radius: 10.18px
+      }
+
+      hole = frame {
+        left: 41.12px,
+        top: 41.12px,
+        width: 11.75px,
+        height: 11.75px,
+        fill: rgb(93.7255%, 95.2941%, 97.6471%),
+        corner-radius: 5.88px
+      }
+    }
+  }
+
+  lcd = frame {
+    left: 140px,
+    top: 44px,
+    width: 232px,
+    height: 104px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, rgb(76.4706%, 81.1765%, 65.8824%)),
+          stop(50%, rgb(84.7059%, 88.2353%, 74.1176%)),
+          stop(100%, rgb(90.5882%, 92.9412%, 80%))
+        ]
+      }
+    },
+    border: {color: rgb(34.902%, 38.8235%, 30.9804%), width: 1.5px},
+    shadow: [
+      {
+        inner-shadow: {
+          color: rgb(0%, 0%, 0%, 31.3726%),
+          offset: point(0px, 3px),
+          blur-radius: 8px
+        }
+      },
+      {
+        drop-shadow: {
+          color: .white,
+          offset: point(0px, 1.5px),
+          blur-radius: 0px
+        }
+      }
+    ],
+    corner-radius: 12px,
+    children: [recordLight, status, remaining, trackTime, leftLevel, rightLevel],
+
+    recordLight = frame {
+      left: 16px,
+      top: 17px,
+      width: 10px,
+      height: 10px,
+      fill: rgb(75.2941%, 12.549%, 4.7059%),
+      corner-radius: 5px
+    }
+
+    status = text {
+      left: 33px,
+      top: 13px,
+      fill: rgb(13.7255%, 18.8235%, 10.1961%),
+      contents: "Track 6",
+      font-size: 13,
+      font-family: "Lucida Grande",
+      font-style: "Bold"
+    }
+
+    remaining = text {
+      left: 110px,
+      top: 13px,
+      width: 106px,
+      fill: rgb(25.4902%, 29.8039%, 17.2549%),
+      contents: "57:32 left",
+      font-size: 12,
+      font-family: "Lucida Grande",
+      font-style: "Regular",
+      align: .right
+    }
+
+    trackTime = text {
+      left: 14px,
+      top: 30px,
+      fill: rgb(13.7255%, 18.8235%, 10.1961%),
+      contents: "2:08",
+      font-size: 36,
+      font-family: "Lucida Grande",
+      font-style: "Bold",
+      letter-spacing: -2%
+    }
+
+    leftLevel = asset {
+      left: 16px,
+      top: 78px,
+      width: 200px,
+      height: 6px,
+      contents: leftMeter,
+      sizing: .stretch
+    }
+
+    rightLevel = asset {
+      left: 16px,
+      top: 88px,
+      width: 200px,
+      height: 6px,
+      contents: rightMeter,
+      sizing: .stretch
+    }
+  }
+
+  newTrack = frame {
+    left: 388px,
+    top: 44px,
+    width: 156px,
+    height: 104px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, rgb(43.5294%, 70.5882%, 100%)),
+          stop(25%, rgb(16.8627%, 49.0196%, 94.902%)),
+          stop(50%, rgb(3.9216%, 35.6863%, 87.8431%)),
+          stop(75%, rgb(3.9216%, 40%, 91.7647%)),
+          stop(100%, rgb(24.7059%, 65.098%, 100%))
+        ]
+      }
+    },
+    border: rgb(4.3137%, 29.0196%, 65.098%),
+    shadow: {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 21.9608%),
+        offset: point(0px, 2px),
+        blur-radius: 4px
+      }
+    },
+    corner-radius: 14px,
+    children: [sheen, glyph, label],
+
+    sheen = frame {
+      left: 1.5px,
+      top: 1.5px,
+      width: 153px,
+      height: 45.76px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(100%, 100%, 100%, 65.8824%)),
+            stop(100%, rgb(100%, 100%, 100%, 6.2745%))
+          ]
+        }
+      },
+      corner-radius: 13px
+    }
+
+    glyph = asset {
+      left: 64px,
+      top: 25px,
+      width: 28px,
+      height: 28px,
+      fill: .white,
+      contents: markerIcon
+    }
+
+    label = text {
+      left: 0px,
+      top: 59px,
+      width: 156px,
+      fill: .white,
+      contents: "New Track",
+      font-size: 15,
+      font-family: "Lucida Grande",
+      font-style: "Bold",
+      align: .center
+    }
+  }
+
+  stop = frame {
+    left: 556px,
+    top: 44px,
+    width: 64px,
+    height: 104px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, .white),
+          stop(50%, rgb(92.549%, 93.3333%, 94.1176%)),
+          stop(100%, rgb(82.7451%, 83.9216%, 85.4902%))
+        ]
+      }
+    },
+    border: rgb(52.549%, 55.2941%, 58.4314%),
+    shadow: {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 21.9608%),
+        offset: point(0px, 2px),
+        blur-radius: 4px
+      }
+    },
+    corner-radius: 12px,
+    children: [glyph, label],
+
+    glyph = asset {
+      left: 22px,
+      top: 33px,
+      width: 20px,
+      height: 20px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: stopIcon
+    }
+
+    label = text {
+      left: 0px,
+      top: 59px,
+      width: 64px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: "Stop",
+      font-size: 12,
+      font-family: "Lucida Grande",
+      font-style: "Bold",
+      align: .center
+    }
+  }
+}

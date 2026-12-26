@@ -1,0 +1,3872 @@
+import "blocks/AquaParts.elyx" as parts
+import "resources/assets/play.svg" as playIcon
+import "resources/assets/stop.svg" as stopIcon
+import "resources/assets/pause.svg" as pauseIcon
+import "resources/assets/marker.svg" as markerIcon
+import "resources/assets/back.svg" as backIcon
+import "resources/assets/forward.svg" as forwardIcon
+import "resources/assets/check.svg" as checkIcon
+import "resources/assets/pinstripes.svg" as pinstripeTexture
+import "resources/assets/brushed.svg" as brushedTexture
+import "resources/assets/level-classic-left.svg" as classicLeft
+import "resources/assets/level-classic-right.svg" as classicRight
+import "resources/assets/level-metal-left.svg" as metalLeft
+import "resources/assets/level-metal-right.svg" as metalRight
+import "resources/assets/waveform-mix.svg" as waveMix
+import "resources/assets/waveform-join.svg" as waveJoin
+
+ClassicDrawer = frame {
+  doc: "Recording together. New Track is the only big button; the track list lives in a drawer you can close.",
+  left: 0px,
+  top: 0px,
+  width: 840px,
+  height: 500px,
+  children: [drawer, window],
+
+  drawer = frame {
+    left: 574px,
+    top: 44px,
+    width: 266px,
+    height: 412px,
+    fill: {
+      linear-gradient: {
+        angle: 90deg,
+        stops: [
+          stop(0%, rgb(89.0196%, 90.1961%, 91.7647%)),
+          stop(50%, rgb(96.4706%, 96.8627%, 97.6471%)),
+          stop(100%, rgb(86.2745%, 87.451%, 89.4118%))
+        ]
+      }
+    },
+    border: rgb(55.2941%, 58.0392%, 61.5686%),
+    shadow: {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 18.8235%),
+        offset: point(0px, 6px),
+        blur-radius: 18px
+      }
+    },
+    corner-radius: 8px,
+    children: [tracks, note],
+
+    tracks = frame {
+      left: 20px,
+      top: 14px,
+      width: 236px,
+      height: 330px,
+      fill: .white,
+      border: rgb(54.5098%, 58.4314%, 63.1373%),
+      overflow: .clip,
+      children: [heading, track1, track2, track3, track4, track5, track6],
+
+      heading = text {
+        left: 18px,
+        top: 12px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "This mix",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      track1 = frame {
+        left: 0px,
+        top: 40px,
+        width: 236px,
+        height: 36px,
+        fill: rgb(91.3726%, 94.5098%, 99.2157%),
+        children: [name, time],
+
+        name = text {
+          left: 18px,
+          top: 9px,
+          fill: rgb(8.6275%, 12.549%, 16.4706%),
+          contents: "Track 1",
+          font-size: 14,
+          font-family: "Lucida Grande",
+          font-style: "Regular"
+        }
+
+        time = text {
+          left: 110px,
+          top: 9px,
+          width: 108px,
+          fill: rgb(26.6667%, 32.1569%, 37.2549%),
+          contents: "3:44",
+          font-size: 13,
+          font-family: "Lucida Grande",
+          font-style: "Regular",
+          align: .right
+        }
+      }
+
+      track2 = frame {
+        left: 0px,
+        top: 76px,
+        width: 236px,
+        height: 36px,
+        fill: .white,
+        children: [name, time],
+
+        name = text {
+          left: 18px,
+          top: 9px,
+          fill: rgb(8.6275%, 12.549%, 16.4706%),
+          contents: "Track 2",
+          font-size: 14,
+          font-family: "Lucida Grande",
+          font-style: "Regular"
+        }
+
+        time = text {
+          left: 110px,
+          top: 9px,
+          width: 108px,
+          fill: rgb(26.6667%, 32.1569%, 37.2549%),
+          contents: "4:08",
+          font-size: 13,
+          font-family: "Lucida Grande",
+          font-style: "Regular",
+          align: .right
+        }
+      }
+
+      track3 = frame {
+        left: 0px,
+        top: 112px,
+        width: 236px,
+        height: 36px,
+        fill: rgb(91.3726%, 94.5098%, 99.2157%),
+        children: [name, time],
+
+        name = text {
+          left: 18px,
+          top: 9px,
+          fill: rgb(8.6275%, 12.549%, 16.4706%),
+          contents: "Track 3",
+          font-size: 14,
+          font-family: "Lucida Grande",
+          font-style: "Regular"
+        }
+
+        time = text {
+          left: 110px,
+          top: 9px,
+          width: 108px,
+          fill: rgb(26.6667%, 32.1569%, 37.2549%),
+          contents: "3:51",
+          font-size: 13,
+          font-family: "Lucida Grande",
+          font-style: "Regular",
+          align: .right
+        }
+      }
+
+      track4 = frame {
+        left: 0px,
+        top: 148px,
+        width: 236px,
+        height: 36px,
+        fill: .white,
+        children: [name, time],
+
+        name = text {
+          left: 18px,
+          top: 9px,
+          fill: rgb(8.6275%, 12.549%, 16.4706%),
+          contents: "Track 4",
+          font-size: 14,
+          font-family: "Lucida Grande",
+          font-style: "Regular"
+        }
+
+        time = text {
+          left: 110px,
+          top: 9px,
+          width: 108px,
+          fill: rgb(26.6667%, 32.1569%, 37.2549%),
+          contents: "4:22",
+          font-size: 13,
+          font-family: "Lucida Grande",
+          font-style: "Regular",
+          align: .right
+        }
+      }
+
+      track5 = frame {
+        left: 0px,
+        top: 184px,
+        width: 236px,
+        height: 36px,
+        fill: rgb(91.3726%, 94.5098%, 99.2157%),
+        children: [name, time],
+
+        name = text {
+          left: 18px,
+          top: 9px,
+          fill: rgb(8.6275%, 12.549%, 16.4706%),
+          contents: "Track 5",
+          font-size: 14,
+          font-family: "Lucida Grande",
+          font-style: "Regular"
+        }
+
+        time = text {
+          left: 110px,
+          top: 9px,
+          width: 108px,
+          fill: rgb(26.6667%, 32.1569%, 37.2549%),
+          contents: "4:15",
+          font-size: 13,
+          font-family: "Lucida Grande",
+          font-style: "Regular",
+          align: .right
+        }
+      }
+
+      track6 = frame {
+        left: 0px,
+        top: 220px,
+        width: 236px,
+        height: 36px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, rgb(43.5294%, 69.4118%, 96.0784%)),
+              stop(100%, rgb(11.3725%, 37.2549%, 76.8627%))
+            ]
+          }
+        },
+        children: [name, time],
+
+        name = text {
+          left: 18px,
+          top: 9px,
+          fill: .white,
+          contents: "Track 6",
+          font-size: 14,
+          font-family: "Lucida Grande",
+          font-style: "Bold"
+        }
+
+        time = text {
+          left: 110px,
+          top: 9px,
+          width: 108px,
+          fill: .white,
+          contents: "Recording",
+          font-size: 13,
+          font-family: "Lucida Grande",
+          font-style: "Regular",
+          align: .right
+        }
+      }
+    }
+
+    note = text {
+      left: 24px,
+      top: 354px,
+      width: 228px,
+      fill: rgb(26.6667%, 32.1569%, 37.2549%),
+      contents: "You can name the songs\nafterwards.",
+      font-size: 12,
+      font-family: "Lucida Grande",
+      font-style: "Regular",
+      line-height: 1.3,
+      align: .center
+    }
+  }
+
+  window = frame {
+    left: 0px,
+    top: 0px,
+    width: 584px,
+    height: 500px,
+    fill: rgb(98.0392%, 98.4314%, 98.8235%),
+    border: rgb(55.2941%, 55.2941%, 55.2941%),
+    shadow: {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 28.2353%),
+        offset: point(0px, 10px),
+        blur-radius: 28px
+      }
+    },
+    corner-radius: 10px,
+    overflow: .clip,
+    children: [
+      pinstripes,
+      titleBar,
+      lcd,
+      newTrack,
+      newTrackLabel,
+      newTrackHint,
+      stop,
+      stopLabel,
+      pause,
+      pauseLabel,
+      disc,
+      remaining,
+      microphone
+    ],
+
+    pinstripes = asset {
+      left: 0px,
+      top: 0px,
+      width: 840px,
+      height: 540px,
+      contents: pinstripeTexture
+    }
+
+    titleBar = frame {
+      left: 0px,
+      top: 0px,
+      width: 584px,
+      height: 28px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, .white),
+            stop(50%, rgb(89.4118%, 89.4118%, 89.4118%)),
+            stop(100%, rgb(74.1176%, 74.1176%, 74.1176%))
+          ]
+        }
+      },
+      border: {color: rgb(55.2941%, 55.2941%, 55.2941%), sides: .bottom},
+      children: [lights, windowTitle],
+
+      lights = frame : parts.TrafficLights {
+        left: 12px,
+        top: 7px
+      }
+
+      windowTitle = text {
+        left: 0px,
+        top: 5px,
+        width: 584px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Mixtape",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Bold",
+        align: .center
+      }
+    }
+
+    lcd = frame {
+      left: 28px,
+      top: 50px,
+      width: 528px,
+      height: 150px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(66.2745%, 76.8627%, 81.5686%)),
+            stop(50%, rgb(83.9216%, 92.549%, 95.2941%)),
+            stop(100%, rgb(92.549%, 97.6471%, 99.2157%))
+          ]
+        }
+      },
+      border: {color: rgb(30.9804%, 39.2157%, 43.9216%), width: 2px},
+      shadow: [
+        {
+          inner-shadow: {
+            color: rgb(0%, 0%, 0%, 33.3333%),
+            offset: point(0px, 3px),
+            blur-radius: 6px
+          }
+        },
+        {
+          drop-shadow: {
+            color: rgb(100%, 100%, 100%, 80%),
+            offset: point(0px, 1px),
+            blur-radius: 0px
+          }
+        }
+      ],
+      corner-radius: 9px,
+      children: [
+        recordLight,
+        status,
+        trackTime,
+        total,
+        leftLabel,
+        leftLevel,
+        rightLabel,
+        rightLevel
+      ],
+
+      recordLight = frame {
+        left: 22px,
+        top: 22px,
+        width: 12px,
+        height: 12px,
+        fill: rgb(85.098%, 16.4706%, 7.8431%),
+        corner-radius: 6px
+      }
+
+      status = text {
+        left: 42px,
+        top: 17px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Recording track 6",
+        font-size: 16,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      trackTime = text {
+        left: 300px,
+        top: 10px,
+        width: 206px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "2:08",
+        font-size: 46,
+        font-family: "Menlo",
+        font-style: "Regular",
+        align: .right
+      }
+
+      total = text {
+        left: 22px,
+        top: 46px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "22:28 so far",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      leftLabel = text {
+        left: 22px,
+        top: 88px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "L",
+        font-size: 11,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      leftLevel = asset {
+        left: 44px,
+        top: 90px,
+        width: 462px,
+        height: 12px,
+        contents: classicLeft,
+        sizing: .stretch
+      }
+
+      rightLabel = text {
+        left: 22px,
+        top: 110px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "R",
+        font-size: 11,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      rightLevel = asset {
+        left: 44px,
+        top: 112px,
+        width: 462px,
+        height: 12px,
+        contents: classicRight,
+        sizing: .stretch
+      }
+    }
+
+    newTrack = frame : parts.GelRound {
+      left: 232px,
+      top: 226px,
+      width: 120px,
+      height: 120px,
+      corner-radius: 60px,
+
+      glyph {
+        width: 44px,
+        height: 44px,
+        contents: markerIcon
+      }
+    }
+
+    newTrackLabel = text {
+      left: 192px,
+      top: 356px,
+      width: 200px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: "New Track",
+      font-size: 18,
+      font-family: "Lucida Grande",
+      font-style: "Bold",
+      align: .center
+    }
+
+    newTrackHint = text {
+      left: 192px,
+      top: 381px,
+      width: 200px,
+      fill: rgb(26.6667%, 32.1569%, 37.2549%),
+      contents: "when the next song starts",
+      font-size: 12,
+      font-family: "Lucida Grande",
+      font-style: "Regular",
+      align: .center
+    }
+
+    stop = frame : parts.GelRoundRed {
+      left: 96px,
+      top: 254px,
+      width: 64px,
+      height: 64px,
+      corner-radius: 32px,
+
+      glyph {
+        width: 24px,
+        height: 24px,
+        contents: stopIcon
+      }
+    }
+
+    stopLabel = text {
+      left: 78px,
+      top: 328px,
+      width: 100px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: "Stop",
+      font-size: 13,
+      font-family: "Lucida Grande",
+      font-style: "Bold",
+      align: .center
+    }
+
+    pause = frame : parts.GelRoundGraphite {
+      left: 424px,
+      top: 254px,
+      width: 64px,
+      height: 64px,
+      corner-radius: 32px,
+
+      glyph {
+        width: 24px,
+        height: 24px,
+        contents: pauseIcon
+      }
+    }
+
+    pauseLabel = text {
+      left: 406px,
+      top: 328px,
+      width: 100px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: "Pause",
+      font-size: 13,
+      font-family: "Lucida Grande",
+      font-style: "Bold",
+      align: .center
+    }
+
+    disc = frame {
+      left: 28px,
+      top: 430px,
+      width: 528px,
+      height: 12px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(60.3922%, 64.3137%, 69.0196%)),
+            stop(100%, rgb(85.098%, 87.451%, 90.1961%))
+          ]
+        }
+      },
+      corner-radius: 6px,
+      overflow: .clip,
+      children: used,
+
+      used = frame {
+        left: 0px,
+        top: 0px,
+        width: 148.28px,
+        height: 12px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, rgb(48.6275%, 76.8627%, 100%)),
+              stop(50%, rgb(3.9216%, 38.4314%, 92.1569%)),
+              stop(100%, rgb(20.7843%, 70.5882%, 100%))
+            ]
+          }
+        },
+        corner-radius: 6px,
+        children: shine,
+
+        shine = frame {
+          left: 0px,
+          top: 1px,
+          width: 148.28px,
+          height: 5px,
+          fill: {
+            linear-gradient: {
+              angle: 180deg,
+              stops: [
+                stop(0%, rgb(100%, 100%, 100%, 81.5686%)),
+                stop(100%, rgb(100%, 100%, 100%, 12.549%))
+              ]
+            }
+          },
+          corner-radius: 3px
+        }
+      }
+    }
+
+    remaining = text {
+      left: 28px,
+      top: 450px,
+      fill: rgb(26.6667%, 32.1569%, 37.2549%),
+      contents: "57:32 left on an 80-minute CD",
+      font-size: 12,
+      font-family: "Lucida Grande",
+      font-style: "Regular"
+    }
+
+    microphone = text {
+      left: 356px,
+      top: 450px,
+      width: 200px,
+      fill: rgb(26.6667%, 32.1569%, 37.2549%),
+      contents: "Microphone off",
+      font-size: 12,
+      font-family: "Lucida Grande",
+      font-style: "Regular",
+      align: .right
+    }
+  }
+}
+
+MetalDeck = frame {
+  doc: "Recording together. Small enough to sit under the music app while you choose the next song.",
+  left: 1160px,
+  top: 0px,
+  width: 840px,
+  height: 348px,
+  fill: {
+    linear-gradient: {
+      angle: 100deg,
+      stops: [
+        stop(0%, rgb(76.0784%, 76.0784%, 76.0784%)),
+        stop(25%, rgb(87.0588%, 87.0588%, 87.0588%)),
+        stop(50%, rgb(73.7255%, 73.7255%, 73.7255%)),
+        stop(75%, .lightgray),
+        stop(100%, rgb(72.549%, 72.549%, 72.549%))
+      ]
+    }
+  },
+  border: rgb(54.1176%, 54.1176%, 54.1176%),
+  shadow: {
+    drop-shadow: {
+      color: rgb(0%, 0%, 0%, 21.9608%),
+      offset: point(0px, 10px),
+      blur-radius: 28px
+    }
+  },
+  corner-radius: 10px,
+  overflow: .clip,
+  children: [grain, lights, windowTitle, lcd, keys, microphone],
+
+  grain = asset {
+    left: 0px,
+    top: 0px,
+    width: 840px,
+    height: 540px,
+    contents: brushedTexture
+  }
+
+  lights = frame : parts.TrafficLights {
+    left: 14px,
+    top: 10px
+  }
+
+  windowTitle = text {
+    left: 0px,
+    top: 8px,
+    width: 840px,
+    fill: rgb(8.6275%, 12.549%, 16.4706%),
+    contents: "Mixtape",
+    font-size: 13,
+    font-family: "Lucida Grande",
+    font-style: "Bold",
+    align: .center
+  }
+
+  lcd = frame {
+    left: 24px,
+    top: 40px,
+    width: 792px,
+    height: 184px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, rgb(72.549%, 76.8627%, 63.5294%)),
+          stop(50%, rgb(82.7451%, 86.2745%, 72.1569%)),
+          stop(100%, rgb(90.1961%, 92.1569%, 79.6078%))
+        ]
+      }
+    },
+    border: {color: rgb(30.1961%, 33.7255%, 28.2353%), width: 2px},
+    shadow: [
+      {
+        inner-shadow: {
+          color: rgb(0%, 0%, 0%, 33.3333%),
+          offset: point(0px, 3px),
+          blur-radius: 6px
+        }
+      },
+      {
+        drop-shadow: {
+          color: rgb(100%, 100%, 100%, 80%),
+          offset: point(0px, 1px),
+          blur-radius: 0px
+        }
+      }
+    ],
+    corner-radius: 9px,
+    children: [
+      recordLight,
+      status,
+      trackTime,
+      leftLabel,
+      leftLevel,
+      rightLabel,
+      rightLevel,
+      remaining,
+      tape
+    ],
+
+    recordLight = frame {
+      left: 24px,
+      top: 24px,
+      width: 12px,
+      height: 12px,
+      fill: rgb(75.2941%, 12.549%, 4.7059%),
+      corner-radius: 6px
+    }
+
+    status = text {
+      left: 44px,
+      top: 19px,
+      fill: rgb(13.7255%, 18.8235%, 10.1961%),
+      contents: "Recording track 6",
+      font-size: 15,
+      font-family: "Lucida Grande",
+      font-style: "Bold"
+    }
+
+    trackTime = text {
+      left: 20px,
+      top: 42px,
+      fill: rgb(13.7255%, 18.8235%, 10.1961%),
+      contents: "2:08",
+      font-size: 60,
+      font-family: "Menlo",
+      font-style: "Regular"
+    }
+
+    leftLabel = text {
+      left: 408px,
+      top: 50px,
+      fill: rgb(27.451%, 32.1569%, 18.4314%),
+      contents: "L",
+      font-size: 11,
+      font-family: "Lucida Grande",
+      font-style: "Bold"
+    }
+
+    leftLevel = asset {
+      left: 428px,
+      top: 52px,
+      width: 340px,
+      height: 10px,
+      contents: metalLeft,
+      sizing: .stretch
+    }
+
+    rightLabel = text {
+      left: 408px,
+      top: 74px,
+      fill: rgb(27.451%, 32.1569%, 18.4314%),
+      contents: "R",
+      font-size: 11,
+      font-family: "Lucida Grande",
+      font-style: "Bold"
+    }
+
+    rightLevel = asset {
+      left: 428px,
+      top: 76px,
+      width: 340px,
+      height: 10px,
+      contents: metalRight,
+      sizing: .stretch
+    }
+
+    remaining = text {
+      left: 568px,
+      top: 18px,
+      width: 200px,
+      fill: rgb(13.7255%, 18.8235%, 10.1961%),
+      contents: "57:32 left",
+      font-size: 15,
+      font-family: "Lucida Grande",
+      font-style: "Bold",
+      align: .right
+    }
+
+    tape = frame {
+      left: 0px,
+      top: 128px,
+      width: 792px,
+      height: 44px,
+      children: [
+        blank,
+        track1,
+        track2,
+        track3,
+        track4,
+        track5,
+        track6,
+        minute0,
+        minute10,
+        minute20,
+        minute30,
+        minute40,
+        minute50,
+        minute60,
+        minute70,
+        minute80
+      ],
+
+      blank = frame {
+        left: 24px,
+        top: 0px,
+        width: 744px,
+        height: 20px,
+        fill: rgb(17.2549%, 22.7451%, 10.1961%, 12.1569%),
+        corner-radius: 2px
+      }
+
+      track1 = frame {
+        left: 24px,
+        top: 0px,
+        width: 32.72px,
+        height: 20px,
+        fill: rgb(17.2549%, 22.7451%, 10.1961%),
+        corner-radius: 2px,
+        children: number,
+
+        number = text {
+          left: 0px,
+          top: 3px,
+          width: 32.72px,
+          fill: rgb(90.1961%, 92.1569%, 79.6078%),
+          contents: "1",
+          font-size: 11,
+          font-family: "Lucida Grande",
+          font-style: "Bold",
+          align: .center
+        }
+      }
+
+      track2 = frame {
+        left: 59.72px,
+        top: 0px,
+        width: 36.44px,
+        height: 20px,
+        fill: rgb(17.2549%, 22.7451%, 10.1961%),
+        corner-radius: 2px,
+        children: number,
+
+        number = text {
+          left: 0px,
+          top: 3px,
+          width: 36.44px,
+          fill: rgb(90.1961%, 92.1569%, 79.6078%),
+          contents: "2",
+          font-size: 11,
+          font-family: "Lucida Grande",
+          font-style: "Bold",
+          align: .center
+        }
+      }
+
+      track3 = frame {
+        left: 98.16px,
+        top: 0px,
+        width: 33.8px,
+        height: 20px,
+        fill: rgb(17.2549%, 22.7451%, 10.1961%),
+        corner-radius: 2px,
+        children: number,
+
+        number = text {
+          left: 0px,
+          top: 3px,
+          width: 33.8px,
+          fill: rgb(90.1961%, 92.1569%, 79.6078%),
+          contents: "3",
+          font-size: 11,
+          font-family: "Lucida Grande",
+          font-style: "Bold",
+          align: .center
+        }
+      }
+
+      track4 = frame {
+        left: 133.97px,
+        top: 0px,
+        width: 38.61px,
+        height: 20px,
+        fill: rgb(17.2549%, 22.7451%, 10.1961%),
+        corner-radius: 2px,
+        children: number,
+
+        number = text {
+          left: 0px,
+          top: 3px,
+          width: 38.61px,
+          fill: rgb(90.1961%, 92.1569%, 79.6078%),
+          contents: "4",
+          font-size: 11,
+          font-family: "Lucida Grande",
+          font-style: "Bold",
+          align: .center
+        }
+      }
+
+      track5 = frame {
+        left: 174.57px,
+        top: 0px,
+        width: 37.52px,
+        height: 20px,
+        fill: rgb(17.2549%, 22.7451%, 10.1961%),
+        corner-radius: 2px,
+        children: number,
+
+        number = text {
+          left: 0px,
+          top: 3px,
+          width: 37.52px,
+          fill: rgb(90.1961%, 92.1569%, 79.6078%),
+          contents: "5",
+          font-size: 11,
+          font-family: "Lucida Grande",
+          font-style: "Bold",
+          align: .center
+        }
+      }
+
+      track6 = frame {
+        left: 214.1px,
+        top: 0px,
+        width: 17.84px,
+        height: 20px,
+        fill: rgb(65.8824%, 18.8235%, 5.8824%),
+        corner-radius: 2px,
+        children: number,
+
+        number = text {
+          left: 0px,
+          top: 3px,
+          width: 17.84px,
+          fill: rgb(90.1961%, 92.1569%, 79.6078%),
+          contents: "6",
+          font-size: 11,
+          font-family: "Lucida Grande",
+          font-style: "Bold",
+          align: .center
+        }
+      }
+
+      minute0 = text {
+        left: 24px,
+        top: 25px,
+        width: 24px,
+        fill: rgb(27.451%, 32.1569%, 18.4314%),
+        contents: "0",
+        font-size: 10,
+        font-family: "Menlo",
+        font-style: "Regular"
+      }
+
+      minute10 = text {
+        left: 105px,
+        top: 25px,
+        width: 24px,
+        fill: rgb(27.451%, 32.1569%, 18.4314%),
+        contents: "10",
+        font-size: 10,
+        font-family: "Menlo",
+        font-style: "Regular",
+        align: .center
+      }
+
+      minute20 = text {
+        left: 198px,
+        top: 25px,
+        width: 24px,
+        fill: rgb(27.451%, 32.1569%, 18.4314%),
+        contents: "20",
+        font-size: 10,
+        font-family: "Menlo",
+        font-style: "Regular",
+        align: .center
+      }
+
+      minute30 = text {
+        left: 291px,
+        top: 25px,
+        width: 24px,
+        fill: rgb(27.451%, 32.1569%, 18.4314%),
+        contents: "30",
+        font-size: 10,
+        font-family: "Menlo",
+        font-style: "Regular",
+        align: .center
+      }
+
+      minute40 = text {
+        left: 384px,
+        top: 25px,
+        width: 24px,
+        fill: rgb(27.451%, 32.1569%, 18.4314%),
+        contents: "40",
+        font-size: 10,
+        font-family: "Menlo",
+        font-style: "Regular",
+        align: .center
+      }
+
+      minute50 = text {
+        left: 477px,
+        top: 25px,
+        width: 24px,
+        fill: rgb(27.451%, 32.1569%, 18.4314%),
+        contents: "50",
+        font-size: 10,
+        font-family: "Menlo",
+        font-style: "Regular",
+        align: .center
+      }
+
+      minute60 = text {
+        left: 570px,
+        top: 25px,
+        width: 24px,
+        fill: rgb(27.451%, 32.1569%, 18.4314%),
+        contents: "60",
+        font-size: 10,
+        font-family: "Menlo",
+        font-style: "Regular",
+        align: .center
+      }
+
+      minute70 = text {
+        left: 663px,
+        top: 25px,
+        width: 24px,
+        fill: rgb(27.451%, 32.1569%, 18.4314%),
+        contents: "70",
+        font-size: 10,
+        font-family: "Menlo",
+        font-style: "Regular",
+        align: .center
+      }
+
+      minute80 = text {
+        left: 744px,
+        top: 25px,
+        width: 24px,
+        fill: rgb(27.451%, 32.1569%, 18.4314%),
+        contents: "80",
+        font-size: 10,
+        font-family: "Menlo",
+        font-style: "Regular",
+        align: .right
+      }
+    }
+  }
+
+  keys = frame {
+    left: 24px,
+    top: 246px,
+    width: 792px,
+    height: 64px,
+    border: rgb(37.2549%, 37.2549%, 37.2549%),
+    shadow: {
+      drop-shadow: {
+        color: rgb(100%, 100%, 100%, 80%),
+        offset: point(0px, 1px),
+        blur-radius: 0px
+      }
+    },
+    corner-radius: 10px,
+    overflow: .clip,
+    children: [stop, pause, newTrack],
+
+    stop = frame {
+      left: 0px,
+      top: 0px,
+      width: 140px,
+      height: 64px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(98.4314%, 98.4314%, 98.4314%)),
+            stop(33.3333%, rgb(85.098%, 85.098%, 85.098%)),
+            stop(66.6667%, rgb(73.7255%, 73.7255%, 73.7255%)),
+            stop(100%, rgb(88.6274%, 88.6274%, 88.6274%))
+          ]
+        }
+      },
+      border: rgb(43.5294%, 43.5294%, 43.5294%),
+      children: [glyph, label],
+
+      glyph = asset {
+        left: 59px,
+        top: 11px,
+        width: 22px,
+        height: 22px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: stopIcon
+      }
+
+      label = text {
+        left: 0px,
+        top: 39px,
+        width: 140px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Stop",
+        font-size: 12,
+        font-family: "Lucida Grande",
+        font-style: "Bold",
+        align: .center
+      }
+    }
+
+    pause = frame {
+      left: 140px,
+      top: 0px,
+      width: 140px,
+      height: 64px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(98.4314%, 98.4314%, 98.4314%)),
+            stop(33.3333%, rgb(85.098%, 85.098%, 85.098%)),
+            stop(66.6667%, rgb(73.7255%, 73.7255%, 73.7255%)),
+            stop(100%, rgb(88.6274%, 88.6274%, 88.6274%))
+          ]
+        }
+      },
+      border: rgb(43.5294%, 43.5294%, 43.5294%),
+      children: [glyph, label],
+
+      glyph = asset {
+        left: 59px,
+        top: 11px,
+        width: 22px,
+        height: 22px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: pauseIcon
+      }
+
+      label = text {
+        left: 0px,
+        top: 39px,
+        width: 140px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Pause",
+        font-size: 12,
+        font-family: "Lucida Grande",
+        font-style: "Bold",
+        align: .center
+      }
+    }
+
+    newTrack = frame {
+      left: 280px,
+      top: 0px,
+      width: 512px,
+      height: 64px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(66.2745%, 86.2745%, 100%)),
+            stop(25%, rgb(29.0196%, 58.4314%, 98.4314%)),
+            stop(50%, rgb(3.9216%, 35.6863%, 87.8431%)),
+            stop(75%, rgb(3.9216%, 43.1373%, 94.1176%)),
+            stop(100%, rgb(33.3333%, 81.5686%, 100%))
+          ]
+        }
+      },
+      border: rgb(43.5294%, 43.5294%, 43.5294%),
+      children: [glyph, label],
+
+      glyph = asset {
+        left: 245px,
+        top: 11px,
+        width: 22px,
+        height: 22px,
+        fill: .white,
+        contents: markerIcon
+      }
+
+      label = text {
+        left: 0px,
+        top: 39px,
+        width: 512px,
+        fill: .white,
+        contents: "New Track",
+        font-size: 12,
+        font-family: "Lucida Grande",
+        font-style: "Bold",
+        align: .center
+      }
+    }
+  }
+
+  microphone = text {
+    left: 24px,
+    top: 320px,
+    width: 792px,
+    fill: rgb(16.8627%, 20%, 23.1373%),
+    contents: "Records everything this Mac plays. Microphone off.",
+    font-size: 11,
+    font-family: "Lucida Grande",
+    font-style: "Regular",
+    align: .center
+  }
+}
+
+NowDisc = frame {
+  doc: "Recording together. The disc fills outward from the middle, one ring per track. Turn-taking is a new idea to test.",
+  left: 2320px,
+  top: 0px,
+  width: 840px,
+  height: 540px,
+  fill: {
+    linear-gradient: {
+      angle: 125deg,
+      stops: [
+        stop(0%, rgb(72.1569%, 89.4118%, 100%)),
+        stop(33.3333%, rgb(93.3333%, 97.6471%, 100%)),
+        stop(66.6667%, rgb(95.2941%, 94.902%, 100%)),
+        stop(100%, rgb(86.2745%, 87.451%, 98.0392%))
+      ]
+    }
+  },
+  border: rgb(100%, 100%, 100%, 80%),
+  shadow: {
+    drop-shadow: {
+      color: rgb(0%, 0%, 0%, 21.9608%),
+      offset: point(0px, 10px),
+      blur-radius: 28px
+    }
+  },
+  corner-radius: 18px,
+  overflow: .clip,
+  children: [
+    lights,
+    windowTitle,
+    cd,
+    recordLight,
+    status,
+    trackTime,
+    turn,
+    newTrack,
+    stop,
+    remaining,
+    microphone
+  ],
+
+  lights = frame : parts.TrafficLights {
+    left: 18px,
+    top: 18px
+  }
+
+  windowTitle = text {
+    left: 0px,
+    top: 16px,
+    width: 840px,
+    fill: rgb(8.6275%, 12.549%, 16.4706%),
+    contents: "Mixtape",
+    font-size: 14,
+    font-family: "Lucida Grande",
+    font-style: "Bold",
+    align: .center
+  }
+
+  cd = frame {
+    left: 40px,
+    top: 76px,
+    width: 400px,
+    height: 400px,
+    shadow: {
+      drop-shadow: {
+        color: rgb(6.2745%, 15.6863%, 28.6275%, 31.3726%),
+        offset: point(0px, 8px),
+        blur-radius: 24px
+      }
+    },
+    corner-radius: 200px,
+    children: [
+      rim,
+      foil,
+      track6,
+      track5,
+      track4,
+      track3,
+      track2,
+      track1,
+      clamp,
+      hub,
+      ring,
+      hole
+    ],
+
+    rim = frame {
+      left: 0px,
+      top: 0px,
+      width: 400px,
+      height: 400px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, .white),
+            stop(25%, rgb(90.1961%, 92.1569%, 94.902%)),
+            stop(50%, rgb(63.1373%, 69.8039%, 78.8235%)),
+            stop(75%, rgb(77.6471%, 83.1373%, 90.5882%)),
+            stop(100%, rgb(96.8627%, 98.4314%, 100%))
+          ]
+        }
+      },
+      border: {color: rgb(6.2745%, 15.6863%, 28.6275%), width: 2px},
+      corner-radius: 200px
+    }
+
+    foil = frame {
+      left: 6.67px,
+      top: 6.67px,
+      width: 386.67px,
+      height: 386.67px,
+      fill: {
+        angular-gradient: {
+          at: point(50%, 50%),
+          angle: 25deg,
+          stops: [
+            stop(0%, rgb(53.7255%, 59.6078%, 72.9412%)),
+            stop(7.6923%, .white),
+            stop(15.3846%, rgb(65.8824%, 80%, 100%)),
+            stop(23.0769%, rgb(49.8039%, 94.902%, 92.549%)),
+            stop(30.7692%, rgb(100%, 96.0784%, 65.8824%)),
+            stop(38.4615%, rgb(98.8235%, 73.3333%, 91.7647%)),
+            stop(46.1538%, rgb(58.0392%, 59.6078%, 80.3922%)),
+            stop(53.8462%, rgb(85.098%, 88.6274%, 93.3333%)),
+            stop(61.5385%, .white),
+            stop(69.2308%, rgb(61.1765%, 68.6275%, 78.4314%)),
+            stop(76.9231%, rgb(47.451%, 54.1176%, 75.2941%)),
+            stop(84.6154%, rgb(71.7647%, 96.4706%, 100%)),
+            stop(92.3077%, .white),
+            stop(100%, rgb(53.7255%, 59.6078%, 72.9412%))
+          ]
+        }
+      },
+      corner-radius: 193.33px
+    }
+
+    track6 = frame {
+      left: 78.66px,
+      top: 78.66px,
+      width: 242.69px,
+      height: 242.69px,
+      fill: rgb(88.6274%, 21.1765%, 11.3725%),
+      border: rgb(100%, 100%, 100%, 81.5686%),
+      corner-radius: 121.34px
+    }
+
+    track5 = frame {
+      left: 82.17px,
+      top: 82.17px,
+      width: 235.66px,
+      height: 235.66px,
+      fill: rgb(15.2941%, 29.0196%, 57.2549%),
+      border: rgb(100%, 100%, 100%, 81.5686%),
+      corner-radius: 117.83px
+    }
+
+    track4 = frame {
+      left: 89.5px,
+      top: 89.5px,
+      width: 221px,
+      height: 221px,
+      fill: rgb(100%, 100%, 100%, 0%),
+      border: rgb(100%, 100%, 100%, 81.5686%),
+      corner-radius: 110.5px
+    }
+
+    track3 = frame {
+      left: 97.57px,
+      top: 97.57px,
+      width: 204.85px,
+      height: 204.85px,
+      fill: rgb(100%, 100%, 100%, 0%),
+      border: rgb(100%, 100%, 100%, 81.5686%),
+      corner-radius: 102.43px
+    }
+
+    track2 = frame {
+      left: 105.26px,
+      top: 105.26px,
+      width: 189.48px,
+      height: 189.48px,
+      fill: rgb(100%, 100%, 100%, 0%),
+      border: rgb(100%, 100%, 100%, 81.5686%),
+      corner-radius: 94.74px
+    }
+
+    track1 = frame {
+      left: 114.28px,
+      top: 114.28px,
+      width: 171.44px,
+      height: 171.44px,
+      fill: rgb(100%, 100%, 100%, 0%),
+      border: rgb(100%, 100%, 100%, 81.5686%),
+      corner-radius: 85.72px
+    }
+
+    clamp = frame {
+      left: 123.33px,
+      top: 123.33px,
+      width: 153.33px,
+      height: 153.33px,
+      fill: rgb(51.3726%, 56.4706%, 64.7059%),
+      corner-radius: 76.67px
+    }
+
+    hub = frame {
+      left: 131.67px,
+      top: 131.67px,
+      width: 136.67px,
+      height: 136.67px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, .white),
+            stop(25%, rgb(90.1961%, 92.1569%, 94.902%)),
+            stop(50%, rgb(63.1373%, 69.8039%, 78.8235%)),
+            stop(75%, rgb(77.6471%, 83.1373%, 90.5882%)),
+            stop(100%, rgb(96.8627%, 98.4314%, 100%))
+          ]
+        }
+      },
+      corner-radius: 68.33px
+    }
+
+    ring = frame {
+      left: 156.67px,
+      top: 156.67px,
+      width: 86.67px,
+      height: 86.67px,
+      fill: rgb(47.0588%, 52.549%, 63.5294%),
+      corner-radius: 43.33px
+    }
+
+    hole = frame {
+      left: 175px,
+      top: 175px,
+      width: 50px,
+      height: 50px,
+      fill: rgb(93.7255%, 95.2941%, 97.6471%),
+      corner-radius: 25px
+    }
+  }
+
+  recordLight = frame {
+    left: 488px,
+    top: 102px,
+    width: 12px,
+    height: 12px,
+    fill: rgb(85.098%, 16.4706%, 7.8431%),
+    corner-radius: 6px
+  }
+
+  status = text {
+    left: 508px,
+    top: 97px,
+    fill: rgb(64.7059%, 10.9804%, 3.9216%),
+    contents: "Recording track 6",
+    font-size: 15,
+    font-family: "Lucida Grande",
+    font-style: "Bold"
+  }
+
+  trackTime = text {
+    left: 484px,
+    top: 118px,
+    fill: rgb(8.6275%, 12.549%, 16.4706%),
+    contents: "2:08",
+    font-size: 80,
+    font-family: "Lucida Grande",
+    font-style: "Bold",
+    letter-spacing: -2%
+  }
+
+  turn = frame {
+    left: 488px,
+    top: 238px,
+    width: 312px,
+    height: 72px,
+    fill: rgb(100%, 100%, 100%, 69.0196%),
+    border: .white,
+    corner-radius: 16px,
+    children: [badge, who, next],
+
+    badge = frame {
+      left: 14px,
+      top: 14px,
+      width: 44px,
+      height: 44px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(100%, 72.549%, 36.8627%)),
+            stop(100%, rgb(87.8431%, 41.1765%, 10.1961%))
+          ]
+        }
+      },
+      corner-radius: 22px,
+      children: initial,
+
+      initial = text {
+        left: 0px,
+        top: 9px,
+        width: 44px,
+        fill: .white,
+        contents: "S",
+        font-size: 20,
+        font-family: "Lucida Grande",
+        font-style: "Bold",
+        align: .center
+      }
+    }
+
+    who = text {
+      left: 72px,
+      top: 14px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: "Sam’s pick",
+      font-size: 17,
+      font-family: "Lucida Grande",
+      font-style: "Bold"
+    }
+
+    next = text {
+      left: 72px,
+      top: 39px,
+      fill: rgb(26.6667%, 32.1569%, 37.2549%),
+      contents: "Alex chooses next",
+      font-size: 13,
+      font-family: "Lucida Grande",
+      font-style: "Regular"
+    }
+  }
+
+  newTrack = frame : parts.GelPill {
+    left: 488px,
+    top: 336px,
+    width: 312px,
+    height: 60px,
+
+    label {
+      contents: "New Track",
+      font-size: 20
+    }
+  }
+
+  stop = frame : parts.GelPillGraphite {
+    left: 488px,
+    top: 410px,
+    width: 312px,
+    height: 40px,
+
+    label {
+      contents: "Stop Recording",
+      font-size: 14
+    }
+  }
+
+  remaining = text {
+    left: 40px,
+    top: 494px,
+    width: 400px,
+    fill: rgb(26.6667%, 32.1569%, 37.2549%),
+    contents: "57:32 left on the disc",
+    font-size: 13,
+    font-family: "Lucida Grande",
+    font-style: "Regular",
+    align: .center
+  }
+
+  microphone = text {
+    left: 488px,
+    top: 494px,
+    width: 312px,
+    fill: rgb(26.6667%, 32.1569%, 37.2549%),
+    contents: "Microphone off",
+    font-size: 13,
+    font-family: "Lucida Grande",
+    font-style: "Regular",
+    align: .center
+  }
+}
+
+ClassicBurnSheet = frame {
+  doc: "Burning. The question drops out of the title bar and says the one thing that matters: this can’t be undone.",
+  left: 0px,
+  top: 720px,
+  width: 840px,
+  height: 540px,
+  fill: rgb(98.0392%, 98.4314%, 98.8235%),
+  border: rgb(55.2941%, 55.2941%, 55.2941%),
+  shadow: {
+    drop-shadow: {
+      color: rgb(0%, 0%, 0%, 21.9608%),
+      offset: point(0px, 10px),
+      blur-radius: 28px
+    }
+  },
+  corner-radius: 10px,
+  overflow: .clip,
+  children: [
+    pinstripes,
+    titleBar,
+    lcd,
+    tracks,
+    disc,
+    remaining,
+    editMix,
+    burn,
+    dim,
+    sheet
+  ],
+
+  pinstripes = asset {
+    left: 0px,
+    top: 0px,
+    width: 840px,
+    height: 540px,
+    contents: pinstripeTexture
+  }
+
+  titleBar = frame {
+    left: 0px,
+    top: 0px,
+    width: 840px,
+    height: 28px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, .white),
+          stop(50%, rgb(89.4118%, 89.4118%, 89.4118%)),
+          stop(100%, rgb(74.1176%, 74.1176%, 74.1176%))
+        ]
+      }
+    },
+    border: {color: rgb(55.2941%, 55.2941%, 55.2941%), sides: .bottom},
+    children: [lights, windowTitle],
+
+    lights = frame : parts.TrafficLights {
+      left: 12px,
+      top: 7px
+    }
+
+    windowTitle = text {
+      left: 0px,
+      top: 5px,
+      width: 840px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: "Summer Signal",
+      font-size: 13,
+      font-family: "Lucida Grande",
+      font-style: "Bold",
+      align: .center
+    }
+  }
+
+  lcd = frame {
+    left: 28px,
+    top: 48px,
+    width: 784px,
+    height: 84px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, rgb(66.2745%, 76.8627%, 81.5686%)),
+          stop(50%, rgb(83.9216%, 92.549%, 95.2941%)),
+          stop(100%, rgb(92.549%, 97.6471%, 99.2157%))
+        ]
+      }
+    },
+    border: {color: rgb(30.9804%, 39.2157%, 43.9216%), width: 2px},
+    shadow: [
+      {
+        inner-shadow: {
+          color: rgb(0%, 0%, 0%, 33.3333%),
+          offset: point(0px, 3px),
+          blur-radius: 6px
+        }
+      },
+      {
+        drop-shadow: {
+          color: rgb(100%, 100%, 100%, 80%),
+          offset: point(0px, 1px),
+          blur-radius: 0px
+        }
+      }
+    ],
+    corner-radius: 9px,
+    children: [mixTitle, mixDetail, mixTime],
+
+    mixTitle = text {
+      left: 22px,
+      top: 16px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: "Summer Signal",
+      font-size: 20,
+      font-family: "Lucida Grande",
+      font-style: "Bold"
+    }
+
+    mixDetail = text {
+      left: 22px,
+      top: 46px,
+      fill: rgb(26.6667%, 32.1569%, 37.2549%),
+      contents: "6 songs, ready to burn",
+      font-size: 13,
+      font-family: "Lucida Grande",
+      font-style: "Regular"
+    }
+
+    mixTime = text {
+      left: 560px,
+      top: 18px,
+      width: 202px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: "24:16",
+      font-size: 38,
+      font-family: "Menlo",
+      font-style: "Regular",
+      align: .right
+    }
+  }
+
+  tracks = frame {
+    left: 28px,
+    top: 152px,
+    width: 784px,
+    height: 284px,
+    fill: .white,
+    border: rgb(54.5098%, 58.4314%, 63.1373%),
+    overflow: .clip,
+    children: [header, track1, track2, track3, track4, track5, track6],
+
+    header = frame {
+      left: 0px,
+      top: 0px,
+      width: 784px,
+      height: 28px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, .white),
+            stop(100%, rgb(82.7451%, 84.3137%, 86.2745%))
+          ]
+        }
+      },
+      border: {color: rgb(54.5098%, 58.4314%, 63.1373%), sides: .bottom},
+      children: [song, artist, time],
+
+      song = text {
+        left: 56px,
+        top: 6px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Song",
+        font-size: 12,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      artist = text {
+        left: 430px,
+        top: 6px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Artist",
+        font-size: 12,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      time = text {
+        left: 660px,
+        top: 6px,
+        width: 106px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Time",
+        font-size: 12,
+        font-family: "Lucida Grande",
+        font-style: "Bold",
+        align: .right
+      }
+    }
+
+    track1 = frame {
+      left: 0px,
+      top: 28px,
+      width: 784px,
+      height: 38px,
+      fill: rgb(91.3726%, 94.5098%, 99.2157%),
+      children: [number, song, artist, time],
+
+      number = text {
+        left: 16px,
+        top: 10px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "1",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      song = text {
+        left: 56px,
+        top: 10px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Satellite Town",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      artist = text {
+        left: 430px,
+        top: 10px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "Soft Focus",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      time = text {
+        left: 660px,
+        top: 10px,
+        width: 106px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "3:44",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular",
+        align: .right
+      }
+    }
+
+    track2 = frame {
+      left: 0px,
+      top: 66px,
+      width: 784px,
+      height: 38px,
+      fill: .white,
+      children: [number, song, artist, time],
+
+      number = text {
+        left: 16px,
+        top: 10px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "2",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      song = text {
+        left: 56px,
+        top: 10px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Headlights",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      artist = text {
+        left: 430px,
+        top: 10px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "Nova Club",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      time = text {
+        left: 660px,
+        top: 10px,
+        width: 106px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "4:08",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular",
+        align: .right
+      }
+    }
+
+    track3 = frame {
+      left: 0px,
+      top: 104px,
+      width: 784px,
+      height: 38px,
+      fill: rgb(91.3726%, 94.5098%, 99.2157%),
+      children: [number, song, artist, time],
+
+      number = text {
+        left: 16px,
+        top: 10px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "3",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      song = text {
+        left: 56px,
+        top: 10px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Sunbleach",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      artist = text {
+        left: 430px,
+        top: 10px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "June Lake",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      time = text {
+        left: 660px,
+        top: 10px,
+        width: 106px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "3:51",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular",
+        align: .right
+      }
+    }
+
+    track4 = frame {
+      left: 0px,
+      top: 142px,
+      width: 784px,
+      height: 38px,
+      fill: .white,
+      children: [number, song, artist, time],
+
+      number = text {
+        left: 16px,
+        top: 10px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "4",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      song = text {
+        left: 56px,
+        top: 10px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Blue Hour",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      artist = text {
+        left: 430px,
+        top: 10px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "Stereo Park",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      time = text {
+        left: 660px,
+        top: 10px,
+        width: 106px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "4:22",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular",
+        align: .right
+      }
+    }
+
+    track5 = frame {
+      left: 0px,
+      top: 180px,
+      width: 784px,
+      height: 38px,
+      fill: rgb(91.3726%, 94.5098%, 99.2157%),
+      children: [number, song, artist, time],
+
+      number = text {
+        left: 16px,
+        top: 10px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "5",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      song = text {
+        left: 56px,
+        top: 10px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Last Train Home",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      artist = text {
+        left: 430px,
+        top: 10px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "Airwaves",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      time = text {
+        left: 660px,
+        top: 10px,
+        width: 106px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "4:15",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular",
+        align: .right
+      }
+    }
+
+    track6 = frame {
+      left: 0px,
+      top: 218px,
+      width: 784px,
+      height: 38px,
+      fill: .white,
+      children: [number, song, artist, time],
+
+      number = text {
+        left: 16px,
+        top: 10px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "6",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      song = text {
+        left: 56px,
+        top: 10px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Afterglow",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      artist = text {
+        left: 430px,
+        top: 10px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "Nova Club",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      time = text {
+        left: 660px,
+        top: 10px,
+        width: 106px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "3:56",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular",
+        align: .right
+      }
+    }
+  }
+
+  disc = frame {
+    left: 28px,
+    top: 466px,
+    width: 420px,
+    height: 12px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, rgb(60.3922%, 64.3137%, 69.0196%)),
+          stop(100%, rgb(85.098%, 87.451%, 90.1961%))
+        ]
+      }
+    },
+    corner-radius: 6px,
+    overflow: .clip,
+    children: used,
+
+    used = frame {
+      left: 0px,
+      top: 0px,
+      width: 127.4px,
+      height: 12px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(48.6275%, 76.8627%, 100%)),
+            stop(50%, rgb(3.9216%, 38.4314%, 92.1569%)),
+            stop(100%, rgb(20.7843%, 70.5882%, 100%))
+          ]
+        }
+      },
+      corner-radius: 6px,
+      children: shine,
+
+      shine = frame {
+        left: 0px,
+        top: 1px,
+        width: 127.4px,
+        height: 5px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, rgb(100%, 100%, 100%, 81.5686%)),
+              stop(100%, rgb(100%, 100%, 100%, 12.549%))
+            ]
+          }
+        },
+        corner-radius: 3px
+      }
+    }
+  }
+
+  remaining = text {
+    left: 28px,
+    top: 486px,
+    fill: rgb(26.6667%, 32.1569%, 37.2549%),
+    contents: "55:44 left on an 80-minute CD",
+    font-size: 12,
+    font-family: "Lucida Grande",
+    font-style: "Regular"
+  }
+
+  editMix = frame : parts.GelPillGraphite {
+    left: 560px,
+    top: 468px,
+    width: 110px,
+    height: 40px,
+
+    label {
+      contents: "Edit Mix",
+      font-size: 15
+    }
+  }
+
+  burn = frame : parts.GelPill {
+    left: 682px,
+    top: 468px,
+    width: 130px,
+    height: 40px,
+
+    label {
+      contents: "Burn CD",
+      font-size: 15
+    }
+  }
+
+  dim = frame {
+    left: 0px,
+    top: 28px,
+    width: 840px,
+    height: 512px,
+    fill: rgb(12.549%, 18.8235%, 24.7059%, 21.9608%)
+  }
+
+  sheet = frame {
+    left: 170px,
+    top: 28px,
+    width: 500px,
+    height: 262px,
+    fill: rgb(96.8627%, 97.6471%, 98.4314%),
+    border: rgb(54.5098%, 58.4314%, 63.1373%),
+    shadow: {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 37.6471%),
+        offset: point(0px, 10px),
+        blur-radius: 24px
+      }
+    },
+    children: [cd, question, explain, warning, duration, cancel, confirm],
+
+    cd = frame {
+      left: 28px,
+      top: 34px,
+      width: 120px,
+      height: 120px,
+      shadow: {
+        drop-shadow: {
+          color: rgb(6.2745%, 15.6863%, 28.6275%, 31.3726%),
+          offset: point(0px, 2.4px),
+          blur-radius: 7.2px
+        }
+      },
+      corner-radius: 60px,
+      children: [
+        rim,
+        foil,
+        track6,
+        track5,
+        track4,
+        track3,
+        track2,
+        track1,
+        clamp,
+        hub,
+        ring,
+        hole
+      ],
+
+      rim = frame {
+        left: 0px,
+        top: 0px,
+        width: 120px,
+        height: 120px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, .white),
+              stop(25%, rgb(90.1961%, 92.1569%, 94.902%)),
+              stop(50%, rgb(63.1373%, 69.8039%, 78.8235%)),
+              stop(75%, rgb(77.6471%, 83.1373%, 90.5882%)),
+              stop(100%, rgb(96.8627%, 98.4314%, 100%))
+            ]
+          }
+        },
+        border: rgb(6.2745%, 15.6863%, 28.6275%),
+        corner-radius: 60px
+      }
+
+      foil = frame {
+        left: 2px,
+        top: 2px,
+        width: 116px,
+        height: 116px,
+        fill: {
+          angular-gradient: {
+            at: point(50%, 50%),
+            angle: 25deg,
+            stops: [
+              stop(0%, rgb(53.7255%, 59.6078%, 72.9412%)),
+              stop(7.6923%, .white),
+              stop(15.3846%, rgb(65.8824%, 80%, 100%)),
+              stop(23.0769%, rgb(49.8039%, 94.902%, 92.549%)),
+              stop(30.7692%, rgb(100%, 96.0784%, 65.8824%)),
+              stop(38.4615%, rgb(98.8235%, 73.3333%, 91.7647%)),
+              stop(46.1538%, rgb(58.0392%, 59.6078%, 80.3922%)),
+              stop(53.8462%, rgb(85.098%, 88.6274%, 93.3333%)),
+              stop(61.5385%, .white),
+              stop(69.2308%, rgb(61.1765%, 68.6275%, 78.4314%)),
+              stop(76.9231%, rgb(47.451%, 54.1176%, 75.2941%)),
+              stop(84.6154%, rgb(71.7647%, 96.4706%, 100%)),
+              stop(92.3077%, .white),
+              stop(100%, rgb(53.7255%, 59.6078%, 72.9412%))
+            ]
+          }
+        },
+        corner-radius: 58px
+      }
+
+      track6 = frame {
+        left: 22.73px,
+        top: 22.73px,
+        width: 74.54px,
+        height: 74.54px,
+        fill: rgb(11.3725%, 24.7059%, 56.0784%, 69.0196%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 37.27px
+      }
+
+      track5 = frame {
+        left: 24.65px,
+        top: 24.65px,
+        width: 70.7px,
+        height: 70.7px,
+        fill: rgb(100%, 100%, 100%, 0%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 35.35px
+      }
+
+      track4 = frame {
+        left: 26.85px,
+        top: 26.85px,
+        width: 66.3px,
+        height: 66.3px,
+        fill: rgb(100%, 100%, 100%, 0%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 33.15px
+      }
+
+      track3 = frame {
+        left: 29.27px,
+        top: 29.27px,
+        width: 61.46px,
+        height: 61.46px,
+        fill: rgb(100%, 100%, 100%, 0%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 30.73px
+      }
+
+      track2 = frame {
+        left: 31.58px,
+        top: 31.58px,
+        width: 56.84px,
+        height: 56.84px,
+        fill: rgb(100%, 100%, 100%, 0%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 28.42px
+      }
+
+      track1 = frame {
+        left: 34.28px,
+        top: 34.28px,
+        width: 51.43px,
+        height: 51.43px,
+        fill: rgb(100%, 100%, 100%, 0%),
+        border: rgb(100%, 100%, 100%, 81.5686%),
+        corner-radius: 25.72px
+      }
+
+      clamp = frame {
+        left: 37px,
+        top: 37px,
+        width: 46px,
+        height: 46px,
+        fill: rgb(51.3726%, 56.4706%, 64.7059%),
+        corner-radius: 23px
+      }
+
+      hub = frame {
+        left: 39.5px,
+        top: 39.5px,
+        width: 41px,
+        height: 41px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, .white),
+              stop(25%, rgb(90.1961%, 92.1569%, 94.902%)),
+              stop(50%, rgb(63.1373%, 69.8039%, 78.8235%)),
+              stop(75%, rgb(77.6471%, 83.1373%, 90.5882%)),
+              stop(100%, rgb(96.8627%, 98.4314%, 100%))
+            ]
+          }
+        },
+        corner-radius: 20.5px
+      }
+
+      ring = frame {
+        left: 47px,
+        top: 47px,
+        width: 26px,
+        height: 26px,
+        fill: rgb(47.0588%, 52.549%, 63.5294%),
+        corner-radius: 13px
+      }
+
+      hole = frame {
+        left: 52.5px,
+        top: 52.5px,
+        width: 15px,
+        height: 15px,
+        fill: rgb(93.7255%, 95.2941%, 97.6471%),
+        corner-radius: 7.5px
+      }
+    }
+
+    question = text {
+      left: 172px,
+      top: 32px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: "Burn “Summer Signal”?",
+      font-size: 18,
+      font-family: "Lucida Grande",
+      font-style: "Bold"
+    }
+
+    explain = text {
+      left: 172px,
+      top: 64px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: "All 6 songs fit, with 55:44 to spare.\nIt burns as an audio CD, not a data disc.",
+      font-size: 13,
+      font-family: "Lucida Grande",
+      font-style: "Regular",
+      line-height: 1.4
+    }
+
+    warning = text {
+      left: 172px,
+      top: 118px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: "A CD-R can only be burned once.",
+      font-size: 13,
+      font-family: "Lucida Grande",
+      font-style: "Bold"
+    }
+
+    duration = text {
+      left: 172px,
+      top: 142px,
+      fill: rgb(26.6667%, 32.1569%, 37.2549%),
+      contents: "Leave the disc in until it ejects.",
+      font-size: 12,
+      font-family: "Lucida Grande",
+      font-style: "Regular"
+    }
+
+    cancel = frame : parts.GelPillGraphite {
+      left: 226px,
+      top: 200px,
+      width: 110px,
+      height: 40px,
+
+      label {
+        contents: "Cancel",
+        font-size: 15
+      }
+    }
+
+    confirm = frame : parts.GelPill {
+      left: 348px,
+      top: 200px,
+      width: 130px,
+      height: 40px,
+
+      label {
+        contents: "Burn CD",
+        font-size: 15
+      }
+    }
+  }
+}
+
+MetalMarkers = frame {
+  doc: "Marking tracks. Fix a track start by ear, one question at a time. Move the marker, never the audio.",
+  left: 1160px,
+  top: 720px,
+  width: 840px,
+  height: 540px,
+  fill: {
+    linear-gradient: {
+      angle: 100deg,
+      stops: [
+        stop(0%, rgb(76.0784%, 76.0784%, 76.0784%)),
+        stop(25%, rgb(87.0588%, 87.0588%, 87.0588%)),
+        stop(50%, rgb(73.7255%, 73.7255%, 73.7255%)),
+        stop(75%, .lightgray),
+        stop(100%, rgb(72.549%, 72.549%, 72.549%))
+      ]
+    }
+  },
+  border: rgb(54.1176%, 54.1176%, 54.1176%),
+  shadow: {
+    drop-shadow: {
+      color: rgb(0%, 0%, 0%, 21.9608%),
+      offset: point(0px, 10px),
+      blur-radius: 28px
+    }
+  },
+  corner-radius: 10px,
+  overflow: .clip,
+  children: [
+    grain,
+    lights,
+    windowTitle,
+    mixHeading,
+    mixTime,
+    mix,
+    joinPanel,
+    safe,
+    remove,
+    done
+  ],
+
+  grain = asset {
+    left: 0px,
+    top: 0px,
+    width: 840px,
+    height: 540px,
+    contents: brushedTexture
+  }
+
+  lights = frame : parts.TrafficLights {
+    left: 14px,
+    top: 10px
+  }
+
+  windowTitle = text {
+    left: 0px,
+    top: 8px,
+    width: 840px,
+    fill: rgb(8.6275%, 12.549%, 16.4706%),
+    contents: "Summer Signal",
+    font-size: 13,
+    font-family: "Lucida Grande",
+    font-style: "Bold",
+    align: .center
+  }
+
+  mixHeading = text {
+    left: 30px,
+    top: 44px,
+    fill: rgb(8.6275%, 12.549%, 16.4706%),
+    contents: "Whole mix",
+    font-size: 13,
+    font-family: "Lucida Grande",
+    font-style: "Bold"
+  }
+
+  mixTime = text {
+    left: 610px,
+    top: 44px,
+    width: 200px,
+    fill: rgb(8.6275%, 12.549%, 16.4706%),
+    contents: "24:16",
+    font-size: 13,
+    font-family: "Lucida Grande",
+    font-style: "Regular",
+    align: .right
+  }
+
+  mix = frame {
+    left: 30px,
+    top: 68px,
+    width: 780px,
+    height: 112px,
+    fill: rgb(95.2941%, 96.4706%, 90.1961%),
+    border: rgb(35.6863%, 38.4314%, 34.1176%),
+    shadow: {
+      drop-shadow: {
+        color: rgb(100%, 100%, 100%, 80%),
+        offset: point(0px, 1px),
+        blur-radius: 0px
+      }
+    },
+    corner-radius: 4px,
+    overflow: .clip,
+    children: [wave, track1, track2, track3, track4, track5, track6],
+
+    wave = asset {
+      left: 0px,
+      top: 34px,
+      width: 780px,
+      height: 72px,
+      contents: waveMix
+    }
+
+    track1 = frame {
+      left: 0px,
+      top: 0px,
+      width: 120px,
+      height: 112px,
+      fill: rgb(100%, 100%, 100%, 0%),
+      border: {color: rgb(40%, 43.9216%, 47.8431%), sides: .left},
+      children: label,
+
+      label = frame {
+        left: 0px,
+        top: 0px,
+        width: 120px,
+        height: 26px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, rgb(99.2157%, 99.2157%, 99.2157%)),
+              stop(100%, rgb(81.1765%, 82.7451%, 84.7059%))
+            ]
+          }
+        },
+        children: [name, time],
+
+        name = text {
+          left: 8px,
+          top: 5px,
+          fill: rgb(8.6275%, 12.549%, 16.4706%),
+          contents: "1",
+          font-size: 13,
+          font-family: "Lucida Grande",
+          font-style: "Bold"
+        }
+
+        time = text {
+          left: 30px,
+          top: 6px,
+          width: 80px,
+          fill: rgb(26.6667%, 32.1569%, 37.2549%),
+          contents: "3:44",
+          font-size: 12,
+          font-family: "Lucida Grande",
+          font-style: "Regular",
+          align: .right
+        }
+      }
+    }
+
+    track2 = frame {
+      left: 120px,
+      top: 0px,
+      width: 132.86px,
+      height: 112px,
+      fill: rgb(100%, 100%, 100%, 0%),
+      border: {color: rgb(40%, 43.9216%, 47.8431%), sides: .left},
+      children: label,
+
+      label = frame {
+        left: 0px,
+        top: 0px,
+        width: 132.86px,
+        height: 26px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, rgb(99.2157%, 99.2157%, 99.2157%)),
+              stop(100%, rgb(81.1765%, 82.7451%, 84.7059%))
+            ]
+          }
+        },
+        children: [name, time],
+
+        name = text {
+          left: 8px,
+          top: 5px,
+          fill: rgb(8.6275%, 12.549%, 16.4706%),
+          contents: "2",
+          font-size: 13,
+          font-family: "Lucida Grande",
+          font-style: "Bold"
+        }
+
+        time = text {
+          left: 30px,
+          top: 6px,
+          width: 92.86px,
+          fill: rgb(26.6667%, 32.1569%, 37.2549%),
+          contents: "4:08",
+          font-size: 12,
+          font-family: "Lucida Grande",
+          font-style: "Regular",
+          align: .right
+        }
+      }
+    }
+
+    track3 = frame {
+      left: 252.86px,
+      top: 0px,
+      width: 123.75px,
+      height: 112px,
+      fill: rgb(100%, 100%, 100%, 0%),
+      border: {color: rgb(40%, 43.9216%, 47.8431%), sides: .left},
+      children: label,
+
+      label = frame {
+        left: 0px,
+        top: 0px,
+        width: 123.75px,
+        height: 26px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, rgb(99.2157%, 99.2157%, 99.2157%)),
+              stop(100%, rgb(81.1765%, 82.7451%, 84.7059%))
+            ]
+          }
+        },
+        children: [name, time],
+
+        name = text {
+          left: 8px,
+          top: 5px,
+          fill: rgb(8.6275%, 12.549%, 16.4706%),
+          contents: "3",
+          font-size: 13,
+          font-family: "Lucida Grande",
+          font-style: "Bold"
+        }
+
+        time = text {
+          left: 30px,
+          top: 6px,
+          width: 83.75px,
+          fill: rgb(26.6667%, 32.1569%, 37.2549%),
+          contents: "3:51",
+          font-size: 12,
+          font-family: "Lucida Grande",
+          font-style: "Regular",
+          align: .right
+        }
+      }
+    }
+
+    track4 = frame {
+      left: 376.61px,
+      top: 0px,
+      width: 140.36px,
+      height: 112px,
+      fill: rgb(29.0196%, 60.7843%, 100%, 18.8235%),
+      border: {
+        color: rgb(11.3725%, 37.2549%, 76.8627%),
+        width: 2px,
+        sides: .left
+      },
+      children: label,
+
+      label = frame {
+        left: 0px,
+        top: 0px,
+        width: 140.36px,
+        height: 26px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, rgb(43.5294%, 69.4118%, 96.0784%)),
+              stop(100%, rgb(11.3725%, 37.2549%, 76.8627%))
+            ]
+          }
+        },
+        children: [name, time],
+
+        name = text {
+          left: 8px,
+          top: 5px,
+          fill: .white,
+          contents: "4",
+          font-size: 13,
+          font-family: "Lucida Grande",
+          font-style: "Bold"
+        }
+
+        time = text {
+          left: 30px,
+          top: 6px,
+          width: 100.36px,
+          fill: .white,
+          contents: "4:22",
+          font-size: 12,
+          font-family: "Lucida Grande",
+          font-style: "Regular",
+          align: .right
+        }
+      }
+    }
+
+    track5 = frame {
+      left: 516.96px,
+      top: 0px,
+      width: 136.61px,
+      height: 112px,
+      fill: rgb(100%, 100%, 100%, 0%),
+      border: {color: rgb(40%, 43.9216%, 47.8431%), sides: .left},
+      children: label,
+
+      label = frame {
+        left: 0px,
+        top: 0px,
+        width: 136.61px,
+        height: 26px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, rgb(99.2157%, 99.2157%, 99.2157%)),
+              stop(100%, rgb(81.1765%, 82.7451%, 84.7059%))
+            ]
+          }
+        },
+        children: [name, time],
+
+        name = text {
+          left: 8px,
+          top: 5px,
+          fill: rgb(8.6275%, 12.549%, 16.4706%),
+          contents: "5",
+          font-size: 13,
+          font-family: "Lucida Grande",
+          font-style: "Bold"
+        }
+
+        time = text {
+          left: 30px,
+          top: 6px,
+          width: 96.61px,
+          fill: rgb(26.6667%, 32.1569%, 37.2549%),
+          contents: "4:15",
+          font-size: 12,
+          font-family: "Lucida Grande",
+          font-style: "Regular",
+          align: .right
+        }
+      }
+    }
+
+    track6 = frame {
+      left: 653.57px,
+      top: 0px,
+      width: 126.43px,
+      height: 112px,
+      fill: rgb(100%, 100%, 100%, 0%),
+      border: {color: rgb(40%, 43.9216%, 47.8431%), sides: .left},
+      children: label,
+
+      label = frame {
+        left: 0px,
+        top: 0px,
+        width: 126.43px,
+        height: 26px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, rgb(99.2157%, 99.2157%, 99.2157%)),
+              stop(100%, rgb(81.1765%, 82.7451%, 84.7059%))
+            ]
+          }
+        },
+        children: [name, time],
+
+        name = text {
+          left: 8px,
+          top: 5px,
+          fill: rgb(8.6275%, 12.549%, 16.4706%),
+          contents: "6",
+          font-size: 13,
+          font-family: "Lucida Grande",
+          font-style: "Bold"
+        }
+
+        time = text {
+          left: 30px,
+          top: 6px,
+          width: 86.43px,
+          fill: rgb(26.6667%, 32.1569%, 37.2549%),
+          contents: "3:56",
+          font-size: 12,
+          font-family: "Lucida Grande",
+          font-style: "Regular",
+          align: .right
+        }
+      }
+    }
+  }
+
+  joinPanel = frame {
+    left: 30px,
+    top: 204px,
+    width: 780px,
+    height: 248px,
+    fill: rgb(100%, 100%, 100%, 78.4314%),
+    border: rgb(54.1176%, 56.0784%, 58.0392%),
+    corner-radius: 8px,
+    children: [question, hint, join, listen, position, earlier, later, nudge],
+
+    question = text {
+      left: 22px,
+      top: 18px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: "Where does track 4 start?",
+      font-size: 19,
+      font-family: "Lucida Grande",
+      font-style: "Bold"
+    }
+
+    hint = text {
+      left: 22px,
+      top: 46px,
+      fill: rgb(26.6667%, 32.1569%, 37.2549%),
+      contents: "Drag the marker into the quiet gap, then listen.",
+      font-size: 13,
+      font-family: "Lucida Grande",
+      font-style: "Regular"
+    }
+
+    join = frame {
+      left: 22px,
+      top: 78px,
+      width: 520px,
+      height: 146px,
+      fill: rgb(95.2941%, 96.4706%, 90.1961%),
+      border: rgb(35.6863%, 38.4314%, 34.1176%),
+      corner-radius: 4px,
+      overflow: .clip,
+      children: [before, after, wave, marker, handle],
+
+      before = text {
+        left: 12px,
+        top: 9px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "Track 3",
+        font-size: 12,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      after = text {
+        left: 240px,
+        top: 9px,
+        fill: rgb(9.0196%, 30.9804%, 65.098%),
+        contents: "Track 4",
+        font-size: 12,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      wave = asset {
+        left: 0px,
+        top: 38px,
+        width: 520px,
+        height: 96px,
+        contents: waveJoin
+      }
+
+      marker = frame {
+        left: 225px,
+        top: 0px,
+        width: 3px,
+        height: 146px,
+        fill: rgb(11.3725%, 37.2549%, 76.8627%)
+      }
+
+      handle = frame {
+        left: 213px,
+        top: 128px,
+        width: 27px,
+        height: 18px,
+        fill: rgb(11.3725%, 37.2549%, 76.8627%),
+        corner-radius: 4px,
+        children: grip,
+
+        grip = asset {
+          left: 7px,
+          top: 2px,
+          width: 13px,
+          height: 13px,
+          fill: .white,
+          contents: markerIcon
+        }
+      }
+    }
+
+    listen = frame : parts.GelPill {
+      left: 568px,
+      top: 78px,
+      width: 190px,
+      height: 44px,
+
+      label {
+        contents: "Listen to the Join",
+        font-size: 14
+      }
+    }
+
+    position = text {
+      left: 568px,
+      top: 138px,
+      width: 190px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: "11:43.0",
+      font-size: 24,
+      font-family: "Menlo",
+      font-style: "Regular",
+      align: .center
+    }
+
+    earlier = frame : parts.GelRoundGraphite {
+      left: 584px,
+      top: 176px,
+      width: 44px,
+      height: 44px,
+      corner-radius: 22px,
+
+      glyph {
+        width: 18px,
+        height: 18px,
+        contents: backIcon
+      }
+    }
+
+    later = frame : parts.GelRoundGraphite {
+      left: 698px,
+      top: 176px,
+      width: 44px,
+      height: 44px,
+      corner-radius: 22px,
+
+      glyph {
+        width: 18px,
+        height: 18px,
+        contents: forwardIcon
+      }
+    }
+
+    nudge = text {
+      left: 628px,
+      top: 190px,
+      width: 70px,
+      fill: rgb(26.6667%, 32.1569%, 37.2549%),
+      contents: "Nudge",
+      font-size: 12,
+      font-family: "Lucida Grande",
+      font-style: "Regular",
+      align: .center
+    }
+  }
+
+  safe = text {
+    left: 30px,
+    top: 484px,
+    fill: rgb(8.6275%, 12.549%, 16.4706%),
+    contents: "Your recording stays untouched. Only the markers move.",
+    font-size: 13,
+    font-family: "Lucida Grande",
+    font-style: "Regular"
+  }
+
+  remove = frame : parts.GelPillGraphite {
+    left: 510px,
+    top: 472px,
+    width: 160px,
+    height: 40px,
+
+    label {
+      contents: "Remove Marker",
+      font-size: 14
+    }
+  }
+
+  done = frame : parts.GelPill {
+    left: 682px,
+    top: 472px,
+    width: 128px,
+    height: 40px,
+
+    label {
+      contents: "Done",
+      font-size: 15
+    }
+  }
+}
+
+NowNames = frame {
+  doc: "Naming songs together. The app guesses, you confirm or correct. Big type for two people at one screen.",
+  left: 2320px,
+  top: 720px,
+  width: 840px,
+  height: 540px,
+  fill: {
+    linear-gradient: {
+      angle: 125deg,
+      stops: [
+        stop(0%, rgb(72.1569%, 89.4118%, 100%)),
+        stop(33.3333%, rgb(93.3333%, 97.6471%, 100%)),
+        stop(66.6667%, rgb(95.2941%, 94.902%, 100%)),
+        stop(100%, rgb(86.2745%, 87.451%, 98.0392%))
+      ]
+    }
+  },
+  border: rgb(100%, 100%, 100%, 80%),
+  shadow: {
+    drop-shadow: {
+      color: rgb(0%, 0%, 0%, 21.9608%),
+      offset: point(0px, 10px),
+      blur-radius: 28px
+    }
+  },
+  corner-radius: 18px,
+  overflow: .clip,
+  children: [lights, windowTitle, tracks, song, cd, progress, later, continue],
+
+  lights = frame : parts.TrafficLights {
+    left: 18px,
+    top: 18px
+  }
+
+  windowTitle = text {
+    left: 0px,
+    top: 16px,
+    width: 840px,
+    fill: rgb(8.6275%, 12.549%, 16.4706%),
+    contents: "Summer Signal",
+    font-size: 14,
+    font-family: "Lucida Grande",
+    font-style: "Bold",
+    align: .center
+  }
+
+  tracks = frame {
+    left: 28px,
+    top: 56px,
+    width: 298px,
+    height: 360px,
+    fill: rgb(100%, 100%, 100%, 56.4706%),
+    border: .white,
+    corner-radius: 18px,
+    children: [track1, track2, track3, track4, track5, track6],
+
+    track1 = frame {
+      left: 8px,
+      top: 8px,
+      width: 282px,
+      height: 54px,
+      fill: rgb(100%, 100%, 100%, 0%),
+      corner-radius: 12px,
+      children: [number, song, artist, tick],
+
+      number = text {
+        left: 16px,
+        top: 18px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "1",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      song = text {
+        left: 44px,
+        top: 9px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Satellite Town",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      artist = text {
+        left: 44px,
+        top: 30px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "Soft Focus",
+        font-size: 12,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      tick = asset {
+        left: 250px,
+        top: 20px,
+        width: 16px,
+        height: 16px,
+        fill: rgb(10.5882%, 47.8431%, 24.3137%),
+        contents: checkIcon
+      }
+    }
+
+    track2 = frame {
+      left: 8px,
+      top: 66px,
+      width: 282px,
+      height: 54px,
+      fill: rgb(100%, 100%, 100%, 0%),
+      corner-radius: 12px,
+      children: [number, song, artist, tick],
+
+      number = text {
+        left: 16px,
+        top: 18px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "2",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      song = text {
+        left: 44px,
+        top: 9px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Headlights",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      artist = text {
+        left: 44px,
+        top: 30px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "Nova Club",
+        font-size: 12,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      tick = asset {
+        left: 250px,
+        top: 20px,
+        width: 16px,
+        height: 16px,
+        fill: rgb(10.5882%, 47.8431%, 24.3137%),
+        contents: checkIcon
+      }
+    }
+
+    track3 = frame {
+      left: 8px,
+      top: 124px,
+      width: 282px,
+      height: 54px,
+      fill: rgb(100%, 100%, 100%, 0%),
+      corner-radius: 12px,
+      children: [number, song, artist, tick],
+
+      number = text {
+        left: 16px,
+        top: 18px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "3",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      song = text {
+        left: 44px,
+        top: 9px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Sunbleach",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      artist = text {
+        left: 44px,
+        top: 30px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "June Lake",
+        font-size: 12,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      tick = asset {
+        left: 250px,
+        top: 20px,
+        width: 16px,
+        height: 16px,
+        fill: rgb(10.5882%, 47.8431%, 24.3137%),
+        contents: checkIcon
+      }
+    }
+
+    track4 = frame {
+      left: 8px,
+      top: 182px,
+      width: 282px,
+      height: 54px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(35.2941%, 64.7059%, 96.4706%)),
+            stop(100%, rgb(11.3725%, 38.4314%, 81.1765%))
+          ]
+        }
+      },
+      corner-radius: 12px,
+      children: [number, song, time],
+
+      number = text {
+        left: 16px,
+        top: 18px,
+        fill: .white,
+        contents: "4",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      song = text {
+        left: 44px,
+        top: 18px,
+        fill: .white,
+        contents: "Track 4",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      time = text {
+        left: 180px,
+        top: 18px,
+        width: 86px,
+        fill: .white,
+        contents: "4:22",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular",
+        align: .right
+      }
+    }
+
+    track5 = frame {
+      left: 8px,
+      top: 240px,
+      width: 282px,
+      height: 54px,
+      fill: rgb(100%, 100%, 100%, 0%),
+      corner-radius: 12px,
+      children: [number, song, time],
+
+      number = text {
+        left: 16px,
+        top: 18px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "5",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      song = text {
+        left: 44px,
+        top: 18px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Track 5",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      time = text {
+        left: 180px,
+        top: 18px,
+        width: 86px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "4:15",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular",
+        align: .right
+      }
+    }
+
+    track6 = frame {
+      left: 8px,
+      top: 298px,
+      width: 282px,
+      height: 54px,
+      fill: rgb(100%, 100%, 100%, 0%),
+      corner-radius: 12px,
+      children: [number, song, time],
+
+      number = text {
+        left: 16px,
+        top: 18px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "6",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      song = text {
+        left: 44px,
+        top: 18px,
+        fill: rgb(8.6275%, 12.549%, 16.4706%),
+        contents: "Track 6",
+        font-size: 14,
+        font-family: "Lucida Grande",
+        font-style: "Regular"
+      }
+
+      time = text {
+        left: 180px,
+        top: 18px,
+        width: 86px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "3:56",
+        font-size: 13,
+        font-family: "Lucida Grande",
+        font-style: "Regular",
+        align: .right
+      }
+    }
+  }
+
+  song = frame {
+    left: 344px,
+    top: 56px,
+    width: 468px,
+    height: 360px,
+    fill: rgb(100%, 100%, 100%, 84.7059%),
+    border: .white,
+    shadow: {
+      drop-shadow: {
+        color: rgb(6.2745%, 15.6863%, 28.6275%, 13.3333%),
+        offset: point(0px, 4px),
+        blur-radius: 16px
+      }
+    },
+    corner-radius: 18px,
+    children: [
+      eyebrow,
+      guess,
+      guessArtist,
+      play,
+      songField,
+      artistField,
+      wrong,
+      right
+    ],
+
+    eyebrow = text {
+      left: 32px,
+      top: 28px,
+      fill: rgb(26.6667%, 32.1569%, 37.2549%),
+      contents: "Track 4 sounds like",
+      font-size: 15,
+      font-family: "Lucida Grande",
+      font-style: "Regular"
+    }
+
+    guess = text {
+      left: 32px,
+      top: 50px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: "Blue Hour",
+      font-size: 40,
+      font-family: "Lucida Grande",
+      font-style: "Bold"
+    }
+
+    guessArtist = text {
+      left: 32px,
+      top: 102px,
+      fill: rgb(26.6667%, 32.1569%, 37.2549%),
+      contents: "Stereo Park",
+      font-size: 20,
+      font-family: "Lucida Grande",
+      font-style: "Regular"
+    }
+
+    play = frame : parts.GelRound {
+      left: 380px,
+      top: 42px,
+      width: 56px,
+      height: 56px,
+      corner-radius: 28px,
+
+      glyph {
+        width: 22px,
+        height: 22px,
+        contents: playIcon
+      }
+    }
+
+    songField = frame {
+      left: 32px,
+      top: 148px,
+      width: 404px,
+      height: 58px,
+      children: [label, box],
+
+      label = text {
+        left: 0px,
+        top: 0px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "Song",
+        font-size: 12,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      box = frame {
+        left: 0px,
+        top: 20px,
+        width: 404px,
+        height: 38px,
+        fill: .white,
+        border: rgb(56.0784%, 63.9216%, 74.1176%),
+        shadow: {
+          inner-shadow: {
+            color: rgb(0%, 0%, 0%, 13.3333%),
+            offset: point(0px, 1px),
+            blur-radius: 3px
+          }
+        },
+        corner-radius: 8px,
+        children: value,
+
+        value = text {
+          left: 12px,
+          top: 8px,
+          fill: rgb(8.6275%, 12.549%, 16.4706%),
+          contents: "Blue Hour",
+          font-size: 17,
+          font-family: "Lucida Grande",
+          font-style: "Bold"
+        }
+      }
+    }
+
+    artistField = frame {
+      left: 32px,
+      top: 218px,
+      width: 404px,
+      height: 58px,
+      children: [label, box],
+
+      label = text {
+        left: 0px,
+        top: 0px,
+        fill: rgb(26.6667%, 32.1569%, 37.2549%),
+        contents: "Artist",
+        font-size: 12,
+        font-family: "Lucida Grande",
+        font-style: "Bold"
+      }
+
+      box = frame {
+        left: 0px,
+        top: 20px,
+        width: 404px,
+        height: 38px,
+        fill: .white,
+        border: rgb(56.0784%, 63.9216%, 74.1176%),
+        shadow: {
+          inner-shadow: {
+            color: rgb(0%, 0%, 0%, 13.3333%),
+            offset: point(0px, 1px),
+            blur-radius: 3px
+          }
+        },
+        corner-radius: 8px,
+        children: value,
+
+        value = text {
+          left: 12px,
+          top: 8px,
+          fill: rgb(8.6275%, 12.549%, 16.4706%),
+          contents: "Stereo Park",
+          font-size: 17,
+          font-family: "Lucida Grande",
+          font-style: "Bold"
+        }
+      }
+    }
+
+    wrong = frame : parts.GelPillGraphite {
+      left: 32px,
+      top: 298px,
+      width: 160px,
+      height: 40px,
+
+      label {
+        contents: "Not This Song",
+        font-size: 14
+      }
+    }
+
+    right = frame : parts.GelPill {
+      left: 204px,
+      top: 298px,
+      width: 232px,
+      height: 40px,
+
+      label {
+        contents: "That’s It",
+        font-size: 16
+      }
+    }
+  }
+
+  cd = frame {
+    left: 28px,
+    top: 436px,
+    width: 76px,
+    height: 76px,
+    shadow: {
+      drop-shadow: {
+        color: rgb(6.2745%, 15.6863%, 28.6275%, 31.3726%),
+        offset: point(0px, 1.52px),
+        blur-radius: 4.56px
+      }
+    },
+    corner-radius: 38px,
+    children: [
+      rim,
+      foil,
+      track6,
+      track5,
+      track4,
+      track3,
+      track2,
+      track1,
+      clamp,
+      hub,
+      ring,
+      hole
+    ],
+
+    rim = frame {
+      left: 0px,
+      top: 0px,
+      width: 76px,
+      height: 76px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, .white),
+            stop(25%, rgb(90.1961%, 92.1569%, 94.902%)),
+            stop(50%, rgb(63.1373%, 69.8039%, 78.8235%)),
+            stop(75%, rgb(77.6471%, 83.1373%, 90.5882%)),
+            stop(100%, rgb(96.8627%, 98.4314%, 100%))
+          ]
+        }
+      },
+      border: rgb(6.2745%, 15.6863%, 28.6275%),
+      corner-radius: 38px
+    }
+
+    foil = frame {
+      left: 1.27px,
+      top: 1.27px,
+      width: 73.47px,
+      height: 73.47px,
+      fill: {
+        angular-gradient: {
+          at: point(50%, 50%),
+          angle: 25deg,
+          stops: [
+            stop(0%, rgb(53.7255%, 59.6078%, 72.9412%)),
+            stop(7.6923%, .white),
+            stop(15.3846%, rgb(65.8824%, 80%, 100%)),
+            stop(23.0769%, rgb(49.8039%, 94.902%, 92.549%)),
+            stop(30.7692%, rgb(100%, 96.0784%, 65.8824%)),
+            stop(38.4615%, rgb(98.8235%, 73.3333%, 91.7647%)),
+            stop(46.1538%, rgb(58.0392%, 59.6078%, 80.3922%)),
+            stop(53.8462%, rgb(85.098%, 88.6274%, 93.3333%)),
+            stop(61.5385%, .white),
+            stop(69.2308%, rgb(61.1765%, 68.6275%, 78.4314%)),
+            stop(76.9231%, rgb(47.451%, 54.1176%, 75.2941%)),
+            stop(84.6154%, rgb(71.7647%, 96.4706%, 100%)),
+            stop(92.3077%, .white),
+            stop(100%, rgb(53.7255%, 59.6078%, 72.9412%))
+          ]
+        }
+      },
+      corner-radius: 36.73px
+    }
+
+    track6 = frame {
+      left: 14.4px,
+      top: 14.4px,
+      width: 47.21px,
+      height: 47.21px,
+      fill: rgb(11.3725%, 24.7059%, 56.0784%, 69.0196%),
+      border: rgb(100%, 100%, 100%, 81.5686%),
+      corner-radius: 23.6px
+    }
+
+    track5 = frame {
+      left: 15.61px,
+      top: 15.61px,
+      width: 44.78px,
+      height: 44.78px,
+      fill: rgb(100%, 100%, 100%, 0%),
+      border: rgb(100%, 100%, 100%, 81.5686%),
+      corner-radius: 22.39px
+    }
+
+    track4 = frame {
+      left: 17px,
+      top: 17px,
+      width: 41.99px,
+      height: 41.99px,
+      fill: rgb(100%, 100%, 100%, 0%),
+      border: rgb(100%, 100%, 100%, 81.5686%),
+      corner-radius: 21px
+    }
+
+    track3 = frame {
+      left: 18.54px,
+      top: 18.54px,
+      width: 38.92px,
+      height: 38.92px,
+      fill: rgb(100%, 100%, 100%, 0%),
+      border: rgb(100%, 100%, 100%, 81.5686%),
+      corner-radius: 19.46px
+    }
+
+    track2 = frame {
+      left: 20px,
+      top: 20px,
+      width: 36px,
+      height: 36px,
+      fill: rgb(100%, 100%, 100%, 0%),
+      border: rgb(100%, 100%, 100%, 81.5686%),
+      corner-radius: 18px
+    }
+
+    track1 = frame {
+      left: 21.71px,
+      top: 21.71px,
+      width: 32.57px,
+      height: 32.57px,
+      fill: rgb(100%, 100%, 100%, 0%),
+      border: rgb(100%, 100%, 100%, 81.5686%),
+      corner-radius: 16.29px
+    }
+
+    clamp = frame {
+      left: 23.43px,
+      top: 23.43px,
+      width: 29.13px,
+      height: 29.13px,
+      fill: rgb(51.3726%, 56.4706%, 64.7059%),
+      corner-radius: 14.57px
+    }
+
+    hub = frame {
+      left: 25.02px,
+      top: 25.02px,
+      width: 25.97px,
+      height: 25.97px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, .white),
+            stop(25%, rgb(90.1961%, 92.1569%, 94.902%)),
+            stop(50%, rgb(63.1373%, 69.8039%, 78.8235%)),
+            stop(75%, rgb(77.6471%, 83.1373%, 90.5882%)),
+            stop(100%, rgb(96.8627%, 98.4314%, 100%))
+          ]
+        }
+      },
+      corner-radius: 12.98px
+    }
+
+    ring = frame {
+      left: 29.77px,
+      top: 29.77px,
+      width: 16.47px,
+      height: 16.47px,
+      fill: rgb(47.0588%, 52.549%, 63.5294%),
+      corner-radius: 8.23px
+    }
+
+    hole = frame {
+      left: 33.25px,
+      top: 33.25px,
+      width: 9.5px,
+      height: 9.5px,
+      fill: rgb(93.7255%, 95.2941%, 97.6471%),
+      corner-radius: 4.75px
+    }
+  }
+
+  progress = text {
+    left: 120px,
+    top: 452px,
+    fill: rgb(8.6275%, 12.549%, 16.4706%),
+    contents: "3 of 6 songs named",
+    font-size: 16,
+    font-family: "Lucida Grande",
+    font-style: "Bold"
+  }
+
+  later = text {
+    left: 120px,
+    top: 476px,
+    fill: rgb(26.6667%, 32.1569%, 37.2549%),
+    contents: "You can burn without finishing the names.",
+    font-size: 13,
+    font-family: "Lucida Grande",
+    font-style: "Regular"
+  }
+
+  continue = frame : parts.GelPillGraphite {
+    left: 664px,
+    top: 456px,
+    width: 148px,
+    height: 40px,
+
+    label {
+      contents: "Finish Later",
+      font-size: 14
+    }
+  }
+}
