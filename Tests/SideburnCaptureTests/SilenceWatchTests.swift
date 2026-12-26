@@ -1,5 +1,5 @@
 import Testing
-@testable import MixtapeCapture
+@testable import SideburnCapture
 
 @Suite struct SilenceWatchTests {
     @Test func warnsOnceWhenPlaybackArrivesAsSilence() {

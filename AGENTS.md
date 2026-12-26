@@ -1,8 +1,8 @@
-# Mixtape
+# Sideburn
 
 Record a mix together from whatever the Mac is playing, then burn it to an audio CD.
 
-- The spec, task cards and session handoff live in the "Mixtape" page in Ray's
+- The spec, task cards and session handoff live in the "Sideburn" page in Ray's
   personal Notion. Pick the lowest numbered Ready card, record its Result there,
   and refresh the handoff at the end of a session.
 - Capture system output only. Never open the microphone.

@@ -2,11 +2,11 @@
 import PackageDescription
 
 let package = Package(
-    name: "Mixtape",
+    name: "Sideburn",
     platforms: [.macOS(.v15)],
     targets: [
-        .target(name: "MixtapeCapture"),
-        .executableTarget(name: "MixtapeRecorder", dependencies: ["MixtapeCapture"]),
-        .testTarget(name: "MixtapeCaptureTests", dependencies: ["MixtapeCapture"]),
+        .target(name: "SideburnCapture"),
+        .executableTarget(name: "SideburnRecorder", dependencies: ["SideburnCapture"]),
+        .testTarget(name: "SideburnCaptureTests", dependencies: ["SideburnCapture"]),
     ]
 )

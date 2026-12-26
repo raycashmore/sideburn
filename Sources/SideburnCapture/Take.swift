@@ -7,7 +7,7 @@ import Synchronization
 /// `receive` runs on Core Audio's real-time thread and only touches the ring,
 /// `expectedSampleTime` and `droppedFrames`. Everything else is confined to `queue`.
 final class Take: @unchecked Sendable {
-    private let queue = DispatchQueue(label: "mixtape.writer", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "sideburn.writer", qos: .userInitiated)
     /// About ten seconds, enough to ride out a slow disk.
     private let ring = StereoRing(capacity: 1 << 19)
     private let droppedFrames = Atomic<Int>(0)

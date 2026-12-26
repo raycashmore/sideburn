@@ -14,7 +14,7 @@ final class SystemAudioTap {
 
     init() throws {
         let description = CATapDescription(stereoGlobalTapButExcludeProcesses: [])
-        description.name = "Mixtape"
+        description.name = "Sideburn"
         description.isPrivate = true
         description.muteBehavior = .unmuted
         uuid = description.uuid
@@ -43,7 +43,7 @@ final class SystemAudioTap {
     /// `handler` runs on Core Audio's real-time thread.
     func start(handler: @escaping (UnsafePointer<AudioBufferList>, AudioTimeStamp) -> Void) throws {
         let aggregate: [String: Any] = [
-            kAudioAggregateDeviceNameKey: "Mixtape",
+            kAudioAggregateDeviceNameKey: "Sideburn",
             kAudioAggregateDeviceUIDKey: UUID().uuidString,
             kAudioAggregateDeviceIsPrivateKey: true,
             kAudioAggregateDeviceTapListKey: [[kAudioSubTapUIDKey: uuid.uuidString]],

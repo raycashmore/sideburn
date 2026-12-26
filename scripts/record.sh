@@ -3,7 +3,7 @@
 # Without a duration, press Control-C to stop.
 set -euo pipefail
 cd "${0:A:h}/.."
-app="$PWD/build/Mixtape Recorder.app"
+app="$PWD/build/Sideburn Recorder.app"
 [[ -d "$app" ]] || scripts/build-app.sh
 
 mkdir -p recordings
@@ -11,7 +11,7 @@ output="$PWD/recordings/$(date +%Y-%m-%d-%H%M%S).caf"
 log="${output:r}.log"
 : > "$log"
 
-# Opened as an app so macOS asks for permission for Mixtape, not the terminal.
+# Opened as an app so macOS asks for permission for Sideburn, not the terminal.
 open -n -W --stdout "$log" --stderr "$log" "$app" --args "$output" "$@" &
 opener=$!
 tail -f "$log" &

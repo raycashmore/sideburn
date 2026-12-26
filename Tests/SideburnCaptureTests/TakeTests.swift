@@ -1,7 +1,7 @@
 import AVFAudio
 import Foundation
 import Testing
-@testable import MixtapeCapture
+@testable import SideburnCapture
 
 @Suite struct TakeTests {
     private func deliver(_ samples: [Float], at sampleTime: Double, to take: Take) {

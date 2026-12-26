@@ -1,4 +1,4 @@
-# Mixtape
+# Sideburn
 
 Records whatever this Mac is playing, from any app, into one lossless file. You
 keep hearing the music while it records, and the microphone stays off.

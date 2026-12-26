@@ -1,6 +1,6 @@
 import Dispatch
 import Foundation
-import MixtapeCapture
+import SideburnCapture
 
 setvbuf(stdout, nil, _IOLBF, 0)
 
@@ -11,7 +11,7 @@ func fail(_ message: String) -> Never {
 
 let arguments = CommandLine.arguments.dropFirst()
 guard let path = arguments.first else {
-    fail("usage: MixtapeRecorder <output.caf> [seconds]")
+    fail("usage: SideburnRecorder <output.caf> [seconds]")
 }
 let seconds = arguments.dropFirst().first.map { text in
     guard let seconds = Double(text), seconds > 0 else { fail("\(text) is not a number of seconds") }

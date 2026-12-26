@@ -16,7 +16,7 @@ public struct RecordingSummary: Sendable {
 ///
 /// All state is confined to `queue`.
 public final class Recorder: @unchecked Sendable {
-    private let queue = DispatchQueue(label: "mixtape.recorder")
+    private let queue = DispatchQueue(label: "sideburn.recorder")
     private let url: URL
     private let report: @Sendable (String) -> Void
     private let onFailure: @Sendable (Error) -> Void
@@ -127,7 +127,7 @@ public final class Recorder: @unchecked Sendable {
                 report(
                     "WARNING: only silence is arriving. If you can hear music, it is not being recorded."
                         + " Audio is open in: " + apps.joined(separator: ", ")
-                        + ". Check that Mixtape Recorder may record system audio in System Settings >"
+                        + ". Check that Sideburn Recorder may record system audio in System Settings >"
                         + " Privacy & Security. If other apps record, this one blocks recording")
             }
         }
