@@ -1,33 +1,25 @@
-# Project context
+# Sideburn design
 
-This is an Elyx design project. `.elyx` files contain the designs, and
-`elyx.json` contains project settings.
+`screens/MetalDeck.elyx` is the agreed design. Build from it and edit it directly.
+Its display and keys live in `blocks/DeckParts.elyx`, so change those there and
+every screen follows. The other screens are studies kept as history, including the
+ones that still say Mixtape.
 
-## About this project
+## The deck
 
-Replace this section with details about the product, its audience, its goals,
-and its constraints. Add important design conventions and tell agents where to
-start.
+- The LCD leads every step. The display and keys keep their places; a panel opens
+  below when a step needs room.
+- Every key is brushed metal. A small light marks the main one: green, or red for
+  Record.
+- Selection, markers and waveforms use the LCD's dark green. Red means recording,
+  burning or a problem.
+- The disc appears from Ready to burn onwards.
+- Songs and artists are made up.
 
-## Structure
+## Elyx gotchas
 
-A sensible structure to follow when creating components is to place them in directories like these:
-    controls/
-    blocks/
-    screens/
-    flows/
-    resources/
-        assets/
-        fonts/
-
-- 'controls' contains buttons, toggles, text fields, and other small interface elements.
-- 'resources/assets' contains images and icons, and 'resources/fonts' contains fonts.
-- 'blocks' contains larger reusable pieces such as dialogs, popovers, navigation bars, and panels.
-- 'screens' contains the complete windows or pages that make up the product.
-- 'flows' brings screens together to explain a journey or product behavior.
-
-## Working in this project
-
-- Follow the patterns in existing `.elyx` files.
-- Preserve the project's established design language and conventions.
-- Keep this file current as the project evolves.
+- The app and `elyx render` can lay out the same file differently. A stack holding
+  an `ignore-stack` child rendered correctly in the CLI but overlapped in the app.
+  Give each part of a control its own fixed row, and ask Ray to check in the app.
+- A project font needs a `use "resources/fonts/…"` line in each file that uses it.
+- `icon` fails to parse as a layer name. The parts use `glyph`.
