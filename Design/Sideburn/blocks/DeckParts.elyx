@@ -1,0 +1,663 @@
+use "resources/fonts/DSEG7Classic-Bold.ttf"
+use "resources/fonts/Doto.ttf"
+
+import "resources/assets/play.svg" as playIcon
+import "resources/assets/deck-level-left.svg" as levelLeft
+import "resources/assets/deck-level-right.svg" as levelRight
+
+export DeckDisplay = frame {
+  doc: "Shared readout. Step words light up as the mix moves from REC to BURN. Titles over 15 letters scroll.",
+  left: 0px,
+  top: 0px,
+  width: 792px,
+  height: 200px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [
+        stop(0%, rgb(75.2941%, 79.2157%, 63.1373%)),
+        stop(50%, rgb(83.9216%, 87.451%, 72.1569%)),
+        stop(100%, rgb(89.4118%, 92.1569%, 78.8235%))
+      ]
+    }
+  },
+  border: {color: rgb(23.9216%, 27.0588%, 21.1765%), width: 2.5px},
+  shadow: [
+    {
+      inner-shadow: {
+        color: rgb(0%, 0%, 0%, 40%),
+        offset: point(0px, 4px),
+        blur-radius: 9px
+      }
+    },
+    {
+      drop-shadow: {
+        color: rgb(100%, 100%, 100%, 80%),
+        offset: point(0px, 1px),
+        blur-radius: 0px
+      }
+    }
+  ],
+  corner-radius: 9px,
+  children: [
+    recLight,
+    rec,
+    pause,
+    mark,
+    name,
+    burn,
+    noSound,
+    discError,
+    cdr,
+    audioCd,
+    rule,
+    trackLabel,
+    timeLabel,
+    trackGhost,
+    trackDigits,
+    timeGhost,
+    timeDigits,
+    message,
+    detail,
+    leftLabel,
+    leftLevel,
+    rightLabel,
+    rightLevel,
+    db0,
+    db1,
+    db2,
+    db3,
+    db4,
+    db5,
+    db6
+  ],
+
+  recLight = frame {
+    left: 22px,
+    top: 16px,
+    width: 10px,
+    height: 10px,
+    fill: rgb(17.2549%, 22.7451%, 10.1961%, 14.902%),
+    corner-radius: 5px
+  }
+
+  rec = text {
+    left: 38px,
+    top: 14px,
+    fill: rgb(17.2549%, 22.7451%, 10.1961%, 14.902%),
+    contents: "REC",
+    font-size: 11,
+    font-family: "Lucida Grande",
+    font-style: "Bold"
+  }
+
+  pause = text {
+    left: 78px,
+    top: 14px,
+    fill: rgb(17.2549%, 22.7451%, 10.1961%, 14.902%),
+    contents: "PAUSE",
+    font-size: 11,
+    font-family: "Lucida Grande",
+    font-style: "Bold"
+  }
+
+  mark = text {
+    left: 134px,
+    top: 14px,
+    fill: rgb(17.2549%, 22.7451%, 10.1961%, 14.902%),
+    contents: "MARK",
+    font-size: 11,
+    font-family: "Lucida Grande",
+    font-style: "Bold"
+  }
+
+  name = text {
+    left: 186px,
+    top: 14px,
+    fill: rgb(17.2549%, 22.7451%, 10.1961%, 14.902%),
+    contents: "NAME",
+    font-size: 11,
+    font-family: "Lucida Grande",
+    font-style: "Bold"
+  }
+
+  burn = text {
+    left: 238px,
+    top: 14px,
+    fill: rgb(17.2549%, 22.7451%, 10.1961%, 14.902%),
+    contents: "BURN",
+    font-size: 11,
+    font-family: "Lucida Grande",
+    font-style: "Bold"
+  }
+
+  noSound = text {
+    left: 300px,
+    top: 14px,
+    fill: rgb(17.2549%, 22.7451%, 10.1961%, 14.902%),
+    contents: "NO SOUND",
+    font-size: 11,
+    font-family: "Lucida Grande",
+    font-style: "Bold"
+  }
+
+  discError = text {
+    left: 382px,
+    top: 14px,
+    fill: rgb(17.2549%, 22.7451%, 10.1961%, 14.902%),
+    contents: "DISC ERROR",
+    font-size: 11,
+    font-family: "Lucida Grande",
+    font-style: "Bold"
+  }
+
+  cdr = text {
+    left: 640px,
+    top: 14px,
+    fill: rgb(17.2549%, 22.7451%, 10.1961%, 14.902%),
+    contents: "CD-R",
+    font-size: 11,
+    font-family: "Lucida Grande",
+    font-style: "Bold"
+  }
+
+  audioCd = text {
+    left: 694px,
+    top: 14px,
+    fill: rgb(17.2549%, 22.7451%, 10.1961%, 14.902%),
+    contents: "AUDIO CD",
+    font-size: 11,
+    font-family: "Lucida Grande",
+    font-style: "Bold"
+  }
+
+  rule = frame {
+    left: 20px,
+    top: 36px,
+    width: 752px,
+    height: 1px,
+    fill: rgb(17.2549%, 22.7451%, 10.1961%, 25.098%)
+  }
+
+  trackLabel = text {
+    left: 22px,
+    top: 43px,
+    fill: rgb(25.4902%, 29.8039%, 17.2549%),
+    contents: "TRACK",
+    font-size: 10,
+    font-family: "Lucida Grande",
+    font-style: "Bold"
+  }
+
+  timeLabel = text {
+    left: 146px,
+    top: 43px,
+    fill: rgb(25.4902%, 29.8039%, 17.2549%),
+    contents: "TIME",
+    font-size: 10,
+    font-family: "Lucida Grande",
+    font-style: "Bold"
+  }
+
+  trackGhost = text {
+    left: 20px,
+    top: 62px,
+    fill: rgb(17.2549%, 22.7451%, 10.1961%, 7.0588%),
+    contents: "88",
+    font-size: 54,
+    font-family: "DSEG7 Classic",
+    font-style: "Bold"
+  }
+
+  trackDigits = text {
+    left: 20px,
+    top: 62px,
+    fill: rgb(12.1569%, 16.4706%, 7.8431%),
+    contents: "06",
+    font-size: 54,
+    font-family: "DSEG7 Classic",
+    font-style: "Bold"
+  }
+
+  timeGhost = text {
+    left: 144px,
+    top: 62px,
+    fill: rgb(17.2549%, 22.7451%, 10.1961%, 7.0588%),
+    contents: "88:88",
+    font-size: 54,
+    font-family: "DSEG7 Classic",
+    font-style: "Bold"
+  }
+
+  timeDigits = text {
+    left: 144px,
+    top: 62px,
+    fill: rgb(12.1569%, 16.4706%, 7.8431%),
+    contents: "02:08",
+    font-size: 54,
+    font-family: "DSEG7 Classic",
+    font-style: "Bold"
+  }
+
+  message = text {
+    left: 370px,
+    top: 37px,
+    fill: rgb(12.1569%, 16.4706%, 7.8431%),
+    contents: "READY",
+    font-size: 36,
+    font-family: "Doto",
+    font-style: "Black"
+  }
+
+  detail = text {
+    left: 374px,
+    top: 77px,
+    fill: rgb(25.4902%, 29.8039%, 17.2549%),
+    contents: "",
+    font-size: 13,
+    font-family: "Lucida Grande",
+    font-style: "Regular"
+  }
+
+  leftLabel = text {
+    left: 372px,
+    top: 98px,
+    fill: rgb(25.4902%, 29.8039%, 17.2549%),
+    contents: "L",
+    font-size: 10,
+    font-family: "Lucida Grande",
+    font-style: "Bold"
+  }
+
+  leftLevel = asset {
+    left: 388px,
+    top: 100px,
+    width: 384px,
+    height: 8px,
+    contents: levelLeft,
+    sizing: .stretch
+  }
+
+  rightLabel = text {
+    left: 372px,
+    top: 112px,
+    fill: rgb(25.4902%, 29.8039%, 17.2549%),
+    contents: "R",
+    font-size: 10,
+    font-family: "Lucida Grande",
+    font-style: "Bold"
+  }
+
+  rightLevel = asset {
+    left: 388px,
+    top: 114px,
+    width: 384px,
+    height: 8px,
+    contents: levelRight,
+    sizing: .stretch
+  }
+
+  db0 = text {
+    left: 388px,
+    top: 125px,
+    width: 28px,
+    fill: rgb(25.4902%, 29.8039%, 17.2549%),
+    contents: "-40",
+    font-size: 9,
+    font-family: "Lucida Grande",
+    font-style: "Regular",
+    align: .center
+  }
+
+  db1 = text {
+    left: 454px,
+    top: 125px,
+    width: 28px,
+    fill: rgb(25.4902%, 29.8039%, 17.2549%),
+    contents: "-30",
+    font-size: 9,
+    font-family: "Lucida Grande",
+    font-style: "Regular",
+    align: .center
+  }
+
+  db2 = text {
+    left: 538px,
+    top: 125px,
+    width: 28px,
+    fill: rgb(25.4902%, 29.8039%, 17.2549%),
+    contents: "-20",
+    font-size: 9,
+    font-family: "Lucida Grande",
+    font-style: "Regular",
+    align: .center
+  }
+
+  db3 = text {
+    left: 624px,
+    top: 125px,
+    width: 28px,
+    fill: rgb(25.4902%, 29.8039%, 17.2549%),
+    contents: "-10",
+    font-size: 9,
+    font-family: "Lucida Grande",
+    font-style: "Regular",
+    align: .center
+  }
+
+  db4 = text {
+    left: 670px,
+    top: 125px,
+    width: 28px,
+    fill: rgb(25.4902%, 29.8039%, 17.2549%),
+    contents: "-6",
+    font-size: 9,
+    font-family: "Lucida Grande",
+    font-style: "Regular",
+    align: .center
+  }
+
+  db5 = text {
+    left: 706px,
+    top: 125px,
+    width: 28px,
+    fill: rgb(25.4902%, 29.8039%, 17.2549%),
+    contents: "-3",
+    font-size: 9,
+    font-family: "Lucida Grande",
+    font-style: "Regular",
+    align: .center
+  }
+
+  db6 = text {
+    left: 740px,
+    top: 125px,
+    width: 28px,
+    fill: rgb(25.4902%, 29.8039%, 17.2549%),
+    contents: "0",
+    font-size: 9,
+    font-family: "Lucida Grande",
+    font-style: "Regular",
+    align: .center
+  }
+}
+
+export DeckKey = frame {
+  left: 0px,
+  top: 260px,
+  width: 180px,
+  height: 60px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [
+        stop(0%, rgb(89.4118%, 89.8039%, 89.8039%)),
+        stop(33.3333%, rgb(79.6078%, 80%, 80.3922%)),
+        stop(66.6667%, rgb(69.0196%, 69.4118%, 70.1961%)),
+        stop(100%, rgb(73.7255%, 74.1176%, 74.902%))
+      ]
+    }
+  },
+  shadow: [
+    {
+      inner-shadow: {
+        color: rgb(100%, 100%, 100%, 87.8431%),
+        offset: point(0px, 1px),
+        blur-radius: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: rgb(0%, 0%, 0%, 21.9608%),
+        offset: point(0px, -1px),
+        blur-radius: 0px
+      }
+    },
+    {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 43.9216%),
+        offset: point(0px, 1px),
+        blur-radius: 2px
+      }
+    }
+  ],
+  corner-radius: 4px,
+  children: [glyphRow, label],
+
+  glyphRow = frame {
+    left: 0px,
+    top: 17px,
+    right: 0px,
+    height: 18px,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    children: glyph,
+
+    glyph = asset {
+      width: 18px,
+      height: 18px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: playIcon
+    }
+  }
+
+  label = text {
+    left: 0px,
+    top: 37px,
+    right: 0px,
+    fill: rgb(8.6275%, 12.549%, 16.4706%),
+    shadow: {
+      drop-shadow: {
+        color: rgb(100%, 100%, 100%, 69.0196%),
+        offset: point(0px, 1px),
+        blur-radius: 0px
+      }
+    },
+    contents: "Key",
+    font-size: 13,
+    font-family: "Lucida Grande",
+    font-style: "Bold",
+    align: .center
+  }
+}
+
+export DeckKeyLit = frame {
+  left: 240px,
+  top: 260px,
+  width: 180px,
+  height: 60px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [
+        stop(0%, rgb(96.4706%, 96.4706%, 96.4706%)),
+        stop(33.3333%, rgb(86.2745%, 86.6667%, 86.6667%)),
+        stop(66.6667%, rgb(76.4706%, 76.8627%, 77.2549%)),
+        stop(100%, rgb(81.1765%, 81.5686%, 81.9608%))
+      ]
+    }
+  },
+  shadow: [
+    {
+      inner-shadow: {
+        color: rgb(100%, 100%, 100%, 87.8431%),
+        offset: point(0px, 1px),
+        blur-radius: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: rgb(0%, 0%, 0%, 21.9608%),
+        offset: point(0px, -1px),
+        blur-radius: 0px
+      }
+    },
+    {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 43.9216%),
+        offset: point(0px, 1px),
+        blur-radius: 2px
+      }
+    }
+  ],
+  corner-radius: 4px,
+  children: [ledRow, glyphRow, label],
+
+  ledRow = frame {
+    left: 0px,
+    top: 6px,
+    right: 0px,
+    height: 4px,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    children: led,
+
+    led = frame {
+      width: 26px,
+      height: 4px,
+      fill: rgb(56.0784%, 86.2745%, 22.7451%),
+      shadow: {
+        drop-shadow: {
+          color: rgb(56.0784%, 86.2745%, 22.7451%, 69.0196%),
+          offset: point(0px, 0px),
+          blur-radius: 7px
+        }
+      },
+      corner-radius: 2px
+    }
+  }
+
+  glyphRow = frame {
+    left: 0px,
+    top: 17px,
+    right: 0px,
+    height: 18px,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    children: glyph,
+
+    glyph = asset {
+      width: 18px,
+      height: 18px,
+      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      contents: playIcon
+    }
+  }
+
+  label = text {
+    left: 0px,
+    top: 37px,
+    right: 0px,
+    fill: rgb(8.6275%, 12.549%, 16.4706%),
+    shadow: {
+      drop-shadow: {
+        color: rgb(100%, 100%, 100%, 69.0196%),
+        offset: point(0px, 1px),
+        blur-radius: 0px
+      }
+    },
+    contents: "Key",
+    font-size: 15,
+    font-family: "Lucida Grande",
+    font-style: "Bold",
+    align: .center
+  }
+}
+
+export DeckKeyRecord = frame {
+  left: 480px,
+  top: 260px,
+  width: 180px,
+  height: 60px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [
+        stop(0%, rgb(96.4706%, 96.4706%, 96.4706%)),
+        stop(33.3333%, rgb(86.2745%, 86.6667%, 86.6667%)),
+        stop(66.6667%, rgb(76.4706%, 76.8627%, 77.2549%)),
+        stop(100%, rgb(81.1765%, 81.5686%, 81.9608%))
+      ]
+    }
+  },
+  shadow: [
+    {
+      inner-shadow: {
+        color: rgb(100%, 100%, 100%, 87.8431%),
+        offset: point(0px, 1px),
+        blur-radius: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: rgb(0%, 0%, 0%, 21.9608%),
+        offset: point(0px, -1px),
+        blur-radius: 0px
+      }
+    },
+    {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 43.9216%),
+        offset: point(0px, 1px),
+        blur-radius: 2px
+      }
+    }
+  ],
+  corner-radius: 4px,
+  children: [ledRow, glyphRow, label],
+
+  ledRow = frame {
+    left: 0px,
+    top: 6px,
+    right: 0px,
+    height: 4px,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    children: led,
+
+    led = frame {
+      width: 26px,
+      height: 4px,
+      fill: rgb(100%, 23.1373%, 12.1569%),
+      shadow: {
+        drop-shadow: {
+          color: rgb(100%, 23.1373%, 12.1569%, 69.0196%),
+          offset: point(0px, 0px),
+          blur-radius: 7px
+        }
+      },
+      corner-radius: 2px
+    }
+  }
+
+  glyphRow = frame {
+    left: 0px,
+    top: 17px,
+    right: 0px,
+    height: 18px,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    children: glyph,
+
+    glyph = asset {
+      width: 18px,
+      height: 18px,
+      fill: rgb(70.1961%, 12.549%, 4.7059%),
+      contents: playIcon
+    }
+  }
+
+  label = text {
+    left: 0px,
+    top: 37px,
+    right: 0px,
+    fill: rgb(8.6275%, 12.549%, 16.4706%),
+    shadow: {
+      drop-shadow: {
+        color: rgb(100%, 100%, 100%, 69.0196%),
+        offset: point(0px, 1px),
+        blur-radius: 0px
+      }
+    },
+    contents: "Key",
+    font-size: 15,
+    font-family: "Lucida Grande",
+    font-style: "Bold",
+    align: .center
+  }
+}
