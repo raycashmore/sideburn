@@ -26,7 +26,7 @@ export DeckStandby = frame {
   left: 0px,
   top: 0px,
   width: 840px,
-  height: 356px,
+  height: 344px,
   fill: {
     linear-gradient: {
       angle: 100deg,
@@ -49,7 +49,7 @@ export DeckStandby = frame {
   },
   corner-radius: 10px,
   overflow: .clip,
-  children: [grain, lights, windowTitle, lcd, keys, footnote],
+  children: [grain, lights, windowTitle, lcd, keys],
 
   grain = asset {
     left: 0px,
@@ -358,18 +358,6 @@ export DeckStandby = frame {
       }
     }
   }
-
-  footnote = text {
-    left: 24px,
-    top: 332px,
-    width: 792px,
-    fill: rgb(13.3333%, 16.4706%, 19.2157%),
-    contents: "Records everything this Mac plays. Microphone off.",
-    font-size: 12,
-    font-family: "Lucida Grande",
-    font-style: "Regular",
-    align: .center
-  }
 }
 
 export DeckRecording = frame {
@@ -377,7 +365,7 @@ export DeckRecording = frame {
   left: 1160px,
   top: 0px,
   width: 840px,
-  height: 356px,
+  height: 344px,
   fill: {
     linear-gradient: {
       angle: 100deg,
@@ -400,7 +388,7 @@ export DeckRecording = frame {
   },
   corner-radius: 10px,
   overflow: .clip,
-  children: [grain, lights, windowTitle, lcd, keys, footnote],
+  children: [grain, lights, windowTitle, lcd, keys],
 
   grain = asset {
     left: 0px,
@@ -811,18 +799,6 @@ export DeckRecording = frame {
       }
     }
   }
-
-  footnote = text {
-    left: 24px,
-    top: 332px,
-    width: 792px,
-    fill: rgb(13.3333%, 16.4706%, 19.2157%),
-    contents: "Records everything this Mac plays. Microphone off.",
-    font-size: 12,
-    font-family: "Lucida Grande",
-    font-style: "Regular",
-    align: .center
-  }
 }
 
 DeckNoSound = frame {
@@ -830,7 +806,7 @@ DeckNoSound = frame {
   left: 2320px,
   top: 0px,
   width: 840px,
-  height: 356px,
+  height: 344px,
   fill: {
     linear-gradient: {
       angle: 100deg,
@@ -853,7 +829,7 @@ DeckNoSound = frame {
   },
   corner-radius: 10px,
   overflow: .clip,
-  children: [grain, lights, windowTitle, lcd, keys, footnote],
+  children: [grain, lights, windowTitle, lcd, keys],
 
   grain = asset {
     left: 0px,
@@ -912,7 +888,7 @@ DeckNoSound = frame {
       }
 
       detail {
-        contents: "Still recording, but nothing is coming through."
+        contents: "Is something playing? Some apps block recording."
       }
 
       message {
@@ -1280,18 +1256,6 @@ DeckNoSound = frame {
       }
     }
   }
-
-  footnote = text {
-    left: 24px,
-    top: 332px,
-    width: 792px,
-    fill: rgb(13.3333%, 16.4706%, 19.2157%),
-    contents: "Check that something is playing. If it is, that app may be blocking recording.",
-    font-size: 12,
-    font-family: "Lucida Grande",
-    font-style: "Regular",
-    align: .center
-  }
 }
 
 export DeckMarkers = frame {
@@ -1299,7 +1263,7 @@ export DeckMarkers = frame {
   left: 0px,
   top: 560px,
   width: 840px,
-  height: 612px,
+  height: 596px,
   fill: {
     linear-gradient: {
       angle: 100deg,
@@ -1322,7 +1286,7 @@ export DeckMarkers = frame {
   },
   corner-radius: 10px,
   overflow: .clip,
-  children: [grain, grainLower, lights, windowTitle, lcd, keys, panel, footnote],
+  children: [grain, grainLower, lights, windowTitle, lcd, keys, panel],
 
   grain = asset {
     left: 0px,
@@ -1372,16 +1336,14 @@ export DeckMarkers = frame {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
       }
 
-      detail {
-        top: 106px,
-        contents: "Drag the marker into the quiet gap, then listen.",
-        font-size: 14
-      }
-
       message {
         top: 48px,
         contents: "TRACK 4 START",
         font-size: 46
+      }
+
+      detail {
+        display: .none
       }
 
       db6 {
@@ -2242,18 +2204,6 @@ export DeckMarkers = frame {
       }
     }
   }
-
-  footnote = text {
-    left: 24px,
-    top: 588px,
-    width: 792px,
-    fill: rgb(13.3333%, 16.4706%, 19.2157%),
-    contents: "Your recording stays untouched. Only the markers move.",
-    font-size: 12,
-    font-family: "Lucida Grande",
-    font-style: "Regular",
-    align: .center
-  }
 }
 
 export DeckNames = frame {
@@ -2261,7 +2211,7 @@ export DeckNames = frame {
   left: 1160px,
   top: 560px,
   width: 840px,
-  height: 612px,
+  height: 596px,
   fill: {
     linear-gradient: {
       angle: 100deg,
@@ -2284,7 +2234,7 @@ export DeckNames = frame {
   },
   corner-radius: 10px,
   overflow: .clip,
-  children: [grain, grainLower, lights, windowTitle, lcd, keys, panel, footnote],
+  children: [grain, grainLower, lights, windowTitle, lcd, keys, panel],
 
   grain = asset {
     left: 0px,
@@ -2801,7 +2751,7 @@ export DeckNames = frame {
     ],
     corner-radius: 8px,
     overflow: .clip,
-    children: [tracks, divider, song, artist, help],
+    children: [tracks, divider, song, artist],
 
     tracks = frame {
       left: 0px,
@@ -3156,28 +3106,6 @@ export DeckNames = frame {
         }
       }
     }
-
-    help = text {
-      left: 336px,
-      top: 184px,
-      fill: rgb(26.6667%, 32.1569%, 37.2549%),
-      contents: "Type here to fix a wrong guess.",
-      font-size: 13,
-      font-family: "Lucida Grande",
-      font-style: "Regular"
-    }
-  }
-
-  footnote = text {
-    left: 24px,
-    top: 588px,
-    width: 792px,
-    fill: rgb(13.3333%, 16.4706%, 19.2157%),
-    contents: "3 of 6 songs named. You can burn without finishing the names.",
-    font-size: 12,
-    font-family: "Lucida Grande",
-    font-style: "Regular",
-    align: .center
   }
 }
 
@@ -3186,7 +3114,7 @@ export DeckReady = frame {
   left: 2320px,
   top: 560px,
   width: 840px,
-  height: 612px,
+  height: 596px,
   fill: {
     linear-gradient: {
       angle: 100deg,
@@ -3209,7 +3137,7 @@ export DeckReady = frame {
   },
   corner-radius: 10px,
   overflow: .clip,
-  children: [grain, grainLower, lights, windowTitle, lcd, keys, panel, footnote],
+  children: [grain, grainLower, lights, windowTitle, lcd, keys, panel],
 
   grain = asset {
     left: 0px,
@@ -4204,18 +4132,6 @@ export DeckReady = frame {
       }
     }
   }
-
-  footnote = text {
-    left: 24px,
-    top: 588px,
-    width: 792px,
-    fill: rgb(13.3333%, 16.4706%, 19.2157%),
-    contents: "A CD-R can only be burned once.",
-    font-size: 12,
-    font-family: "Lucida Grande",
-    font-style: "Regular",
-    align: .center
-  }
 }
 
 export DeckBurning = frame {
@@ -4223,7 +4139,7 @@ export DeckBurning = frame {
   left: 0px,
   top: 1360px,
   width: 840px,
-  height: 612px,
+  height: 596px,
   fill: {
     linear-gradient: {
       angle: 100deg,
@@ -4246,17 +4162,7 @@ export DeckBurning = frame {
   },
   corner-radius: 10px,
   overflow: .clip,
-  children: [
-    grain,
-    grainLower,
-    lights,
-    windowTitle,
-    lcd,
-    keys,
-    stopWarning,
-    panel,
-    footnote
-  ],
+  children: [grain, grainLower, lights, windowTitle, lcd, keys, panel],
 
   grain = asset {
     left: 0px,
@@ -4316,7 +4222,7 @@ export DeckBurning = frame {
 
       detail {
         top: 106px,
-        contents: "Track 3 of 6. Leave the disc in until it ejects.",
+        contents: "Track 3 of 6",
         font-size: 14
       }
 
@@ -4706,16 +4612,6 @@ export DeckBurning = frame {
         contents: "Stop Burning"
       }
     }
-  }
-
-  stopWarning = text {
-    left: 244px,
-    top: 280px,
-    fill: rgb(8.6275%, 12.549%, 16.4706%),
-    contents: "Stopping now ruins this disc.",
-    font-size: 13,
-    font-family: "Lucida Grande",
-    font-style: "Regular"
   }
 
   panel = frame {
@@ -5253,18 +5149,6 @@ export DeckBurning = frame {
       }
     }
   }
-
-  footnote = text {
-    left: 24px,
-    top: 588px,
-    width: 792px,
-    fill: rgb(13.3333%, 16.4706%, 19.2157%),
-    contents: "Your recording stays on this Mac.",
-    font-size: 12,
-    font-family: "Lucida Grande",
-    font-style: "Regular",
-    align: .center
-  }
 }
 
 export DeckDone = frame {
@@ -5272,7 +5156,7 @@ export DeckDone = frame {
   left: 1160px,
   top: 1360px,
   width: 840px,
-  height: 612px,
+  height: 596px,
   fill: {
     linear-gradient: {
       angle: 100deg,
@@ -5295,7 +5179,7 @@ export DeckDone = frame {
   },
   corner-radius: 10px,
   overflow: .clip,
-  children: [grain, grainLower, lights, windowTitle, lcd, keys, panel, footnote],
+  children: [grain, grainLower, lights, windowTitle, lcd, keys, panel],
 
   grain = asset {
     left: 0px,
@@ -5349,16 +5233,14 @@ export DeckDone = frame {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
       }
 
-      detail {
-        top: 106px,
-        contents: "Take it out and give it a listen.",
-        font-size: 14
-      }
-
       message {
         top: 48px,
         contents: "DISC READY",
         font-size: 46
+      }
+
+      detail {
+        display: .none
       }
 
       db6 {
@@ -6325,18 +6207,6 @@ export DeckDone = frame {
       }
     }
   }
-
-  footnote = text {
-    left: 24px,
-    top: 588px,
-    width: 792px,
-    fill: rgb(13.3333%, 16.4706%, 19.2157%),
-    contents: "Your recording is still on this Mac.",
-    font-size: 12,
-    font-family: "Lucida Grande",
-    font-style: "Regular",
-    align: .center
-  }
 }
 
 DeckBurnFailed = frame {
@@ -6344,7 +6214,7 @@ DeckBurnFailed = frame {
   left: 2320px,
   top: 1360px,
   width: 840px,
-  height: 612px,
+  height: 596px,
   fill: {
     linear-gradient: {
       angle: 100deg,
@@ -6367,7 +6237,7 @@ DeckBurnFailed = frame {
   },
   corner-radius: 10px,
   overflow: .clip,
-  children: [grain, grainLower, lights, windowTitle, lcd, keys, panel, footnote],
+  children: [grain, grainLower, lights, windowTitle, lcd, keys, panel],
 
   grain = asset {
     left: 0px,
@@ -7370,16 +7240,52 @@ DeckBurnFailed = frame {
       }
     }
   }
+}
 
-  footnote = text {
-    left: 24px,
-    top: 588px,
-    width: 792px,
-    fill: rgb(13.3333%, 16.4706%, 19.2157%),
-    contents: "Put in a new blank CD-R, then try again.",
-    font-size: 12,
-    font-family: "Lucida Grande",
-    font-style: "Regular",
-    align: .center
+DeckBurnConfirm = frame : DeckReady {
+  doc: "Asks before every burn, including another copy, because a CD-R can’t be reused.",
+  left: 0px,
+  top: 2160px,
+  overrides: [insert(confirm, after = DeckReady.panel)],
+
+  confirm = frame : deck.DeckConfirm {
+    left: 0px,
+    top: 32px
+  }
+}
+
+DeckStopConfirm = frame : DeckBurning {
+  doc: "Asks before stopping a burn. Burning carries on until Stop Burning is pressed here.",
+  left: 1160px,
+  top: 2160px,
+  overrides: [insert(confirm, after = DeckBurning.panel)],
+
+  confirm = frame : deck.DeckConfirm {
+    left: 0px,
+    top: 32px,
+
+    box {
+      question {
+        contents: "Stop burning?"
+      }
+
+      consequence {
+        contents: "This disc will be ruined."
+      }
+
+      keys {
+        cancel {
+          label {
+            contents: "Stop Burning"
+          }
+        }
+
+        proceed {
+          label {
+            contents: "Keep Burning"
+          }
+        }
+      }
+    }
   }
 }

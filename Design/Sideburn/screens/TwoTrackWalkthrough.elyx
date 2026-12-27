@@ -2,6 +2,7 @@ use "resources/fonts/DSEG7Classic-Bold.ttf"
 use "resources/fonts/Doto.ttf"
 
 import "screens/MetalDeck.elyx" as deck
+import "blocks/DeckParts.elyx" as parts
 import "resources/assets/deck-waveform-mix-two.svg" as waveMixTwo
 
 TwoTrackStart = frame : deck.DeckStandby {
@@ -294,10 +295,6 @@ TwoTrackName = frame : deck.DeckNames {
     }
   }
 
-  footnote {
-    contents: "1 of 2 songs named. You can burn without finishing the names."
-  }
-
   lcd {
     discScale {
       track2 {
@@ -367,35 +364,35 @@ TwoTrackReady = frame : deck.DeckReady {
       track6 {
         overrides: [
           remove(deck.DeckReady.panel.tracks.track6.time),
-          remove(deck.DeckReady.panel.tracks.track6.song),
           remove(deck.DeckReady.panel.tracks.track6.artist),
+          remove(deck.DeckReady.panel.tracks.track6.song),
           remove(deck.DeckReady.panel.tracks.track6.number)
         ]
       }
 
       track5 {
         overrides: [
-          remove(deck.DeckReady.panel.tracks.track5.time),
-          remove(deck.DeckReady.panel.tracks.track5.song),
           remove(deck.DeckReady.panel.tracks.track5.artist),
+          remove(deck.DeckReady.panel.tracks.track5.song),
+          remove(deck.DeckReady.panel.tracks.track5.time),
           remove(deck.DeckReady.panel.tracks.track5.number)
         ]
       }
 
       track4 {
         overrides: [
+          remove(deck.DeckReady.panel.tracks.track4.time),
           remove(deck.DeckReady.panel.tracks.track4.artist),
           remove(deck.DeckReady.panel.tracks.track4.song),
-          remove(deck.DeckReady.panel.tracks.track4.time),
           remove(deck.DeckReady.panel.tracks.track4.number)
         ]
       }
 
       track3 {
         overrides: [
+          remove(deck.DeckReady.panel.tracks.track3.time),
           remove(deck.DeckReady.panel.tracks.track3.artist),
           remove(deck.DeckReady.panel.tracks.track3.song),
-          remove(deck.DeckReady.panel.tracks.track3.time),
           remove(deck.DeckReady.panel.tracks.track3.number)
         ]
       }
@@ -437,9 +434,21 @@ TwoTrackReady = frame : deck.DeckReady {
   }
 }
 
-TwoTrackBurning = frame : deck.DeckBurning {
-  doc: "7. Burning the second song. The first has its tick.",
+TwoTrackBurnConfirm = frame : TwoTrackReady {
+  doc: "7. Pressing Burn CD asks once, because it can’t be undone.",
   left: 0px,
+  top: 1360px,
+  overrides: [insert(confirm, after = deck.DeckReady.panel)],
+
+  confirm = frame : parts.DeckConfirm {
+    left: 0px,
+    top: 32px
+  }
+}
+
+TwoTrackBurning = frame : deck.DeckBurning {
+  doc: "8. Burning the second song. The first has its tick.",
+  left: 1160px,
   top: 1360px,
 
   panel {
@@ -469,17 +478,17 @@ TwoTrackBurning = frame : deck.DeckBurning {
     tracks {
       track6 {
         overrides: [
-          remove(deck.DeckBurning.panel.tracks.track6.time),
           remove(deck.DeckBurning.panel.tracks.track6.artist),
           remove(deck.DeckBurning.panel.tracks.track6.song),
+          remove(deck.DeckBurning.panel.tracks.track6.time),
           remove(deck.DeckBurning.panel.tracks.track6.number)
         ]
       }
 
       track5 {
         overrides: [
-          remove(deck.DeckBurning.panel.tracks.track5.time),
           remove(deck.DeckBurning.panel.tracks.track5.artist),
+          remove(deck.DeckBurning.panel.tracks.track5.time),
           remove(deck.DeckBurning.panel.tracks.track5.song),
           remove(deck.DeckBurning.panel.tracks.track5.number)
         ]
@@ -497,8 +506,8 @@ TwoTrackBurning = frame : deck.DeckBurning {
       track3 {
         overrides: [
           remove(deck.DeckBurning.panel.tracks.track3.state),
-          remove(deck.DeckBurning.panel.tracks.track3.artist),
           remove(deck.DeckBurning.panel.tracks.track3.song),
+          remove(deck.DeckBurning.panel.tracks.track3.artist),
           remove(deck.DeckBurning.panel.tracks.track3.number)
         ]
       }
@@ -541,7 +550,7 @@ TwoTrackBurning = frame : deck.DeckBurning {
 
     display {
       detail {
-        contents: "Track 2 of 2. Leave the disc in until it ejects."
+        contents: "Track 2 of 2"
       }
 
       timeDigits {
@@ -568,8 +577,8 @@ TwoTrackBurning = frame : deck.DeckBurning {
 }
 
 TwoTrackDone = frame : deck.DeckDone {
-  doc: "8. Finished. Both songs are on the disc. Press Next in the player to check the second.",
-  left: 1160px,
+  doc: "9. Finished. Both songs are on the disc. Press Next in the player to check the second.",
+  left: 2320px,
   top: 1360px,
 
   panel {
@@ -612,16 +621,16 @@ TwoTrackDone = frame : deck.DeckDone {
       track5 {
         overrides: [
           remove(deck.DeckDone.panel.tracks.track5.tick),
-          remove(deck.DeckDone.panel.tracks.track5.song),
           remove(deck.DeckDone.panel.tracks.track5.artist),
+          remove(deck.DeckDone.panel.tracks.track5.song),
           remove(deck.DeckDone.panel.tracks.track5.number)
         ]
       }
 
       track4 {
         overrides: [
-          remove(deck.DeckDone.panel.tracks.track4.artist),
           remove(deck.DeckDone.panel.tracks.track4.tick),
+          remove(deck.DeckDone.panel.tracks.track4.artist),
           remove(deck.DeckDone.panel.tracks.track4.song),
           remove(deck.DeckDone.panel.tracks.track4.number)
         ]
@@ -629,9 +638,9 @@ TwoTrackDone = frame : deck.DeckDone {
 
       track3 {
         overrides: [
+          remove(deck.DeckDone.panel.tracks.track3.tick),
           remove(deck.DeckDone.panel.tracks.track3.artist),
           remove(deck.DeckDone.panel.tracks.track3.song),
-          remove(deck.DeckDone.panel.tracks.track3.tick),
           remove(deck.DeckDone.panel.tracks.track3.number)
         ]
       }
