@@ -28,14 +28,14 @@ struct NameFields: View {
     private func field(_ label: String, text: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             Text(label)
-                .font(Theme.label(12, bold: true))
+                .font(Theme.label(16, bold: true))
                 .foregroundStyle(Theme.quietText)
                 .accessibilityHidden(true)
             TextField(label, text: text, prompt: Text(verbatim: ""))
                 .textFieldStyle(.plain)
-                .font(Theme.label(17, bold: true))
+                .font(Theme.label(21, bold: true))
                 .padding(.horizontal, 12)
-                .frame(width: 432, height: 40)
+                .frame(width: 432, height: 44)
                 .background(.white.shadow(.inner(color: .black.opacity(0.13), radius: 1.5, y: 1)), in: .rect(cornerRadius: 5))
                 .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(Color(red: 0.49, green: 0.533, blue: 0.58)))
         }

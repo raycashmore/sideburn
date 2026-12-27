@@ -18,7 +18,7 @@ struct NameKeys: View {
             DeckKey("Next Song", glyph: "forward", isLit: true) { session.select(session.selected + 1) }
                 .disabled(isLastTrack)
             DeckKey("Edit Markers", glyph: "marker") { session.show(.mark) }
-                .frame(width: 146)
+                .frame(width: 160)
         }
     }
 }

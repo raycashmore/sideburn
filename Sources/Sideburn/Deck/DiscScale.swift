@@ -18,13 +18,13 @@ struct DiscScale: View {
             }
             ForEach(Array(stride(from: 0, through: minutes, by: 10)), id: \.self) { minute in
                 Text("\(minute)")
-                    .font(Theme.label(10))
+                    .font(Theme.label(13))
                     .foregroundStyle(Theme.caption)
                     .frame(width: 24, alignment: minute == 0 ? .leading : minute == minutes ? .trailing : .center)
-                    .at(min(max(0, x(Double(minute) * 60) - 12), width - 24), 23)
+                    .at(min(max(0, x(Double(minute) * 60) - 12), width - 24), 22)
             }
         }
-        .frame(width: width, height: 38, alignment: .topLeading)
+        .frame(width: width, height: 40, alignment: .topLeading)
         .clipped()
         .accessibilityHidden(true)
     }
@@ -38,7 +38,7 @@ struct DiscScale: View {
                 // A very short track has no room for its number.
                 if blockWidth >= 12 {
                     Text("\(index + 1)")
-                        .font(Theme.label(11, bold: true))
+                        .font(Theme.label(14, bold: true))
                         .foregroundStyle(isSelected ? Theme.lcdPaper : Theme.ink)
                 }
             }

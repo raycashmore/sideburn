@@ -39,7 +39,7 @@ private struct DeckKeyStyle: ButtonStyle {
             if isLit && isEnabled {
                 RoundedRectangle(cornerRadius: 2)
                     .fill(Theme.light)
-                    .frame(width: 26, height: 4)
+                    .frame(width: 36, height: 5)
                     .shadow(color: Theme.light.opacity(0.7), radius: 3.5)
                     .offset(y: 6)
             }
@@ -47,18 +47,18 @@ private struct DeckKeyStyle: ButtonStyle {
                 Theme.artwork(glyph)
                     .renderingMode(.template)
                     .resizable()
-                    .frame(width: 18, height: 18)
-                    .offset(y: 17)
+                    .frame(width: 26, height: 26)
+                    .offset(y: 15)
                     .accessibilityHidden(true)
                 configuration.label
-                    .font(Theme.label(isLit ? 15 : 13, bold: true))
+                    .font(Theme.label(isLit ? 20 : 17, bold: true))
                     .shadow(color: .white.opacity(0.69), radius: 0, y: 1)
-                    .offset(y: 37)
+                    .offset(y: isLit ? 42 : 44)
             }
-            .opacity(isEnabled ? 1 : 0.35)
+            .opacity(isEnabled ? 1 : 0.5)
         }
         .foregroundStyle(Theme.text)
-        .frame(height: 60)
+        .frame(height: 72)
         .contentShape(.rect)
     }
 
@@ -75,7 +75,7 @@ struct KeyRow<Keys: View>: View {
     var body: some View {
         HStack(spacing: 2) { keys }
             .padding(2)
-            .frame(width: 792, height: 64)
+            .frame(width: 792, height: 76)
             .background(
                 LinearGradient(
                     colors: [Color(white: 0.306), Color(white: 0.455), Color(white: 0.6)],

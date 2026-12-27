@@ -11,6 +11,7 @@ struct JoinView: View {
 
     private let size = CGSize(width: 752, height: 116)
     private let secondsPerBar = 0.1
+    private let markerWidth: CGFloat = 38
     private let restingMarkerX: CGFloat = 338
     private var pointsPerSecond: Double { WaveBars.spacing / secondsPerBar }
 
@@ -24,12 +25,12 @@ struct JoinView: View {
                 .frame(height: 76).at(0, 28)
             if index > 0 {
                 Text("End of track \(index)")
-                    .font(Theme.label(12, bold: true)).foregroundStyle(Theme.quietText).at(12, 8)
+                    .font(Theme.label(16, bold: true)).foregroundStyle(Theme.quietText).at(12, 6)
             }
             Text("Start of track \(index + 1)")
-                .font(Theme.label(12, bold: true)).foregroundStyle(Theme.ink).at(x(start) + 14, 8)
+                .font(Theme.label(16, bold: true)).foregroundStyle(Theme.ink).at(x(start) + 14, 6)
             playhead
-            marker.at(x(start) - 13.5, 0)
+            marker.at(x(start) - markerWidth / 2, 0)
         }
         .frame(width: size.width, height: size.height, alignment: .topLeading)
         .modifier(WaveCard())
@@ -50,13 +51,13 @@ struct JoinView: View {
             Rectangle().fill(Theme.ink).frame(width: 3)
             if index > 0 {
                 Theme.artwork("marker").renderingMode(.template).resizable()
-                    .frame(width: 13, height: 13)
+                    .frame(width: 20, height: 20)
                     .foregroundStyle(.white)
-                    .frame(width: 27, height: 20)
+                    .frame(width: markerWidth, height: 28)
                     .background(Theme.ink, in: .rect(cornerRadius: 4))
             }
         }
-        .frame(width: 27, height: size.height)
+        .frame(width: markerWidth, height: size.height)
         .contentShape(.rect)
         .gesture(moveGesture, isEnabled: index > 0)
         .pointerStyle(index > 0 ? .columnResize : nil)

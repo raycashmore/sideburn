@@ -11,11 +11,11 @@ struct MarkKeys: View {
                     .disabled(session.open?.mix.canAddMarker(in: 0) != true)
             } else {
                 DeckKey("Remove Marker", glyph: "cross") { session.removeSelectedMarker() }
-                    .frame(width: 148)
+                    .frame(width: 160)
                 DeckKey("Earlier", glyph: "back") { session.nudgeMarker(bySeconds: -0.1) }
                     .keyboardShortcut(.leftArrow, modifiers: [])
                     .buttonRepeatBehavior(.enabled)
-                    .frame(width: 118)
+                    .frame(width: 106)
                 if session.open?.player.isPlaying == true {
                     DeckKey("Stop", glyph: "stop", isLit: true) { session.listenToJoin() }
                         .keyboardShortcut(.space, modifiers: [])
@@ -26,10 +26,10 @@ struct MarkKeys: View {
                 DeckKey("Later", glyph: "forward") { session.nudgeMarker(bySeconds: 0.1) }
                     .keyboardShortcut(.rightArrow, modifiers: [])
                     .buttonRepeatBehavior(.enabled)
-                    .frame(width: 118)
+                    .frame(width: 106)
             }
             DeckKey("Name Songs", glyph: "names") { session.show(.name) }
-                .frame(width: 146)
+                .frame(width: 136)
         }
     }
 }

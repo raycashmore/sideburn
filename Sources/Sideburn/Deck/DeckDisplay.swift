@@ -17,20 +17,20 @@ struct DeckDisplay: View {
         let readout = readout
         ZStack(alignment: .topLeading) {
             glass
-            stepWords
+            stepWords.at(22, 12)
             Rectangle().fill(Theme.segment.opacity(0.25)).frame(width: 752, height: 1).at(20, 36)
             Group {
-                caption("TRACK").at(22, 43)
-                digits(readout.track, ghost: "88").at(20, 62)
-                caption(readout.timeLabel).at(146, 43)
-                digits(readout.time, ghost: "88:88").at(144, 62)
+                caption("TRACK").at(22, 41)
+                digits(readout.track, ghost: "88").at(20, 65)
+                caption(readout.timeLabel).at(146, 41)
+                digits(readout.time, ghost: "88:88").at(144, 65)
                 ScrollingMessage(text: readout.message).at(370, 48)
                 Text(readout.detail)
-                    .font(Theme.label(14))
+                    .font(Theme.label(18))
                     .foregroundStyle(Theme.caption)
                     .lineLimit(1)
                     .frame(width: 398, alignment: .leading)
-                    .at(374, 106)
+                    .at(374, 104)
             }
             .accessibilityElement(children: .combine)
             DiscScale(mix: session.open?.mix, selected: session.selected).at(20, 150)
@@ -82,25 +82,29 @@ struct DeckDisplay: View {
     /// Only the current step is lit. The rest are the unlit words of the whole deck.
     private var stepWords: some View {
         let lit: MixSession.Step? = session.open == nil ? nil : session.step
-        return ZStack(alignment: .topLeading) {
-            Circle().frame(width: 10, height: 10).at(22, 16).opacity(0.15)
+        return HStack(spacing: 13) {
+            Circle().frame(width: 12, height: 12).padding(.trailing, -8)
             ForEach(Self.words, id: \.text) { word in
+                if word.text == "CD-R" { Spacer(minLength: 0) }
                 Text(word.text)
-                    .font(Theme.label(11, bold: true))
-                    .foregroundStyle(word.step != nil && word.step == lit ? Theme.ink : Theme.segment.opacity(0.15))
-                    .at(word.x, 14)
+                    .foregroundStyle(word.step != nil && word.step == lit ? Theme.ink : Self.unlit)
             }
         }
+        .font(Theme.label(17, bold: true))
+        .foregroundStyle(Self.unlit)
+        .frame(width: 748, height: 20)
         .accessibilityHidden(true)
     }
 
-    private static let words: [(text: String, x: CGFloat, step: MixSession.Step?)] = [
-        ("REC", 38, nil), ("PAUSE", 78, nil), ("MARK", 134, .mark), ("NAME", 186, .name), ("BURN", 238, nil),
-        ("NO SOUND", 300, nil), ("DISC ERROR", 382, nil), ("CD-R", 640, nil), ("AUDIO CD", 694, nil),
+    private static let unlit = Theme.segment.opacity(0.5)
+
+    private static let words: [(text: String, step: MixSession.Step?)] = [
+        ("REC", nil), ("PAUSE", nil), ("MARK", .mark), ("NAME", .name), ("BURN", nil), ("NO SOUND", nil),
+        ("DISC ERROR", nil), ("CD-R", nil), ("AUDIO CD", nil),
     ]
 
     private func caption(_ text: String) -> some View {
-        Text(text).font(Theme.label(10, bold: true)).foregroundStyle(Theme.caption)
+        Text(text).font(Theme.label(13, bold: true)).foregroundStyle(Theme.caption)
     }
 
     private func digits(_ text: String, ghost: String) -> some View {

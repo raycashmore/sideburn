@@ -6,29 +6,36 @@ struct DeckView: View {
     let session: MixSession
     @Environment(\.undoManager) private var undoManager
 
+    /// The deck is laid out near the size of the Elyx design, then drawn smaller.
+    /// Text and icons are larger than in the design so they stay readable.
+    private static let scale: CGFloat = 0.6
+
     /// Asked of AppKit, not measured from this view: its height depends on the answer.
     private static let titleBarHeight = NSWindow.frameRect(forContentRect: .zero, styleMask: .titled).height
 
-    private var height: CGFloat { session.open == nil ? 344 : 596 }
+    private var height: CGFloat { session.open == nil ? 362 : 614 }
 
     var body: some View {
         ZStack(alignment: .topLeading) {
             metal
             Text(session.open?.name ?? "Sideburn")
-                .font(Theme.label(13, bold: true))
-                .frame(width: 840)
-                .at(0, 7)
-            DeckDisplay(session: session).at(24, 40)
-            keys.at(24, 256)
+                .font(Theme.label(20, bold: true))
+                .lineLimit(1)
+                .frame(width: 600, height: Self.titleBarHeight / Self.scale)
+                .at(120, 0)
+            DeckDisplay(session: session).at(24, 46)
+            keys.at(24, 262)
             if let open = session.open {
-                panel(for: open).at(24, 336)
+                panel(for: open).at(24, 354)
             }
         }
         .foregroundStyle(Theme.text)
         .frame(width: 840, height: height, alignment: .topLeading)
         .clipped()
+        .scaleEffect(Self.scale, anchor: .topLeading)
+        .frame(width: 840 * Self.scale, height: height * Self.scale, alignment: .topLeading)
         // The window adds its title bar to this height, and the deck draws up behind it.
-        .frame(height: height - Self.titleBarHeight, alignment: .bottom)
+        .frame(height: height * Self.scale - Self.titleBarHeight, alignment: .bottom)
         .preferredColorScheme(.light)
         .onOpenURL { session.openRecording(at: $0) }
         .onChange(of: undoManager, initial: true) { session.undoManager = undoManager }

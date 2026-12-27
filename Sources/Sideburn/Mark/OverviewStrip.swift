@@ -11,7 +11,7 @@ struct OverviewStrip: View {
     private enum Drag: Equatable { case none, selecting, moving(Int) }
 
     private let size = CGSize(width: 752, height: 72)
-    private let reach: CGFloat = 8
+    private let reach: CGFloat = 13
     private var mix: Mix { open.mix }
 
     var body: some View {
@@ -20,7 +20,7 @@ struct OverviewStrip: View {
                 waveform: open.waveform,
                 secondsPerBar: mix.seconds(mix.length) / (size.width / WaveBars.spacing), firstSecond: 0
             )
-            .frame(height: 48).at(0, 23)
+            .frame(height: 45).at(0, 26)
             ForEach(mix.tracks.indices, id: \.self) { index in
                 TrackLabel(
                     number: index + 1, length: mix.lengthInSeconds(of: index), isSelected: index == selected,
@@ -73,16 +73,16 @@ private struct TrackLabel: View {
         ZStack(alignment: .topLeading) {
             Rectangle().fill(isSelected ? Theme.segment.opacity(0.13) : .clear)
             HStack {
-                Text("\(number)").font(Theme.label(12, bold: true))
+                Text("\(number)").font(Theme.label(16, bold: true))
                 Spacer(minLength: 0)
                 Text(Theme.time(length))
-                    .font(Theme.label(12, bold: isSelected))
+                    .font(Theme.label(16, bold: isSelected))
                     .foregroundStyle(isSelected ? .white : Theme.quietText)
             }
             .lineLimit(1)
             .foregroundStyle(isSelected ? .white : Theme.text)
             .padding(.horizontal, 8)
-            .frame(width: size.width, height: 22)
+            .frame(width: size.width, height: 25)
             .background(isSelected ? AnyShapeStyle(Theme.selection) : AnyShapeStyle(Self.plain))
             .clipped()
             if number > 1 {

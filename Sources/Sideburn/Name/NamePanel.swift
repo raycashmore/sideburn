@@ -29,21 +29,21 @@ struct NamePanel: View {
         } label: {
             HStack(spacing: 0) {
                 Text("\(index + 1)")
-                    .font(Theme.label(13))
+                    .font(Theme.label(16))
                     .foregroundStyle(isSelected ? .white : Theme.quietText)
-                    .frame(width: 24, alignment: .leading)
+                    .frame(width: 28, alignment: .leading)
                 Text(track.isNamed ? track.title : "Track \(index + 1)")
-                    .font(Theme.label(14, bold: track.isNamed || isSelected))
+                    .font(Theme.label(18, bold: track.isNamed || isSelected))
                     .lineLimit(1)
                 Spacer(minLength: 8)
                 if track.isNamed && !isSelected {
                     Theme.artwork("check").renderingMode(.template).resizable()
-                        .frame(width: 14, height: 14)
+                        .frame(width: 20, height: 20)
                         .foregroundStyle(Theme.named)
                         .accessibilityLabel("Named")
                 } else {
                     Text(Theme.time(mix.lengthInSeconds(of: index)))
-                        .font(Theme.label(13))
+                        .font(Theme.label(16))
                         .foregroundStyle(isSelected ? .white : Theme.quietText)
                 }
             }

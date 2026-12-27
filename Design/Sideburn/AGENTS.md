@@ -19,6 +19,9 @@ ones that still say Mixtape.
   the keys say what happens next. Fix an unclear screen instead of captioning it.
 - A step that can't be undone asks first with `DeckConfirm`: burning a disc, and
   stopping a burn. Nothing else gets a popup.
+- The app draws the deck at 60% of the size here, 504 points wide. Its text, icons
+  and unlit step words are larger and stronger than these screens to stay readable.
+  The sizes in `Sources/Sideburn` are the agreed ones.
 - Songs and artists are made up.
 
 ## Elyx gotchas
