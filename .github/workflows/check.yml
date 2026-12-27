@@ -14,6 +14,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+      - run: swift format lint --strict --recursive Sources Tests Package.swift
       - run: swift test
       - run: scripts/build-app.sh
 
