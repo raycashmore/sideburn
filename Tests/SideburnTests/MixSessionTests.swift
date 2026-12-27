@@ -1,14 +1,16 @@
-import AVFAudio
 import Foundation
 import SideburnMix
 import Testing
+
 @testable import Sideburn
 
 @MainActor @Suite final class MixSessionTests {
     private let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
     private let session = MixSession()
     private let undo = UndoManager()
-    private var starts: [Double] { session.open.map { open in open.mix.tracks.map { open.mix.seconds($0.start) } } ?? [] }
+    private var starts: [Double] {
+        session.open.map { open in open.mix.tracks.map { open.mix.seconds($0.start) } } ?? []
+    }
 
     init() async throws {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -22,18 +24,10 @@ import Testing
         try? FileManager.default.removeItem(at: folder)
     }
 
-    /// Twenty silent seconds.
     private func openRecording(_ name: String) async throws {
         let url = folder.appending(path: "\(name).caf")
-        let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 8000, channels: 2))
-        do {
-            let file = try AVAudioFile(forWriting: url, settings: format.settings)
-            let buffer = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 160_000))
-            buffer.frameLength = 160_000
-            try file.write(from: buffer)
-        }
-        session.openRecording(at: url)
-        while session.isReading { try await Task.sleep(for: .milliseconds(5)) }
+        try writeRecording(to: url)
+        try await session.finishOpening(url)
     }
 
     private func step(_ action: () -> Void) {

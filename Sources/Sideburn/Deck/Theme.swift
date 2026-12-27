@@ -21,12 +21,14 @@ enum Theme {
     static let digits = Font.custom("DSEG7Classic-Bold", fixedSize: 54)
     static let message = Font.custom("Doto-Black", fixedSize: 46)
 
+    /// The app's own resources, or the built app's when tests draw the screens.
+    @MainActor static var resources = Bundle.main
     @MainActor private static var loadedArtwork: [String: Image] = [:]
 
     /// Bundled by `scripts/build-app.sh`. Kept once loaded, because views ask on every redraw.
     @MainActor static func artwork(_ name: String) -> Image {
         if let image = loadedArtwork[name] { return image }
-        guard let url = Bundle.main.url(forResource: name, withExtension: "svg"), let file = NSImage(contentsOf: url)
+        guard let url = resources.url(forResource: name, withExtension: "svg"), let file = NSImage(contentsOf: url)
         else { return Image(systemName: "questionmark.square.dashed") }
         let image = Image(nsImage: file)
         loadedArtwork[name] = image
