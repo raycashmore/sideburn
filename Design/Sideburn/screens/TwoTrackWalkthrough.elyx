@@ -1,0 +1,670 @@
+use "resources/fonts/DSEG7Classic-Bold.ttf"
+use "resources/fonts/Doto.ttf"
+
+import "screens/MetalDeck.elyx" as deck
+import "resources/assets/deck-waveform-mix-two.svg" as waveMixTwo
+
+TwoTrackStart = frame : deck.DeckStandby {
+  doc: "1. Start. Press Record, then play the first song.",
+  left: 0px,
+  top: 0px
+}
+
+TwoTrackFirstSong = frame : deck.DeckRecording {
+  doc: "2. The first song is recording. Press New Track when the second one starts.",
+  left: 1160px,
+  top: 0px,
+
+  lcd {
+    discScale {
+      track1 {
+        fill[0].color: rgb(65.8824%, 18.8235%, 5.8824%),
+
+        number {
+          fill[0].color: .white,
+          width: 22px
+        }
+
+        width: 22px
+      }
+
+      track6 {
+        display: .none
+      }
+
+      track5 {
+        display: .none
+      }
+
+      track4 {
+        display: .none
+      }
+
+      track3 {
+        display: .none
+      }
+
+      track2 {
+        display: .none
+      }
+    }
+
+    display {
+      detail {
+        contents: "77:30 left on the disc"
+      }
+
+      timeDigits {
+        contents: "02:30"
+      }
+
+      trackDigits {
+        contents: "01"
+      }
+    }
+  }
+}
+
+TwoTrackSecondSong = frame : deck.DeckRecording {
+  doc: "3. The second song is recording. Press Stop when it ends.",
+  left: 2320px,
+  top: 0px,
+
+  lcd {
+    discScale {
+      track2 {
+        fill[0].color: rgb(65.8824%, 18.8235%, 5.8824%),
+
+        number {
+          fill[0].color: .white,
+          width: 18.55px
+        }
+
+        width: 18.55px
+      }
+
+      track6 {
+        display: .none
+      }
+
+      track5 {
+        display: .none
+      }
+
+      track4 {
+        display: .none
+      }
+
+      track3 {
+        display: .none
+      }
+    }
+
+    display {
+      detail {
+        contents: "74:08 left on the disc"
+      }
+
+      trackDigits {
+        contents: "02"
+      }
+    }
+  }
+}
+
+TwoTrackMark = frame : deck.DeckMarkers {
+  doc: "4. Check where the second song starts. There is only one join to listen to.",
+  left: 0px,
+  top: 560px,
+
+  panel {
+    mix {
+      track2 {
+        fill[0].color: rgb(17.2549%, 22.7451%, 10.1961%, 13.3333%),
+        border[0].color: rgb(12.1569%, 16.4706%, 7.8431%),
+
+        label {
+          time {
+            fill[0].color: .white,
+            width: 359.12px
+          }
+
+          number {
+            fill[0].color: .white
+          }
+
+          fill[0].linear-gradient.stops[0].color: rgb(27.451%, 33.7255%, 17.2549%),
+          fill[0].linear-gradient.stops[1].color: rgb(17.2549%, 22.7451%, 10.1961%),
+          width: 395.12px
+        }
+
+        border[0].width: 2px,
+        left: 356.88px,
+        width: 395.12px
+      }
+
+      track1 {
+        width: 356.88px,
+
+        label {
+          width: 356.88px,
+
+          time {
+            width: 320.88px
+          }
+        }
+      }
+
+      track6 {
+        display: .none
+      }
+
+      track5 {
+        display: .none
+      }
+
+      track4 {
+        display: .none
+      }
+
+      track3 {
+        display: .none
+      }
+
+      wave {
+        contents: waveMixTwo
+      }
+    }
+
+    join {
+      after {
+        contents: "Start of track 2"
+      }
+
+      before {
+        contents: "End of track 1"
+      }
+    }
+  }
+
+  lcd {
+    discScale {
+      track2 {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%),
+
+        number {
+          fill[0].color: rgb(93.3333%, 95.2941%, 83.9216%)
+        }
+      }
+
+      track6 {
+        display: .none
+      }
+
+      track5 {
+        display: .none
+      }
+
+      track4 {
+        display: .none
+      }
+
+      track3 {
+        display: .none
+      }
+    }
+
+    display {
+      message {
+        contents: "TRACK 2 START"
+      }
+
+      timeDigits {
+        contents: "03:44"
+      }
+
+      trackDigits {
+        contents: "02"
+      }
+    }
+  }
+}
+
+TwoTrackName = frame : deck.DeckNames {
+  doc: "5. Name the second song. The first is done.",
+  left: 1160px,
+  top: 560px,
+
+  panel {
+    tracks {
+      track6 {
+        display: .none
+      }
+
+      track5 {
+        display: .none
+      }
+
+      track4 {
+        display: .none
+      }
+
+      track3 {
+        display: .none
+      }
+
+      track2 {
+        overrides: [
+          insert(length, after = deck.DeckNames.panel.tracks.track2.song),
+          remove(deck.DeckNames.panel.tracks.track2.tick)
+        ],
+        fill[0].linear-gradient.from: [50%, 0%],
+        fill[0].linear-gradient.stops[1].position: 100%,
+        fill[0].linear-gradient.stops[0].position: 0%,
+
+        song {
+          fill[0].color: .white,
+          contents: "Track 2"
+        }
+
+        number {
+          fill[0].color: .white
+        }
+
+        fill[0].linear-gradient.to: [50%, 100%],
+        fill[0].linear-gradient.stops[1].color: rgb(17.2549%, 22.7451%, 10.1961%),
+        fill[0].linear-gradient.stops[0].color: rgb(27.451%, 33.7255%, 17.2549%)
+      }
+    }
+
+    artist {
+      box {
+        value {
+          contents: "Nova Club"
+        }
+      }
+    }
+
+    song {
+      box {
+        value {
+          contents: "Headlights"
+        }
+      }
+    }
+  }
+
+  footnote {
+    contents: "1 of 2 songs named. You can burn without finishing the names."
+  }
+
+  lcd {
+    discScale {
+      track2 {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%),
+
+        number {
+          fill[0].color: rgb(93.3333%, 95.2941%, 83.9216%)
+        }
+      }
+
+      track6 {
+        display: .none
+      }
+
+      track5 {
+        display: .none
+      }
+
+      track4 {
+        display: .none
+      }
+
+      track3 {
+        display: .none
+      }
+    }
+
+    display {
+      detail {
+        contents: "Nova Club. Is that right?"
+      }
+
+      message {
+        contents: "HEADLIGHTS"
+      }
+
+      timeDigits {
+        contents: "04:08"
+      }
+
+      trackDigits {
+        contents: "02"
+      }
+    }
+  }
+
+  length = text {
+    left: 200px,
+    top: 10px,
+    width: 82px,
+    fill: .white,
+    contents: "4:08",
+    font-size: 13,
+    font-family: "Lucida Grande",
+    font-style: "Regular",
+    align: .right
+  }
+}
+
+TwoTrackReady = frame : deck.DeckReady {
+  doc: "6. Ready to burn. Put in a blank CD-R.",
+  left: 2320px,
+  top: 560px,
+
+  panel {
+    tracks {
+      track6 {
+        overrides: [
+          remove(deck.DeckReady.panel.tracks.track6.time),
+          remove(deck.DeckReady.panel.tracks.track6.song),
+          remove(deck.DeckReady.panel.tracks.track6.artist),
+          remove(deck.DeckReady.panel.tracks.track6.number)
+        ]
+      }
+
+      track5 {
+        overrides: [
+          remove(deck.DeckReady.panel.tracks.track5.time),
+          remove(deck.DeckReady.panel.tracks.track5.song),
+          remove(deck.DeckReady.panel.tracks.track5.artist),
+          remove(deck.DeckReady.panel.tracks.track5.number)
+        ]
+      }
+
+      track4 {
+        overrides: [
+          remove(deck.DeckReady.panel.tracks.track4.artist),
+          remove(deck.DeckReady.panel.tracks.track4.song),
+          remove(deck.DeckReady.panel.tracks.track4.time),
+          remove(deck.DeckReady.panel.tracks.track4.number)
+        ]
+      }
+
+      track3 {
+        overrides: [
+          remove(deck.DeckReady.panel.tracks.track3.artist),
+          remove(deck.DeckReady.panel.tracks.track3.song),
+          remove(deck.DeckReady.panel.tracks.track3.time),
+          remove(deck.DeckReady.panel.tracks.track3.number)
+        ]
+      }
+    }
+  }
+
+  lcd {
+    discScale {
+      track6 {
+        display: .none
+      }
+
+      track5 {
+        display: .none
+      }
+
+      track4 {
+        display: .none
+      }
+
+      track3 {
+        display: .none
+      }
+    }
+
+    display {
+      detail {
+        contents: "Both songs fit, with 72:08 to spare."
+      }
+
+      timeDigits {
+        contents: "07:52"
+      }
+
+      trackDigits {
+        contents: "02"
+      }
+    }
+  }
+}
+
+TwoTrackBurning = frame : deck.DeckBurning {
+  doc: "7. Burning the second song. The first has its tick.",
+  left: 0px,
+  top: 1360px,
+
+  panel {
+    tray {
+      discWell {
+        cd {
+          track1 {
+            fill[0].color: rgb(15.2941%, 29.0196%, 57.2549%)
+          }
+
+          track2 {
+            fill[0].color: rgb(88.6274%, 21.1765%, 11.3725%),
+            left: 52px,
+            top: 52px,
+            width: 88px,
+            height: 88px,
+            corner-radius: 44px
+          }
+
+          track3 {
+            display: .none
+          }
+        }
+      }
+    }
+
+    tracks {
+      track6 {
+        overrides: [
+          remove(deck.DeckBurning.panel.tracks.track6.time),
+          remove(deck.DeckBurning.panel.tracks.track6.artist),
+          remove(deck.DeckBurning.panel.tracks.track6.song),
+          remove(deck.DeckBurning.panel.tracks.track6.number)
+        ]
+      }
+
+      track5 {
+        overrides: [
+          remove(deck.DeckBurning.panel.tracks.track5.time),
+          remove(deck.DeckBurning.panel.tracks.track5.artist),
+          remove(deck.DeckBurning.panel.tracks.track5.song),
+          remove(deck.DeckBurning.panel.tracks.track5.number)
+        ]
+      }
+
+      track4 {
+        overrides: [
+          remove(deck.DeckBurning.panel.tracks.track4.time),
+          remove(deck.DeckBurning.panel.tracks.track4.song),
+          remove(deck.DeckBurning.panel.tracks.track4.artist),
+          remove(deck.DeckBurning.panel.tracks.track4.number)
+        ]
+      }
+
+      track3 {
+        overrides: [
+          remove(deck.DeckBurning.panel.tracks.track3.state),
+          remove(deck.DeckBurning.panel.tracks.track3.artist),
+          remove(deck.DeckBurning.panel.tracks.track3.song),
+          remove(deck.DeckBurning.panel.tracks.track3.number)
+        ]
+      }
+
+      track2 {
+        overrides: [
+          insert(state, after = deck.DeckBurning.panel.tracks.track2.artist),
+          remove(deck.DeckBurning.panel.tracks.track2.tick)
+        ]
+      }
+    }
+  }
+
+  lcd {
+    discScale {
+      track2 {
+        fill[0].color: rgb(65.8824%, 18.8235%, 5.8824%),
+
+        number {
+          fill[0].color: .white
+        }
+      }
+
+      track6 {
+        display: .none
+      }
+
+      track5 {
+        display: .none
+      }
+
+      track4 {
+        display: .none
+      }
+
+      track3 {
+        display: .none
+      }
+    }
+
+    display {
+      detail {
+        contents: "Track 2 of 2. Leave the disc in until it ejects."
+      }
+
+      timeDigits {
+        contents: "00:48"
+      }
+
+      trackDigits {
+        contents: "02"
+      }
+    }
+  }
+
+  state = text {
+    left: 380px,
+    top: 10px,
+    width: 120px,
+    fill: rgb(64.7059%, 10.9804%, 3.9216%),
+    contents: "Burning",
+    font-size: 13,
+    font-family: "Lucida Grande",
+    font-style: "Bold",
+    align: .right
+  }
+}
+
+TwoTrackDone = frame : deck.DeckDone {
+  doc: "8. Finished. Both songs are on the disc. Press Next in the player to check the second.",
+  left: 1160px,
+  top: 1360px,
+
+  panel {
+    tray {
+      discWell {
+        cd {
+          track2 {
+            fill[0].color: rgb(11.3725%, 24.7059%, 56.0784%, 69.0196%)
+          }
+
+          track3 {
+            display: .none
+          }
+
+          track4 {
+            display: .none
+          }
+
+          track5 {
+            display: .none
+          }
+
+          track6 {
+            display: .none
+          }
+        }
+      }
+    }
+
+    tracks {
+      track6 {
+        overrides: [
+          remove(deck.DeckDone.panel.tracks.track6.tick),
+          remove(deck.DeckDone.panel.tracks.track6.song),
+          remove(deck.DeckDone.panel.tracks.track6.artist),
+          remove(deck.DeckDone.panel.tracks.track6.number)
+        ]
+      }
+
+      track5 {
+        overrides: [
+          remove(deck.DeckDone.panel.tracks.track5.tick),
+          remove(deck.DeckDone.panel.tracks.track5.song),
+          remove(deck.DeckDone.panel.tracks.track5.artist),
+          remove(deck.DeckDone.panel.tracks.track5.number)
+        ]
+      }
+
+      track4 {
+        overrides: [
+          remove(deck.DeckDone.panel.tracks.track4.artist),
+          remove(deck.DeckDone.panel.tracks.track4.tick),
+          remove(deck.DeckDone.panel.tracks.track4.song),
+          remove(deck.DeckDone.panel.tracks.track4.number)
+        ]
+      }
+
+      track3 {
+        overrides: [
+          remove(deck.DeckDone.panel.tracks.track3.artist),
+          remove(deck.DeckDone.panel.tracks.track3.song),
+          remove(deck.DeckDone.panel.tracks.track3.tick),
+          remove(deck.DeckDone.panel.tracks.track3.number)
+        ]
+      }
+    }
+  }
+
+  lcd {
+    discScale {
+      track6 {
+        display: .none
+      }
+
+      track5 {
+        display: .none
+      }
+
+      track4 {
+        display: .none
+      }
+
+      track3 {
+        display: .none
+      }
+    }
+
+    display {
+      timeDigits {
+        contents: "07:52"
+      }
+
+      trackDigits {
+        contents: "02"
+      }
+    }
+  }
+}

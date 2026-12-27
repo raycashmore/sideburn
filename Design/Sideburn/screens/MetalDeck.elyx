@@ -21,7 +21,7 @@ import "resources/assets/deck-level-none.svg" as levelNone
 import "resources/assets/deck-waveform-mix.svg" as waveMix
 import "resources/assets/deck-waveform-join.svg" as waveJoin
 
-DeckStandby = frame {
+export DeckStandby = frame {
   doc: "1. Ready to record. You don’t need a disc in the drive yet.",
   left: 0px,
   top: 0px,
@@ -372,7 +372,7 @@ DeckStandby = frame {
   }
 }
 
-DeckRecording = frame {
+export DeckRecording = frame {
   doc: "2. Recording together. Press New Track when the next song starts.",
   left: 1160px,
   top: 0px,
@@ -1294,7 +1294,7 @@ DeckNoSound = frame {
   }
 }
 
-DeckMarkers = frame {
+export DeckMarkers = frame {
   doc: "3. Fix where tracks start. The deck stays put and a panel opens below it.",
   left: 0px,
   top: 560px,
@@ -2256,7 +2256,7 @@ DeckMarkers = frame {
   }
 }
 
-DeckNames = frame {
+export DeckNames = frame {
   doc: "4. Name songs together. The guess shows on the display, big enough for two.",
   left: 1160px,
   top: 560px,
@@ -3181,7 +3181,7 @@ DeckNames = frame {
   }
 }
 
-DeckReady = frame {
+export DeckReady = frame {
   doc: "5. Ready to burn. The disc appears now, because this is when you need it.",
   left: 2320px,
   top: 560px,
@@ -4218,7 +4218,7 @@ DeckReady = frame {
   }
 }
 
-DeckBurning = frame {
+export DeckBurning = frame {
   doc: "6. Burning. The disc fills from the middle, and each song gets a tick.",
   left: 0px,
   top: 1360px,
@@ -5267,7 +5267,7 @@ DeckBurning = frame {
   }
 }
 
-DeckDone = frame {
+export DeckDone = frame {
   doc: "7. Finished. All the songs are on the disc.",
   left: 1160px,
   top: 1360px,

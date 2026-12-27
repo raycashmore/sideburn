@@ -2,7 +2,8 @@
 
 `screens/MetalDeck.elyx` is the agreed design. Build from it and edit it directly.
 Its display and keys live in `blocks/DeckParts.elyx`, so change those there and
-every screen follows. The other screens are studies kept as history, including the
+every screen follows. `screens/TwoTrackWalkthrough.elyx` shows the same screens
+with two songs, as instances that override only what differs. The other screens are studies kept as history, including the
 ones that still say Mixtape.
 
 ## The deck
