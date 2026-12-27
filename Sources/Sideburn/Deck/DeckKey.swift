@@ -1,0 +1,86 @@
+import SwiftUI
+
+/// A brushed metal key. The lit one is the main action.
+struct DeckKey: View {
+    private let title: String
+    private let glyph: String
+    private let isLit: Bool
+    private let action: () -> Void
+
+    init(_ title: String, glyph: String, isLit: Bool = false, action: @escaping () -> Void) {
+        self.title = title
+        self.glyph = glyph
+        self.isLit = isLit
+        self.action = action
+    }
+
+    var body: some View {
+        Button(title, action: action)
+            .buttonStyle(DeckKeyStyle(glyph: glyph, isLit: isLit))
+    }
+}
+
+private struct DeckKeyStyle: ButtonStyle {
+    let glyph: String
+    let isLit: Bool
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        ZStack(alignment: .top) {
+            RoundedRectangle(cornerRadius: 4)
+                .fill(metal)
+                .overlay(alignment: .top) {
+                    Rectangle().fill(.white.opacity(configuration.isPressed ? 0 : 0.88)).frame(height: 1)
+                }
+                .overlay(alignment: .bottom) { Rectangle().fill(.black.opacity(0.22)).frame(height: 1) }
+                .clipShape(.rect(cornerRadius: 4))
+                .brightness(configuration.isPressed ? -0.08 : 0)
+                .shadow(color: .black.opacity(0.44), radius: 1, y: 1)
+            if isLit && isEnabled {
+                RoundedRectangle(cornerRadius: 2)
+                    .fill(Theme.light)
+                    .frame(width: 26, height: 4)
+                    .shadow(color: Theme.light.opacity(0.7), radius: 3.5)
+                    .offset(y: 6)
+            }
+            Group {
+                Theme.artwork(glyph)
+                    .renderingMode(.template)
+                    .resizable()
+                    .frame(width: 18, height: 18)
+                    .offset(y: 17)
+                    .accessibilityHidden(true)
+                configuration.label
+                    .font(Theme.label(isLit ? 15 : 13, bold: true))
+                    .shadow(color: .white.opacity(0.69), radius: 0, y: 1)
+                    .offset(y: 37)
+            }
+            .opacity(isEnabled ? 1 : 0.35)
+        }
+        .foregroundStyle(Theme.text)
+        .frame(height: 60)
+        .contentShape(.rect)
+    }
+
+    private var metal: LinearGradient {
+        let shades = isLit ? [0.965, 0.865, 0.768, 0.815] : [0.897, 0.8, 0.695, 0.742]
+        return LinearGradient(colors: shades.map { Color(white: $0) }, startPoint: .top, endPoint: .bottom)
+    }
+}
+
+/// The dark well the keys sit in.
+struct KeyRow<Keys: View>: View {
+    @ViewBuilder let keys: Keys
+
+    var body: some View {
+        HStack(spacing: 2) { keys }
+            .padding(2)
+            .frame(width: 792, height: 64)
+            .background(
+                LinearGradient(
+                    colors: [Color(white: 0.306), Color(white: 0.455), Color(white: 0.6)],
+                    startPoint: .top, endPoint: .bottom),
+                in: .rect(cornerRadius: 6))
+            .shadow(color: .white.opacity(0.8), radius: 0, y: 1)
+    }
+}

@@ -1,0 +1,83 @@
+/// One song: where it starts in the recording, in frames, and what it is called.
+public struct Track: Codable, Equatable, Sendable {
+    public internal(set) var start: Int64
+    public var title = ""
+    public var artist = ""
+
+    public var isNamed: Bool { !title.isEmpty }
+}
+
+/// How a recording is divided into tracks. The recording itself never changes.
+///
+/// There is always a first track, starting at zero. Every later track starts at a marker.
+public struct Mix: Equatable, Sendable {
+    /// Audio CDs don't allow shorter tracks.
+    static let shortestTrackSeconds = 4.0
+
+    public let length: Int64
+    public let sampleRate: Double
+    public private(set) var tracks: [Track]
+
+    private var shortestTrack: Int64 { Int64(Self.shortestTrackSeconds * sampleRate) }
+
+    public init(length: Int64, sampleRate: Double) {
+        self.length = length
+        self.sampleRate = sampleRate
+        tracks = [Track(start: 0)]
+    }
+
+    /// Fails when the tracks could not have come from this recording.
+    init?(length: Int64, sampleRate: Double, tracks: [Track]) {
+        let starts = tracks.map(\.start)
+        guard starts.first == 0, starts.allSatisfy({ $0 == 0 || $0 < length }),
+            zip(starts, starts.dropFirst()).allSatisfy({ $0 < $1 })
+        else { return nil }
+        self.length = length
+        self.sampleRate = sampleRate
+        self.tracks = tracks
+    }
+
+    public func end(of index: Int) -> Int64 {
+        index + 1 < tracks.count ? tracks[index + 1].start : length
+    }
+
+    public func seconds(_ frames: Int64) -> Double { Double(frames) / sampleRate }
+
+    public func lengthInSeconds(of index: Int) -> Double {
+        seconds(end(of: index) - tracks[index].start)
+    }
+
+    public func canAddMarker(in index: Int) -> Bool {
+        end(of: index) - tracks[index].start >= 2 * shortestTrack
+    }
+
+    /// Splits a track in the middle. The new second half has no name yet.
+    public mutating func addMarker(in index: Int) {
+        guard canAddMarker(in: index) else { return }
+        let middle = (tracks[index].start + end(of: index)) / 2
+        tracks.insert(Track(start: middle), at: index + 1)
+    }
+
+    /// Moves where a track starts, stopping short of its neighbours.
+    public mutating func moveMarker(of index: Int, to frame: Int64) {
+        guard index > 0 else { return }
+        let earliest = tracks[index - 1].start + shortestTrack
+        let latest = end(of: index) - shortestTrack
+        guard earliest <= latest else { return }
+        tracks[index].start = min(max(frame, earliest), latest)
+    }
+
+    /// Joins a track onto the one before it, and returns what was removed.
+    public mutating func removeMarker(of index: Int) -> Track? {
+        guard index > 0 else { return nil }
+        return tracks.remove(at: index)
+    }
+
+    /// Puts back a track that `removeMarker` returned.
+    public mutating func restore(_ track: Track, at index: Int) {
+        tracks.insert(track, at: index)
+    }
+
+    public mutating func name(_ index: Int, title: String) { tracks[index].title = title }
+    public mutating func name(_ index: Int, artist: String) { tracks[index].artist = artist }
+}

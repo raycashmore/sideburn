@@ -8,5 +8,8 @@ let package = Package(
         .target(name: "SideburnCapture"),
         .executableTarget(name: "SideburnRecorder", dependencies: ["SideburnCapture"]),
         .testTarget(name: "SideburnCaptureTests", dependencies: ["SideburnCapture"]),
+        .target(name: "SideburnMix"),
+        .executableTarget(name: "Sideburn", dependencies: ["SideburnMix"]),
+        .testTarget(name: "SideburnMixTests", dependencies: ["SideburnMix"]),
     ]
 )
