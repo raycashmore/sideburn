@@ -2,7 +2,8 @@
 
 `screens/MetalDeck.elyx` is the agreed design. Build from it and edit it directly.
 Its display and keys live in `blocks/DeckParts.elyx`, so change those there and
-every screen follows. The other screens are studies kept as history, including the
+every screen follows. `screens/TwoTrackWalkthrough.elyx` shows the same screens
+with two songs, as instances that override only what differs. The other screens are studies kept as history, including the
 ones that still say Mixtape.
 
 ## The deck
@@ -14,6 +15,10 @@ ones that still say Mixtape.
 - Selection, markers and waveforms use the LCD's dark green. Red means recording,
   burning or a problem.
 - The disc appears from Ready to burn onwards.
+- No captions that reassure, coach or explain. The display shows state and facts;
+  the keys say what happens next. Fix an unclear screen instead of captioning it.
+- A step that can't be undone asks first with `DeckConfirm`: burning a disc, and
+  stopping a burn. Nothing else gets a popup.
 - Songs and artists are made up.
 
 ## Elyx gotchas
