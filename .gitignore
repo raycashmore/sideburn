@@ -9,3 +9,4 @@ recordings/
 *.m4a
 *.mp3
 .swiftpm/
+*.sideburn

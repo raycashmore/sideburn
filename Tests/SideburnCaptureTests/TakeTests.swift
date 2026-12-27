@@ -1,6 +1,7 @@
 import AVFAudio
 import Foundation
 import Testing
+
 @testable import SideburnCapture
 
 @Suite struct TakeTests {

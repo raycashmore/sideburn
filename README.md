@@ -3,17 +3,15 @@
 A Mac app for making a mix CD together. Press Record, take turns choosing songs,
 then burn the result to an audio CD.
 
-![Design for the recording screen: a brushed metal deck with a green LCD](docs/recording.png)
-
-*This is the design. The app doesn't look like this yet.*
+![Marking where the second track starts, on a brushed metal deck with a green LCD](docs/app-marking.png)
 
 ## What works today
 
 | Step | Status |
 |---|---|
 | Record what the Mac is playing | Works, from the command line |
-| Mark where tracks start | Designed |
-| Name the songs | Designed |
+| Mark where tracks start | Works, in the app |
+| Name the songs | Works, in the app |
 | Burn an audio CD | Designed |
 
 Sideburn records sound from any app into one lossless file. You keep hearing the
@@ -39,6 +37,25 @@ has audio open. A paused browser tab can also trigger that warning.
 
 Everything the Mac plays is recorded, including notification sounds.
 
+## Mark and name
+
+```sh
+open build/Sideburn.app
+```
+
+Open a recording, add a marker and drag it to where the next song starts. Drag in
+the top strip to move a long way, or in the close-up to be precise. Then name the
+songs. To split a longer mix, select track 1 and add another marker.
+
+| Key | On the marking screen |
+|---|---|
+| Space | Listen to the join |
+| ← → | Move the marker by a tenth of a second |
+| ⌘Z | Undo |
+
+Markers and names are saved as you go, in a small `.sideburn` file beside the
+recording. The recording itself never changes.
+
 ## Record only what you're allowed to copy
 
 Use Sideburn for audio you made or have the right to copy. The rules on personal
@@ -51,9 +68,9 @@ The screens are [Elyx](https://elyx.design) files in `Design/Sideburn`. Start wi
 `screens/MetalDeck.elyx`. The other screens are earlier studies, from when the
 app was called Mixtape. The songs and artists shown are made up.
 
-| Marking tracks | Burning |
+| Recording | Burning |
 |---|---|
-| ![Design for marking where a track starts](docs/marking.png) | ![Design for burning the disc](docs/burning.png) |
+| ![Design for the recording screen](docs/recording.png) | ![Design for burning the disc](docs/burning.png) |
 
 ## Test
 
