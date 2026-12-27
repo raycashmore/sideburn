@@ -74,7 +74,8 @@ struct DeckDisplay: View {
                         Color(red: 0.894, green: 0.922, blue: 0.788),
                     ], startPoint: .top, endPoint: .bottom
                 )
-                .shadow(.inner(color: .black.opacity(0.4), radius: 4.5, y: 4)))
+                .shadow(.inner(color: .black.opacity(0.4), radius: 4.5, y: 4))
+            )
             .strokeBorder(Color(red: 0.239, green: 0.271, blue: 0.212), lineWidth: 2.5)
             .shadow(color: .white.opacity(0.8), radius: 0, y: 1)
     }

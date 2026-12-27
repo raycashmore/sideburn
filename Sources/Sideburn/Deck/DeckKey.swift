@@ -80,7 +80,8 @@ struct KeyRow<Keys: View>: View {
                 LinearGradient(
                     colors: [Color(white: 0.306), Color(white: 0.455), Color(white: 0.6)],
                     startPoint: .top, endPoint: .bottom),
-                in: .rect(cornerRadius: 6))
+                in: .rect(cornerRadius: 6)
+            )
             .shadow(color: .white.opacity(0.8), radius: 0, y: 1)
     }
 }

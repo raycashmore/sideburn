@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+
 @testable import SideburnMix
 
 @Suite final class MixFileTests {
@@ -35,8 +36,10 @@ import Testing
         ("not json", MixFile.Failure.unreadable),
         (#"{"version": 2, "songs": []}"#, .madeByNewerVersion),
         (#"{"version": 1, "tracks": []}"#, .doesNotFitRecording),
-        (#"{"version": 1, "tracks": [{"start": 0, "title": "", "artist": ""}, {"start": 9000, "title": "", "artist": ""}]}"#,
-            .doesNotFitRecording),
+        (
+            #"{"version": 1, "tracks": [{"start": 0, "title": "", "artist": ""}, {"start": 9000, "title": "", "artist": ""}]}"#,
+            .doesNotFitRecording
+        ),
     ])
     func refusesASavedMixItCannotTrust(contents: String, failure: MixFile.Failure) throws {
         try Data(contents.utf8).write(to: file.url)

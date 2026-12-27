@@ -8,7 +8,10 @@ struct OverviewStrip: View {
     let selected: Int
     @State private var drag = Drag.none
 
-    private enum Drag: Equatable { case none, selecting, moving(Int) }
+    private enum Drag: Equatable {
+        case none, selecting
+        case moving(Int)
+    }
 
     private let size = CGSize(width: 752, height: 72)
     private let reach: CGFloat = 13
@@ -97,5 +100,6 @@ private struct TrackLabel: View {
     }
 
     private static let plain = LinearGradient(
-        colors: [Color(white: 0.992), Color(red: 0.812, green: 0.827, blue: 0.847)], startPoint: .top, endPoint: .bottom)
+        colors: [Color(white: 0.992), Color(red: 0.812, green: 0.827, blue: 0.847)], startPoint: .top, endPoint: .bottom
+    )
 }

@@ -85,7 +85,9 @@ struct DeckView: View {
             }
         }
         .frame(width: 792, height: 236, alignment: .topLeading)
-        .background(Color(red: 0.957, green: 0.961, blue: 0.949).shadow(.inner(color: .black.opacity(0.19), radius: 5, y: 2)))
+        .background(
+            Color(red: 0.957, green: 0.961, blue: 0.949).shadow(.inner(color: .black.opacity(0.19), radius: 5, y: 2))
+        )
         .clipShape(.rect(cornerRadius: 8))
         .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Color(red: 0.49, green: 0.51, blue: 0.529)))
         .shadow(color: .white.opacity(0.8), radius: 0, y: 1)
