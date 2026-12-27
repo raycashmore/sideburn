@@ -65,7 +65,7 @@ struct DeckView: View {
     @ViewBuilder private var keys: some View {
         if session.open == nil {
             KeyRow {
-                DeckKey("Open a Mix", glyph: "folder", isLit: true) { session.chooseRecording() }
+                DeckKey("Open a Recording", glyph: "folder", isLit: true) { session.chooseRecording() }
                     .disabled(session.isReading)
             }
         } else {

@@ -12,7 +12,7 @@ struct SideburnApp: App {
         .windowResizability(.contentSize)
         .commands {
             CommandGroup(replacing: .newItem) {
-                Button("Open a Mix…") { session.chooseRecording() }
+                Button("Open a Recording…") { session.chooseRecording() }
                     .keyboardShortcut("o")
             }
         }

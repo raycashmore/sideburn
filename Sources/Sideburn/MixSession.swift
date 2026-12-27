@@ -38,9 +38,16 @@ final class MixSession {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [UTType("com.apple.coreaudio-format")].compactMap { $0 }
         panel.prompt = "Open"
+        if FileManager.default.fileExists(atPath: Self.recordingsFolder.path) {
+            panel.directoryURL = Self.recordingsFolder
+        }
         guard panel.runModal() == .OK, let url = panel.url else { return }
         openRecording(at: url)
     }
+
+    /// Where `scripts/record.sh` saves, seen from `build/Sideburn.app`.
+    private static let recordingsFolder = Bundle.main.bundleURL
+        .deletingLastPathComponent().deletingLastPathComponent().appending(path: "recordings")
 
     func openRecording(at url: URL) {
         guard !isReading else { return }
