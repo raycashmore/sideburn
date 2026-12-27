@@ -4,6 +4,7 @@ import SwiftUI
 struct NamePanel: View {
     let session: MixSession
     let mix: Mix
+    let selected: Int
 
     var body: some View {
         HStack(spacing: 0) {
@@ -16,13 +17,13 @@ struct NamePanel: View {
             .background(.white)
             Rectangle().fill(Color(red: 0.706, green: 0.725, blue: 0.741)).frame(width: 1)
             // New fields for each track: the cursor starts in Song, and undo never crosses songs.
-            NameFields(session: session, mix: mix, index: session.selected).id(session.selected)
+            NameFields(session: session, mix: mix, index: selected).id(selected)
         }
     }
 
     private func row(_ index: Int) -> some View {
         let track = mix.tracks[index]
-        let isSelected = index == session.selected
+        let isSelected = index == selected
         return Button {
             session.select(index)
         } label: {

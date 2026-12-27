@@ -3,6 +3,8 @@ import Accelerate
 
 /// The loudest sample in every fiftieth of a second, enough to draw a recording at any zoom.
 public struct Waveform: Sendable {
+    public enum Failure: Error { case empty }
+
     public static let peaksPerSecond = 50.0
 
     public let length: Int64
@@ -14,6 +16,7 @@ public struct Waveform: Sendable {
     /// Reads the whole recording, so call this away from the main thread.
     public init(recording: URL) throws {
         let file = try AVAudioFile(forReading: recording)
+        guard file.length > 0 else { throw Failure.empty }
         let format = file.processingFormat
         let framesPerPeak = AVAudioFrameCount(format.sampleRate / Self.peaksPerSecond)
         guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: framesPerPeak * 256) else {

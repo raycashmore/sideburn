@@ -8,7 +8,7 @@ import UniformTypeIdentifiers
 final class MixSession {
     enum Step { case mark, name }
 
-    struct Problem {
+    struct Problem: Equatable {
         let headline: String
         let detail: String
     }
@@ -23,7 +23,10 @@ final class MixSession {
 
     private(set) var open: OpenMix?
     private(set) var isReading = false
-    private(set) var problem: Problem?
+    /// An unsaved change matters more than anything else the display could say.
+    var problem: Problem? { saveFailure ?? notice }
+    private var saveFailure: Problem?
+    private var notice: Problem?
     private(set) var step = Step.mark
     private(set) var selected = 0
     @ObservationIgnored var undoManager: UndoManager?
@@ -43,8 +46,12 @@ final class MixSession {
         guard !isReading else { return }
         endMove()
         open?.player.stop()
+        if saveFailure != nil {
+            save()
+            guard saveFailure == nil else { return }
+        }
         isReading = true
-        problem = nil
+        notice = nil
         Task {
             defer { isReading = false }
             do {
@@ -54,17 +61,19 @@ final class MixSession {
                 open = OpenMix(
                     name: url.deletingPathExtension().lastPathComponent, file: file, waveform: waveform,
                     player: try Player(recording: url), mix: mix)
+                startBeforeMove = nil
                 undoManager?.removeAllActions(withTarget: self)
                 step = .mark
                 selected = min(1, mix.tracks.count - 1)
             } catch {
                 open = nil
-                problem = Problem(headline: "CAN'T OPEN", detail: Self.explain(error, opening: url))
+                notice = Problem(headline: "CAN'T OPEN", detail: Self.explain(error, opening: url))
             }
         }
     }
 
     private static func explain(_ error: Error, opening url: URL) -> String {
+        if error is Waveform.Failure { return "\(url.lastPathComponent) is empty." }
         let saved = MixFile(recording: url).url.lastPathComponent
         return switch error as? MixFile.Failure {
         case .unreadable: "\(saved) is damaged."
@@ -78,6 +87,8 @@ final class MixSession {
 
     func show(_ step: Step) {
         open?.player.stop()
+        // Undo while naming must not move markers that are out of sight.
+        if step == .name { undoManager?.removeAllActions(withTarget: self) }
         self.step = step
     }
 
@@ -92,7 +103,7 @@ final class MixSession {
     func addMarker() {
         guard let mix = open?.mix, mix.canAddMarker(in: selected) else { return }
         let index = selected + 1
-        edit { $0.addMarker(in: index - 1) }
+        editMarkers { $0.addMarker(in: index - 1) }
         selected = index
         registerUndo("Add Marker") { $0.removeMarker(of: index) }
     }
@@ -101,30 +112,30 @@ final class MixSession {
 
     private func removeMarker(of index: Int) {
         var removed: Track?
-        edit { removed = $0.removeMarker(of: index) }
+        editMarkers { removed = $0.removeMarker(of: index) }
         guard let removed else { return }
         selected = index - 1
         registerUndo("Remove Marker") { $0.restore(removed, at: index) }
     }
 
     private func restore(_ track: Track, at index: Int) {
-        edit { $0.restore(track, at: index) }
+        editMarkers { $0.restore(track, at: index) }
         selected = index
         registerUndo("Add Marker") { $0.removeMarker(of: index) }
     }
 
     func nudgeMarker(bySeconds seconds: Double) {
         guard let mix = open?.mix else { return }
-        moveMarker(to: mix.tracks[selected].start + Int64(seconds * mix.sampleRate))
+        moveMarker(of: selected, to: mix.tracks[selected].start + Int64(seconds * mix.sampleRate))
         endMove()
     }
 
-    /// Follows a drag. Nothing is saved until `endMove`.
-    func moveMarker(to frame: Int64) {
-        guard let start = open?.mix.tracks[selected].start else { return }
+    /// Follows a drag. Nothing is saved until `endMove`. A drag loses its marker if undo takes it away.
+    func moveMarker(of index: Int, to frame: Int64) {
+        guard index == selected, let start = open?.mix.tracks[index].start else { return }
         if startBeforeMove == nil { startBeforeMove = start }
         open?.player.stop()
-        open?.mix.moveMarker(of: selected, to: frame)
+        open?.mix.moveMarker(of: index, to: frame)
     }
 
     func endMove() {
@@ -137,28 +148,29 @@ final class MixSession {
 
     private func registerMoveUndo(of index: Int, to frame: Int64) {
         registerUndo("Move Marker") { session in
+            session.startBeforeMove = nil
             session.selected = index
-            session.moveMarker(to: frame)
+            session.moveMarker(of: index, to: frame)
             session.endMove()
         }
     }
 
     private func registerUndo(_ name: String, _ action: @escaping @MainActor (MixSession) -> Void) {
-        undoManager?.registerUndo(withTarget: self) { session in
+        guard let undoManager else { return }
+        undoManager.registerUndo(withTarget: self) { session in
             MainActor.assumeIsolated { action(session) }
         }
-        undoManager?.setActionName(name)
+        // Undo and redo carry the original name across by themselves.
+        if !undoManager.isUndoing && !undoManager.isRedoing { undoManager.setActionName(name) }
     }
 
     // MARK: Names
 
     func name(_ index: Int, title: String) {
-        guard open?.mix.tracks[index].title != title else { return }
         edit { $0.name(index, title: title) }
     }
 
     func name(_ index: Int, artist: String) {
-        guard open?.mix.tracks[index].artist != artist else { return }
         edit { $0.name(index, artist: artist) }
     }
 
@@ -183,23 +195,32 @@ final class MixSession {
             player.stop()
             return
         }
-        // The recorder would pick up the playback.
-        guard NSRunningApplication.runningApplications(withBundleIdentifier: Self.recorderID).isEmpty else {
-            problem = Problem(headline: "RECORDING", detail: "Stop recording to listen.")
+        guard !Self.isRecording else {
+            notice = Problem(headline: "RECORDING", detail: "Stop recording to listen.")
             return
         }
-        problem = nil
-        player.play(from: start, to: end)
+        notice = nil
+        player.play(from: start, to: end) { !Self.isRecording }
     }
 
-    private static let recorderID = "me.raycashmore.sideburn.recorder"
+    /// The recorder would pick up anything Sideburn plays.
+    private static var isRecording: Bool {
+        !NSRunningApplication.runningApplications(withBundleIdentifier: "me.raycashmore.sideburn.recorder").isEmpty
+    }
 
     // MARK: Saving
 
-    private func edit(_ change: (inout Mix) -> Void) {
-        guard open != nil else { return }
+    private func editMarkers(_ change: (inout Mix) -> Void) {
+        startBeforeMove = nil
         open?.player.stop()
-        change(&open!.mix)
+        edit(change)
+    }
+
+    private func edit(_ change: (inout Mix) -> Void) {
+        guard var mix = open?.mix else { return }
+        change(&mix)
+        guard mix != open?.mix else { return }
+        open?.mix = mix
         save()
     }
 
@@ -207,9 +228,9 @@ final class MixSession {
         guard let open else { return }
         do {
             try open.file.save(open.mix)
-            problem = nil
+            saveFailure = nil
         } catch {
-            problem = Problem(headline: "NOT SAVED", detail: error.localizedDescription)
+            saveFailure = Problem(headline: "NOT SAVED", detail: error.localizedDescription)
         }
     }
 }

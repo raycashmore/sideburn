@@ -5,11 +5,13 @@ import SwiftUI
 struct MarkPanel: View {
     let session: MixSession
     let open: MixSession.OpenMix
+    let selected: Int
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            OverviewStrip(session: session, open: open).at(20, 16)
-            JoinView(session: session, open: open).at(20, 104)
+            OverviewStrip(session: session, open: open, selected: selected).at(20, 16)
+            // A new close-up for each track, so a drag can't carry over to another marker.
+            JoinView(session: session, open: open, index: selected).id(selected).at(20, 104)
         }
     }
 }

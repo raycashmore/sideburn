@@ -70,10 +70,11 @@ struct DeckView: View {
     }
 
     private func panel(for open: MixSession.OpenMix) -> some View {
+        // The selection travels with the tracks it points into, so a view never holds one without the other.
         Group {
             switch session.step {
-            case .mark: MarkPanel(session: session, open: open)
-            case .name: NamePanel(session: session, mix: open.mix)
+            case .mark: MarkPanel(session: session, open: open, selected: session.selected)
+            case .name: NamePanel(session: session, mix: open.mix, selected: session.selected)
             }
         }
         .frame(width: 792, height: 236, alignment: .topLeading)

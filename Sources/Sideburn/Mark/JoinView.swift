@@ -5,6 +5,7 @@ import SwiftUI
 struct JoinView: View {
     let session: MixSession
     let open: MixSession.OpenMix
+    let index: Int
     /// Holds the waveform still under the pointer during a drag.
     @State private var heldFirstSecond: Double?
 
@@ -13,7 +14,6 @@ struct JoinView: View {
     private let restingMarkerX: CGFloat = 338
     private var pointsPerSecond: Double { WaveBars.spacing / secondsPerBar }
 
-    private var index: Int { session.selected }
     private var start: Double { open.mix.seconds(open.mix.tracks[index].start) }
     private var firstSecond: Double { heldFirstSecond ?? start - restingMarkerX / pointsPerSecond }
     private func x(_ second: Double) -> CGFloat { (second - firstSecond) * pointsPerSecond }
@@ -72,7 +72,8 @@ struct JoinView: View {
         DragGesture(minimumDistance: 1, coordinateSpace: .named("join"))
             .onChanged { value in
                 if heldFirstSecond == nil { heldFirstSecond = firstSecond }
-                session.moveMarker(to: Int64((firstSecond + value.location.x / pointsPerSecond) * open.mix.sampleRate))
+                session.moveMarker(
+                    of: index, to: Int64((firstSecond + value.location.x / pointsPerSecond) * open.mix.sampleRate))
             }
             .onEnded { _ in
                 session.endMove()

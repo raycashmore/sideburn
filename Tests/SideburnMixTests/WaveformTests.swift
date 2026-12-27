@@ -22,6 +22,13 @@ import Testing
         #expect(waveform.peak(from: 12 * second, to: 14 * second) == 0)
     }
 
+    @Test func refusesARecordingThatStoppedBeforeAnySound() throws {
+        let url = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).caf")
+        defer { try? FileManager.default.removeItem(at: url) }
+        try writeRecording(to: url, seconds: 0) { _ in (0, 0) }
+        #expect(throws: Waveform.Failure.empty) { try Waveform(recording: url) }
+    }
+
     private func writeRecording(to url: URL, seconds: Int, sample: (Int) -> (Float, Float)) throws {
         let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 2))
         let file = try AVAudioFile(forWriting: url, settings: format.settings)

@@ -15,13 +15,14 @@ final class Player {
     /// Seconds into the recording.
     var position: Double { audio.currentTime }
 
-    func play(from start: Double, to end: Double) {
+    /// Stops at `end`, or as soon as `mayContinue` says no.
+    func play(from start: Double, to end: Double, while mayContinue: @escaping @MainActor () -> Bool) {
         stop()
         audio.currentTime = max(0, start)
         isPlaying = audio.play()
         stopAtEnd = Task { [weak self] in
-            while let self, audio.isPlaying, audio.currentTime < end {
-                try? await Task.sleep(for: .milliseconds(20))
+            while let self, audio.isPlaying, audio.currentTime < end, mayContinue() {
+                try? await Task.sleep(for: .milliseconds(50))
                 if Task.isCancelled { return }
             }
             self?.stop()

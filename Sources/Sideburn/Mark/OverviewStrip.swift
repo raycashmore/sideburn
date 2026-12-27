@@ -5,9 +5,10 @@ import SwiftUI
 struct OverviewStrip: View {
     let session: MixSession
     let open: MixSession.OpenMix
+    let selected: Int
     @State private var drag = Drag.none
 
-    private enum Drag { case none, selecting, moving }
+    private enum Drag: Equatable { case none, selecting, moving(Int) }
 
     private let size = CGSize(width: 752, height: 72)
     private let reach: CGFloat = 8
@@ -22,7 +23,7 @@ struct OverviewStrip: View {
             .frame(height: 48).at(0, 23)
             ForEach(mix.tracks.indices, id: \.self) { index in
                 TrackLabel(
-                    number: index + 1, length: mix.lengthInSeconds(of: index), isSelected: index == session.selected,
+                    number: index + 1, length: mix.lengthInSeconds(of: index), isSelected: index == selected,
                     size: CGSize(width: x(mix.end(of: index)) - x(mix.tracks[index].start), height: size.height)
                 )
                 .accessibilityAction { session.select(index) }
@@ -36,7 +37,9 @@ struct OverviewStrip: View {
             DragGesture(minimumDistance: 0)
                 .onChanged { value in
                     if drag == .none { begin(at: value.startLocation.x) }
-                    if drag == .moving, value.translation.width != 0 { session.moveMarker(to: frame(value.location.x)) }
+                    if case .moving(let index) = drag, value.translation.width != 0 {
+                        session.moveMarker(of: index, to: frame(value.location.x))
+                    }
                 }
                 .onEnded { _ in
                     drag = .none
@@ -48,7 +51,7 @@ struct OverviewStrip: View {
         let markers = mix.tracks.indices.dropFirst()
         let nearest = markers.min { abs(x(mix.tracks[$0].start) - location) < abs(x(mix.tracks[$1].start) - location) }
         if let nearest, abs(x(mix.tracks[nearest].start) - location) <= reach {
-            drag = .moving
+            drag = .moving(nearest)
             session.select(nearest)
         } else {
             drag = .selecting

@@ -78,6 +78,14 @@ public struct Mix: Equatable, Sendable {
         tracks.insert(track, at: index)
     }
 
-    public mutating func name(_ index: Int, title: String) { tracks[index].title = title }
-    public mutating func name(_ index: Int, artist: String) { tracks[index].artist = artist }
+    /// A name for a track that has since been removed is dropped.
+    public mutating func name(_ index: Int, title: String) {
+        guard tracks.indices.contains(index) else { return }
+        tracks[index].title = title
+    }
+
+    public mutating func name(_ index: Int, artist: String) {
+        guard tracks.indices.contains(index) else { return }
+        tracks[index].artist = artist
+    }
 }
