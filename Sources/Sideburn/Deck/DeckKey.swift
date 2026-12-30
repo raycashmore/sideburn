@@ -3,11 +3,11 @@ import SwiftUI
 /// A brushed metal key, with a light that can be on.
 struct DeckKey: View {
     private let title: String
-    private let glyph: String
+    private let glyph: String?
     private let isLit: Bool
     private let action: () -> Void
 
-    init(_ title: String, glyph: String, isLit: Bool = false, action: @escaping () -> Void) {
+    init(_ title: String, glyph: String? = nil, isLit: Bool = false, action: @escaping () -> Void) {
         self.title = title
         self.glyph = glyph
         self.isLit = isLit
@@ -21,7 +21,7 @@ struct DeckKey: View {
 }
 
 private struct DeckKeyStyle: ButtonStyle {
-    let glyph: String
+    let glyph: String?
     let isLit: Bool
     @Environment(\.isEnabled) private var isEnabled
 
@@ -44,16 +44,18 @@ private struct DeckKeyStyle: ButtonStyle {
                     .offset(y: 6)
             }
             Group {
-                Theme.artwork(glyph)
-                    .renderingMode(.template)
-                    .resizable()
-                    .frame(width: 26, height: 26)
-                    .offset(y: 15)
-                    .accessibilityHidden(true)
+                if let glyph {
+                    Theme.artwork(glyph)
+                        .renderingMode(.template)
+                        .resizable()
+                        .frame(width: 26, height: 26)
+                        .offset(y: 15)
+                        .accessibilityHidden(true)
+                }
                 configuration.label
                     .font(Theme.label(17, bold: true))
                     .shadow(color: .white.opacity(0.69), radius: 0, y: 1)
-                    .offset(y: 44)
+                    .offset(y: glyph == nil ? 27 : 44)
             }
             .opacity(isEnabled ? 1 : 0.5)
         }
@@ -70,12 +72,13 @@ private struct DeckKeyStyle: ButtonStyle {
 
 /// The dark well the keys sit in.
 struct KeyRow<Keys: View>: View {
+    var width: CGFloat = 792
     @ViewBuilder let keys: Keys
 
     var body: some View {
         HStack(spacing: 2) { keys }
             .padding(2)
-            .frame(width: 792, height: 76)
+            .frame(width: width, height: 76)
             .background(
                 LinearGradient(
                     colors: [Color(white: 0.306), Color(white: 0.455), Color(white: 0.6)],

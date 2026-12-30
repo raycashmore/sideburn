@@ -13,20 +13,17 @@ struct DeckView: View {
     /// Asked of AppKit, not measured from this view: its height depends on the answer.
     private static let titleBarHeight = NSWindow.frameRect(forContentRect: .zero, styleMask: .titled).height
 
-    private var height: CGFloat { session.open == nil ? 362 : 614 }
+    private var height: CGFloat { session.step == .record ? 362 : 614 }
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            metal
-            Text(session.open?.name ?? "Sideburn")
-                .font(Theme.label(20, bold: true))
-                .lineLimit(1)
-                .frame(width: 600, height: Self.titleBarHeight / Self.scale)
-                .at(120, 0)
-            DeckDisplay(session: session).at(24, 46)
-            keys.at(24, 262)
-            if let open = session.open {
-                panel(for: open).at(24, 354)
+            deck.disabled(session.markerToRemove != nil).accessibilityHidden(session.markerToRemove != nil)
+            if let marker = session.markerToRemove {
+                DeckConfirm(
+                    question: "Remove the marker for track \(marker + 1)?",
+                    consequence: "Track \(marker + 1) will become part of track \(marker).",
+                    action: "Remove Marker",
+                    proceed: { session.confirmRemoval() }, cancel: { session.cancelRemoval() })
             }
         }
         .foregroundStyle(Theme.text)
@@ -39,6 +36,22 @@ struct DeckView: View {
         .preferredColorScheme(.light)
         .onOpenURL { session.openRecording(at: $0) }
         .onChange(of: undoManager, initial: true) { session.undoManager = undoManager }
+    }
+
+    private var deck: some View {
+        ZStack(alignment: .topLeading) {
+            metal
+            Text(session.open?.name ?? "Sideburn")
+                .font(Theme.label(20, bold: true))
+                .lineLimit(1)
+                .frame(width: 600, height: Self.titleBarHeight / Self.scale)
+                .at(120, 0)
+            DeckDisplay(session: session).at(24, 46)
+            keys.at(24, 262)
+            if let open = session.open, session.step != .record {
+                panel(for: open).at(24, 354)
+            }
+        }
     }
 
     private var metal: some View {
@@ -63,7 +76,7 @@ struct DeckView: View {
     }
 
     @ViewBuilder private var keys: some View {
-        if session.open == nil {
+        if session.step == .record {
             KeyRow {
                 DeckKey("Open a Recording", glyph: "folder", isLit: true) { session.chooseRecording() }
                     .disabled(session.isReading)
@@ -77,6 +90,7 @@ struct DeckView: View {
         // The selection travels with the tracks it points into, so a view never holds one without the other.
         Group {
             switch session.step {
+            case .record: EmptyView()
             case .mark: MarkPanel(session: session, open: open)
             case .name: NamePanel(session: session, mix: open.mix, selected: session.selected)
             }

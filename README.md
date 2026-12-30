@@ -50,12 +50,16 @@ the mix plays.
 The lower strip is a close-up. Drag a marker there to move it precisely. To check a
 join, click just before the marker and press Play.
 
-Click NAME on the display to name the songs, and MARK to go back.
+The dark marker starts the track you are in. That is the one Remove Marker takes away.
+
+Click NAME on the display to name the songs, and MARK to go back. Click REC to go back
+to the start and open another recording.
 
 | Key | On the marking screen |
 |---|---|
 | Space | Play or stop |
 | ← → | Previous or next track |
+| Delete | Remove the dark marker, after asking |
 | ⌘Z | Undo |
 
 Markers and names are saved as you go, in a small `.sideburn` file beside the

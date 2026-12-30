@@ -21,6 +21,11 @@ func writeRecording(to url: URL, volume: Float = 1) throws {
 }
 
 extension MixSession {
+    func removeMarker() {
+        askToRemoveMarker()
+        confirmRemoval()
+    }
+
     func finishOpening(_ url: URL) async throws {
         openRecording(at: url)
         while isReading { try await Task.sleep(for: .milliseconds(5)) }

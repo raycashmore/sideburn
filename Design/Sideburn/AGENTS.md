@@ -21,15 +21,17 @@ ones that still say Mixtape.
 - Selection, markers and waveforms use the LCD's dark green. Red means recording,
   burning or a problem.
 - The step words on the LCD are tabs: REC, MARK, NAME, BURN. Click one to go to that
-  step. States like NO SOUND go in the message line, never in that row.
+  step. REC goes back to the start to open another recording, and keeps the mix until
+  one opens. States like NO SOUND go in the message line, never in that row.
 - Marking has one playhead. Play starts from it and Stop leaves it there. TIME counts
-  from the start of the track, as on a CD player. Remove Marker takes away the start of
-  the track the playhead is in.
+  from the start of the track, as on a CD player. Remove Marker, or the Delete key, takes
+  away the start of the track the playhead is in. In the close-up that marker is dark
+  and the others are pale outlines.
 - The disc appears from Ready to burn onwards.
 - No captions that reassure, coach or explain. The display shows state and facts;
   the keys say what happens next. Fix an unclear screen instead of captioning it.
-- A step that can't be undone asks first with `DeckConfirm`: burning a disc, and
-  stopping a burn. Nothing else gets a popup.
+- `DeckConfirm` asks before burning a disc, stopping a burn and removing a marker.
+  Nothing else gets a popup. It names what it acts on and leaves it in sight.
 - The app draws the deck at 60% of the size here, 504 points wide. Its text, icons
   and unlit step words are larger and stronger than these screens to stay readable.
   The sizes in `Sources/Sideburn` are the agreed ones.

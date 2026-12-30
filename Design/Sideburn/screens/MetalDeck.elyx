@@ -7388,3 +7388,33 @@ DeckStopConfirm = frame : DeckBurning {
     }
   }
 }
+
+DeckRemoveConfirm = frame : DeckMarkers {
+  doc: "Asks before removing a marker. It names the track, and the marker stays in sight below.",
+  left: 2320px,
+  top: 2160px,
+  overrides: [insert(confirm, after = DeckMarkers.panel)],
+
+  confirm = frame : deck.DeckConfirm {
+    left: 0px,
+    top: 32px,
+
+    box {
+      question {
+        contents: "Remove the marker for track 4?"
+      }
+
+      consequence {
+        contents: "Track 4 will become part of track 3."
+      }
+
+      keys {
+        proceed {
+          label {
+            contents: "Remove Marker"
+          }
+        }
+      }
+    }
+  }
+}

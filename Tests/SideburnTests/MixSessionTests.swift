@@ -93,6 +93,75 @@ import Testing
         #expect(starts == [0, 14], "The first track has no marker")
     }
 
+    @Test func removingAsksFirst() {
+        for seconds in [5, 14] {
+            session.movePlayhead(to: Int64(seconds * 8000))
+            step { session.addMarker() }
+        }
+        session.select(1)
+        session.askToRemoveMarker()
+        #expect(session.markerToRemove == 1)
+        session.cancelRemoval()
+        session.confirmRemoval()
+        #expect(starts == [0, 5, 14])
+
+        session.askToRemoveMarker()
+        step { session.confirmRemoval() }
+        #expect(starts == [0, 14])
+        #expect(session.markerToRemove == nil)
+    }
+
+    @Test func aFailedOpenKeepsTheMix() async throws {
+        step { session.addMarker() }
+        session.show(.record)
+        let broken = folder.appending(path: "broken.caf")
+        try Data("not audio".utf8).write(to: broken)
+        try await session.finishOpening(broken)
+        #expect(session.problem?.headline == "CAN'T OPEN")
+        session.show(.mark)
+        #expect(session.problem == nil)
+        #expect(starts == [0, 10])
+    }
+
+    @Test func askingWaitsForADragToFinish() {
+        step { session.addMarker() }
+        session.beginMove(of: 1)
+        session.moveMarker(to: 7 * 8000)
+        session.askToRemoveMarker()
+        #expect(session.markerToRemove == nil)
+        step { session.endMove() }
+        #expect(starts == [0, 7])
+    }
+
+    @Test func undoWhileAskingDropsTheQuestion() {
+        for seconds in [5, 14] {
+            session.movePlayhead(to: Int64(seconds * 8000))
+            step { session.addMarker() }
+        }
+        session.askToRemoveMarker()
+        undo.undo()
+        #expect(session.markerToRemove == nil)
+        session.confirmRemoval()
+        #expect(starts == [0, 5])
+    }
+
+    @Test func goingBackToTheStartKeepsTheMixUntilAnotherOpens() async throws {
+        step { session.addMarker() }
+        session.show(.record)
+        #expect(!undo.canUndo, "The markers are out of sight")
+        #expect(starts == [0, 10])
+        session.show(.name)
+        #expect(session.open?.name == "take")
+
+        session.show(.record)
+        try await openRecording("second")
+        #expect(session.open?.name == "second")
+        #expect(session.step == .mark)
+        #expect(starts == [0])
+        try await session.finishOpening(folder.appending(path: "take.caf"))
+        #expect(starts == [0, 10])
+    }
+
     @Test func timeStartsAgainAtEachMarker() {
         step { session.addMarker() }
         #expect(session.secondsIntoTrack == 0)
@@ -139,8 +208,10 @@ import Testing
         step { session.addMarker() }
         #expect(starts == [0, 8])
         #expect(player.playing == .mix)
-        step { session.removeMarker() }
-        #expect(player.playing == .mix)
+        session.askToRemoveMarker()
+        #expect(player.playing == nil, "The question stays with the marker you can see")
+        step { session.confirmRemoval() }
+        session.play()
         undo.undo()
         #expect(starts == [0, 8])
         #expect(player.playing == .mix)

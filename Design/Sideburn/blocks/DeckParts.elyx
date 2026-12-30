@@ -642,7 +642,7 @@ export DeckKeyRecord = frame {
 }
 
 export DeckConfirm = frame {
-  doc: "Popup for a step that can’t be undone. The lit key is the one Return presses.",
+  doc: "Popup that asks before burning, stopping a burn or removing a marker. It sits above the panel, so what it asks about stays in sight. The lit key is the one Return presses.",
   left: 0px,
   top: 720px,
   width: 840px,
@@ -652,7 +652,7 @@ export DeckConfirm = frame {
 
   box = frame {
     left: 190px,
-    top: 224px,
+    top: 108px,
     width: 460px,
     height: 184px,
     fill: rgb(92.549%, 92.9412%, 93.3333%),

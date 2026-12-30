@@ -6,7 +6,7 @@ import UniformTypeIdentifiers
 /// The recording on the deck, and every change made to its markers and names.
 @MainActor @Observable
 final class MixSession {
-    enum Step { case mark, name }
+    enum Step { case record, mark, name }
 
     struct Problem: Equatable {
         let headline: String
@@ -27,7 +27,7 @@ final class MixSession {
     var problem: Problem? { saveFailure ?? notice }
     private var saveFailure: Problem?
     private var notice: Problem?
-    private(set) var step = Step.mark
+    private(set) var step = Step.record
     /// The track the playhead is in.
     var selected: Int { open.map { $0.mix.index(at: $0.player.playhead) } ?? 0 }
     /// How far the playhead is into its track. It starts again at each marker, as on a CD player.
@@ -35,6 +35,8 @@ final class MixSession {
         open.map { $0.mix.seconds($0.player.playhead - $0.mix.tracks[selected].start) } ?? 0
     }
     @ObservationIgnored var undoManager: UndoManager?
+    /// The marker the deck is asking about.
+    private(set) var markerToRemove: Int?
     /// The marker being moved, and where it was.
     @ObservationIgnored private var move: (index: Int, start: Int64)?
 
@@ -66,7 +68,10 @@ final class MixSession {
         isReading = true
         notice = nil
         Task {
-            defer { isReading = false }
+            defer {
+                isReading = false
+                markerToRemove = nil
+            }
             do {
                 let waveform = try await Task.detached { try Waveform(recording: url) }.value
                 let file = MixFile(recording: url)
@@ -78,7 +83,6 @@ final class MixSession {
                 undoManager?.removeAllActions(withTarget: self)
                 step = .mark
             } catch {
-                open = nil
                 notice = Problem(headline: "CAN'T OPEN", detail: Self.explain(error, opening: url))
             }
         }
@@ -101,8 +105,9 @@ final class MixSession {
         guard step != self.step else { return }
         endMove()
         open?.player.stop()
-        // Undo while naming must not move markers that are out of sight.
-        if step == .name { undoManager?.removeAllActions(withTarget: self) }
+        notice = nil
+        // Undo must not move markers that are out of sight.
+        if self.step == .mark { undoManager?.removeAllActions(withTarget: self) }
         self.step = step
     }
 
@@ -151,7 +156,7 @@ final class MixSession {
 
     /// The mix plays on, so markers can go in as the songs change.
     func addMarker() {
-        cancelMove()
+        cancelPending()
         guard let open, let frame = nextMarker else { return }
         let index = selected + 1
         editMarkers { $0.addMarker(at: frame) }
@@ -159,8 +164,21 @@ final class MixSession {
         registerUndo("Add Marker") { $0.removeMarker(of: index) }
     }
 
-    /// Joins the track you are in onto the one before it.
-    func removeMarker() { removeMarker(of: selected) }
+    /// Asks about the marker that starts the track you are in. Stops the mix, so you stay in that track.
+    func askToRemoveMarker() {
+        guard move == nil else { return }
+        stop()
+        guard selected > 0 else { return }
+        markerToRemove = selected
+    }
+
+    /// Joins the track onto the one before it.
+    func confirmRemoval() {
+        guard let index = markerToRemove else { return }
+        removeMarker(of: index)
+    }
+
+    func cancelRemoval() { markerToRemove = nil }
 
     private func removeMarker(of index: Int) {
         var removed: Track?
@@ -184,12 +202,14 @@ final class MixSession {
     }
 
     func beginMove(of index: Int) {
-        cancelMove()
+        cancelPending()
         guard let tracks = open?.mix.tracks, tracks.indices.contains(index) else { return }
         move = (index, tracks[index].start)
     }
 
-    private func cancelMove() {
+    /// Any change to the markers can renumber them, so a half-finished move or question is dropped.
+    private func cancelPending() {
+        markerToRemove = nil
         guard let (index, start) = move else { return }
         move = nil
         open?.mix.moveMarker(of: index, to: start)
@@ -247,6 +267,7 @@ final class MixSession {
         }
         notice = nil
         switch step {
+        case .record: break
         case .mark: open.player.playMix { !Self.isRecording }
         case .name:
             let start = open.mix.seconds(open.mix.tracks[selected].start)
@@ -266,7 +287,7 @@ final class MixSession {
     // MARK: Saving
 
     private func editMarkers(_ change: (inout Mix) -> Void) {
-        cancelMove()
+        cancelPending()
         edit(change)
     }
 

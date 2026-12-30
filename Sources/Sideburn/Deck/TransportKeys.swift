@@ -4,6 +4,9 @@ import SwiftUI
 struct TransportKeys: View {
     let session: MixSession
 
+    /// What the Delete key sends. SwiftUI's `.delete` is a different character, and never matches it here.
+    private static let deleteKey = KeyEquivalent("\u{7F}")
+
     var body: some View {
         let isPlaying = session.open?.player.playing != nil
         let isMarking = session.step == .mark
@@ -23,7 +26,8 @@ struct TransportKeys: View {
             .frame(width: 118)
             DeckKey("Add Marker", glyph: "marker") { session.addMarker() }
                 .disabled(!isMarking || !session.canAddMarker)
-            DeckKey("Remove Marker", glyph: "cross") { session.removeMarker() }
+            DeckKey("Remove Marker", glyph: "cross") { session.askToRemoveMarker() }
+                .keyboardShortcut(isMarking ? KeyboardShortcut(Self.deleteKey, modifiers: []) : nil)
                 .disabled(!isMarking || session.selected == 0)
         }
     }
