@@ -2188,17 +2188,7 @@ export DeckMarkers = frame {
       border: rgb(35.6863%, 38.4314%, 34.1176%),
       corner-radius: 4px,
       overflow: .clip,
-      children: [before, after, wave, marker, handle],
-
-      before = text {
-        left: 12px,
-        top: 8px,
-        fill: rgb(26.6667%, 32.1569%, 37.2549%),
-        contents: "End of track 3",
-        font-size: 12,
-        font-family: "Lucida Grande",
-        font-style: "Bold"
-      }
+      children: [after, wave, marker, handle],
 
       after = text {
         left: 352px,

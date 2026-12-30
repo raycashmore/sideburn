@@ -236,6 +236,35 @@ import Testing
         #expect(starts == [0, 12])
     }
 
+    /// Undo in the middle of a drag has crashed, and has saved tracks out of order.
+    @Test(arguments: 0..<20) func noMixOfActionsBreaksTheMarkers(seed: UInt64) async throws {
+        var dice = Dice(state: seed)
+        var history: [String] = []
+        for _ in 0..<150 {
+            let frame = Int64.random(in: 0..<160_000, using: &dice)
+            let index = Int.random(in: 0..<4, using: &dice)
+            let actions: [(String, () -> Void)] = [
+                ("go to \(frame)", { self.session.movePlayhead(to: frame) }),
+                ("add", { self.step { self.session.addMarker() } }),
+                ("remove", { self.step { self.session.removeMarker() } }),
+                ("press \(index)", { if index > 0 { self.session.beginMove(of: index) } }),
+                ("drag to \(frame)", { self.session.moveMarker(to: frame) }),
+                ("release", { self.step { self.session.endMove() } }),
+                ("select \(index)", { self.session.select(index) }),
+                ("undo", { if self.undo.canUndo { self.undo.undo() } }),
+                ("redo", { if self.undo.canRedo { self.undo.redo() } }),
+            ]
+            let (name, action) = actions.randomElement(using: &dice)!
+            history.append(name)
+            action()
+            try #require(zip(starts, starts.dropFirst()).allSatisfy { $1 - $0 >= 4 }, "\(starts) after \(history)")
+        }
+        step { session.endMove() }
+        let expected = starts
+        try await session.finishOpening(folder.appending(path: "take.caf"))
+        #expect(starts == expected)
+    }
+
     @Test func anUnsavedChangeStaysOnTheDisplayUntilItIsSaved() async throws {
         try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: folder.path)
         step { session.addMarker() }

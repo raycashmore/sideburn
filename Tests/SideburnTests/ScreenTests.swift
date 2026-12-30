@@ -52,6 +52,8 @@ import Testing
 
     private func draw(_ name: String) async throws {
         try await Task.sleep(for: .milliseconds(300))
+        // The app's window follows the deck's size. This one has to be told.
+        window.setContentSize(try #require(window.contentView).fittingSize)
         let view = try #require(window.contentView?.superview)
         let picture = try #require(view.bitmapImageRepForCachingDisplay(in: view.bounds))
         view.cacheDisplay(in: view.bounds, to: picture)

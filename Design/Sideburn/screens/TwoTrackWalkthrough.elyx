@@ -181,10 +181,6 @@ TwoTrackMark = frame : deck.DeckMarkers {
       after {
         contents: "Start of track 2"
       }
-
-      before {
-        contents: "End of track 1"
-      }
     }
   }
 
