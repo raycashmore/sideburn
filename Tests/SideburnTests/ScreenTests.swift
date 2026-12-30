@@ -33,6 +33,12 @@ import Testing
         try writeRecording(to: recording)
         try await session.finishOpening(recording)
         try await draw("unmarked")
+        // The recording is silent here, so drawing the screens makes no sound.
+        session.movePlayhead(to: 74_000)
+        session.play()
+        try await draw("playing")
+        session.stop()
+        session.movePlayhead(to: 0)
         session.addMarker()
         try await draw("marked")
         session.movePlayhead(to: 13 * 8000)

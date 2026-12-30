@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The same keys in the same places for every step, as on a real deck. The light shows that it is playing.
+/// The same keys in the same places for every step, as on a real deck. Play stays pushed in while it is playing.
 struct TransportKeys: View {
     let session: MixSession
 
@@ -13,7 +13,7 @@ struct TransportKeys: View {
         // While naming, these keys have to type in the text fields.
         let space = isMarking ? KeyboardShortcut(.space, modifiers: []) : nil
         KeyRow {
-            DeckKey("Play", glyph: "play", isLit: isPlaying) { session.play() }
+            DeckKey("Play", glyph: "play", isDown: isPlaying) { session.play() }
                 .keyboardShortcut(isPlaying ? nil : space)
             DeckKey("Stop", glyph: "stop") { session.stop() }
                 .keyboardShortcut(isPlaying ? space : nil)

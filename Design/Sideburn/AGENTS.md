@@ -15,8 +15,8 @@ ones that still say Mixtape.
   Remove Marker, all the same width. The marker keys dim when they can't be used; the
   first four never do, except behind a sheet.
   Don't add a key for something the existing keys and the waveform already do.
-- Every key is brushed metal. On the MARK and NAME row a green light on Play means it is
-  playing. Elsewhere a light marks the main key: green, or red for Record.
+- Every key is brushed metal. On the MARK and NAME row Play stays pushed in, with a bright
+  green light, while it is playing. Stop has no state of its own. Elsewhere a light marks the main key: green, or red for Record.
 - The NAME design still shows keys for confirming suggested songs. Fit those to the
   shared row when suggestions are built.
 - Selection, markers and waveforms use the LCD's dark green. Red means recording,

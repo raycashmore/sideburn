@@ -541,6 +541,38 @@ export DeckKeyLit = frame {
   }
 }
 
+export DeckKeyDown = frame : DeckKeyLit {
+  doc: "Play while it is playing. It stays pushed in until it stops.",
+  left: 0px,
+  top: 380px,
+  fill[0].linear-gradient.stops[0].color: rgb(79%, 79.4%, 79.4%),
+  fill[0].linear-gradient.stops[1].color: rgb(70%, 70.4%, 70.8%),
+  fill[0].linear-gradient.stops[2].color: rgb(59%, 59.4%, 60%),
+  fill[0].linear-gradient.stops[3].color: rgb(64%, 64.4%, 65%),
+  shadow[0].inner-shadow.blur-radius: 7px,
+  shadow[0].inner-shadow.color: rgb(0%, 0%, 0%, 60%),
+  shadow[0].inner-shadow.offset: [0px, 3px],
+  shadow[1]: .nil,
+  shadow[2]: .nil,
+
+  ledRow {
+    led {
+      fill[0].color: rgb(68%, 98%, 35%)
+    }
+
+    top: 8px
+  }
+
+  label {
+    top: 39px,
+    font-size: 13
+  }
+
+  glyphRow {
+    top: 19px
+  }
+}
+
 export DeckKeyRecord = frame {
   left: 480px,
   top: 260px,
