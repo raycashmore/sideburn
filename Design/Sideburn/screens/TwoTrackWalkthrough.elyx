@@ -221,7 +221,7 @@ TwoTrackMark = frame : deck.DeckMarkers {
       }
 
       timeDigits {
-        contents: "03:44"
+        contents: "00:00"
       }
 
       trackDigits {

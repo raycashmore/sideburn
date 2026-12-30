@@ -93,6 +93,15 @@ import Testing
         #expect(starts == [0, 14], "The first track has no marker")
     }
 
+    @Test func timeStartsAgainAtEachMarker() {
+        step { session.addMarker() }
+        #expect(session.secondsIntoTrack == 0)
+        session.movePlayhead(to: 13 * 8000)
+        #expect(session.secondsIntoTrack == 3)
+        session.movePlayhead(to: 9 * 8000)
+        #expect(session.secondsIntoTrack == 9)
+    }
+
     @Test func previousAndNextStepThroughTheTracks() {
         step { session.addMarker() }
         session.movePlayhead(to: 15 * 8000)

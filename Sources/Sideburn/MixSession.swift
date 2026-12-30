@@ -30,6 +30,10 @@ final class MixSession {
     private(set) var step = Step.mark
     /// The track the playhead is in.
     var selected: Int { open.map { $0.mix.index(at: $0.player.playhead) } ?? 0 }
+    /// How far the playhead is into its track. It starts again at each marker, as on a CD player.
+    var secondsIntoTrack: Double {
+        open.map { $0.mix.seconds($0.player.playhead - $0.mix.tracks[selected].start) } ?? 0
+    }
     @ObservationIgnored var undoManager: UndoManager?
     /// The marker being moved, and where it was.
     @ObservationIgnored private var move: (index: Int, start: Int64)?
@@ -119,8 +123,7 @@ final class MixSession {
     /// A second press goes back another track, as on a CD player.
     func previous() {
         guard let open else { return }
-        let sinceStart = open.mix.seconds(open.player.playhead - open.mix.tracks[selected].start)
-        go(to: max(0, step == .name || sinceStart < 2 ? selected - 1 : selected))
+        go(to: max(0, step == .name || secondsIntoTrack < 2 ? selected - 1 : selected))
     }
 
     func next() { go(to: selected + 1) }

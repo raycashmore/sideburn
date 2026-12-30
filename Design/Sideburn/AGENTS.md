@@ -22,7 +22,8 @@ ones that still say Mixtape.
   burning or a problem.
 - The step words on the LCD are tabs: REC, MARK, NAME, BURN. Click one to go to that
   step. States like NO SOUND go in the message line, never in that row.
-- Marking has one playhead. Play starts from it and Stop leaves it there. Remove Marker
+- Marking has one playhead. Play starts from it and Stop leaves it there. TIME counts
+  from the start of the track, as on a CD player. Remove Marker
   takes away the start of the track it is in.
 - The disc appears from Ready to burn onwards.
 - No captions that reassure, coach or explain. The display shows state and facts;

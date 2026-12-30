@@ -40,13 +40,13 @@ struct DeckDisplay: View {
 
     private var readout: Readout {
         var readout = Readout()
-        if let mix = session.open?.mix, let playhead = session.open?.player.playhead {
+        if let mix = session.open?.mix {
             let index = session.selected
             let track = mix.tracks[index]
             readout.track = String(format: "%02d", index + 1)
             switch session.step {
             case .mark:
-                readout.time = Theme.time(mix.seconds(playhead), padded: true)
+                readout.time = Theme.time(session.secondsIntoTrack, padded: true)
                 readout.message = "TRACK \(index + 1)"
             case .name:
                 readout.timeLabel = "LENGTH"

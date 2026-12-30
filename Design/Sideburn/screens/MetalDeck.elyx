@@ -1417,7 +1417,7 @@ export DeckMarkers = frame {
       }
 
       timeDigits {
-        contents: "11:43"
+        contents: "00:00"
       }
 
       trackDigits {
