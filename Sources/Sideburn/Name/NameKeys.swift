@@ -8,7 +8,7 @@ struct NameKeys: View {
     var body: some View {
         KeyRow {
             Group {
-                if session.open?.player.isPlaying == true {
+                if session.open?.player.playing == .track {
                     DeckKey("Stop", glyph: "stop") { session.listenToTrack() }
                 } else {
                     DeckKey("Play", glyph: "play") { session.listenToTrack() }

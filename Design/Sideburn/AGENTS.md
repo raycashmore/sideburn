@@ -14,6 +14,10 @@ ones that still say Mixtape.
   Record.
 - Selection, markers and waveforms use the LCD's dark green. Red means recording,
   burning or a problem.
+- The step words on the LCD are tabs: REC, MARK, NAME, BURN. Click one to go to that
+  step. States like NO SOUND go in the message line, never in that row.
+- Marking has one playhead. Away from a marker the keys are Play, Add Marker and Name
+  Songs. The keys that change a marker join them when the playhead is on one.
 - The disc appears from Ready to burn onwards.
 - No captions that reassure, coach or explain. The display shows state and facts;
   the keys say what happens next. Fix an unclear screen instead of captioning it.

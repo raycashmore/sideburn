@@ -35,14 +35,19 @@ import Testing
         try await draw("unmarked")
         session.addMarker()
         try await draw("marked")
+        session.movePlayhead(to: 13 * 8000)
+        try await draw("past-marker")
+        session.addMarker()
+        try await draw("two-markers")
         session.show(.name)
+        session.select(1)
         session.name(1, title: "Headlights")
         session.name(1, artist: "Nova Club")
         try await draw("named")
         session.show(.mark)
         session.removeSelectedMarker()
         try await draw("marker-removed")
-        #expect(session.open?.mix.tracks.count == 1)
+        #expect(session.open?.mix.tracks.count == 2)
     }
 
     private func draw(_ name: String) async throws {

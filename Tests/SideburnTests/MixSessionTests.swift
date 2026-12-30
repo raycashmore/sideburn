@@ -54,6 +54,80 @@ import Testing
         #expect(starts == [0, 12])
     }
 
+    @Test func markersGoWhereYouAreAndThereIsNoLimit() {
+        #expect(session.selectedMarker == nil)
+        for seconds in [5, 14, 9.5] {
+            session.movePlayhead(to: Int64(seconds * 8000))
+            step { session.addMarker() }
+        }
+        #expect(starts == [0, 5, 9.5, 14])
+        #expect(session.selectedMarker == 2)
+    }
+
+    @Test func addingAgainAtAMarkerSplitsTheRestOfTheTrack() {
+        step { session.addMarker() }
+        step { session.addMarker() }
+        #expect(starts == [0, 10, 15])
+        step { session.addMarker() }
+        #expect(starts == [0, 10, 15])
+        #expect(!session.canAddMarker)
+    }
+
+    @Test func aRemovedMarkerLeavesYouWhereItWas() {
+        session.movePlayhead(to: 7 * 8000)
+        step { session.addMarker() }
+        step { session.removeSelectedMarker() }
+        #expect(starts == [0])
+        step { session.addMarker() }
+        #expect(starts == [0, 7])
+    }
+
+    @Test func markerKeysDoNothingAwayFromAMarker() {
+        step { session.addMarker() }
+        session.movePlayhead(to: 13 * 8000)
+        session.nudgeMarker(bySeconds: 1)
+        session.removeSelectedMarker()
+        #expect(starts == [0, 10])
+        #expect(session.selected == 1)
+    }
+
+    @Test func undoingAMoveWorksFromAnywhere() {
+        step { session.addMarker() }
+        step { session.nudgeMarker(bySeconds: 2) }
+        session.movePlayhead(to: 0)
+        undo.undo()
+        #expect(starts == [0, 10])
+        #expect(session.selectedMarker == 1)
+    }
+
+    /// Needs a sound output, which the CI machines may not have. It plays silence.
+    @Test(.enabled(if: ProcessInfo.processInfo.environment["CI"] == nil), .timeLimit(.minutes(1)))
+    func markersGoInWhileTheMixPlays() async throws {
+        let url = folder.appending(path: "silent.caf")
+        try writeRecording(to: url, volume: 0)
+        try await session.finishOpening(url)
+        let player = try #require(session.open?.player)
+
+        session.listenToMix()
+        step { session.addMarker() }
+        #expect(starts == [0], "Too close to the start for a CD")
+        session.movePlayhead(to: 8 * 8000)
+        step { session.addMarker() }
+        #expect(starts == [0, 8])
+        #expect(player.playing == .mix)
+
+        session.movePlayhead(to: 156_000)
+        while player.playing != nil { try await Task.sleep(for: .milliseconds(20)) }
+        #expect(session.selected == 1, "Rests at the end, in the last track")
+
+        session.select(1)
+        session.listenToJoin()
+        try await Task.sleep(for: .milliseconds(200))
+        #expect(player.playing == .join)
+        player.stop()
+        #expect(player.playhead == 8 * 8000)
+    }
+
     @Test func undoWhileNamingLeavesMarkersAlone() {
         step { session.addMarker() }
         session.show(.name)

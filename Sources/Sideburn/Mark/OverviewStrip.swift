@@ -1,7 +1,8 @@
 import SideburnMix
 import SwiftUI
 
-/// The whole recording. Click a track to select it; drag near a marker to move it.
+/// The whole recording. Click or drag to go to any point; drag a marker to move it.
+/// Click a track's label to go to its start.
 struct OverviewStrip: View {
     let session: MixSession
     let open: MixSession.OpenMix
@@ -9,12 +10,15 @@ struct OverviewStrip: View {
     @State private var drag = Drag.none
 
     private enum Drag: Equatable {
-        case none, selecting
-        case moving(Int)
+        case none, movingPlayhead
+        case pressing(marker: Int?)
+        case movingMarker(Int)
     }
 
     private let size = CGSize(width: 752, height: 72)
-    private let reach: CGFloat = 13
+    private let labelHeight: CGFloat = 25
+    /// How close a drag must start to a marker to move it. In an hour-long mix, a point is five seconds.
+    private let reach: CGFloat = 8
     private var mix: Mix { open.mix }
 
     var body: some View {
@@ -32,6 +36,10 @@ struct OverviewStrip: View {
                 .accessibilityAction { session.select(index) }
                 .at(x(mix.tracks[index].start), 0)
             }
+            if session.selectedMarker == nil {
+                Rectangle().fill(Theme.named).frame(width: 2, height: size.height).at(x(open.player.playhead) - 1, 0)
+                    .accessibilityHidden(true)
+            }
         }
         .frame(width: size.width, height: size.height, alignment: .topLeading)
         .modifier(WaveCard())
@@ -39,26 +47,39 @@ struct OverviewStrip: View {
         .gesture(
             DragGesture(minimumDistance: 0)
                 .onChanged { value in
-                    if drag == .none { begin(at: value.startLocation.x) }
-                    if case .moving(let index) = drag, value.translation.width != 0 {
-                        session.moveMarker(of: index, to: frame(value.location.x))
+                    if drag == .none { drag = begin(at: value.startLocation) }
+                    if case .pressing(let marker) = drag, abs(value.translation.width) >= 2 {
+                        if let marker { session.select(marker) }
+                        drag = marker.map(Drag.movingMarker) ?? .movingPlayhead
+                    }
+                    switch drag {
+                    case .movingMarker(let index): session.moveMarker(of: index, to: frame(value.location.x))
+                    case .movingPlayhead: session.movePlayhead(to: frame(value.location.x))
+                    case .none, .pressing: break
                     }
                 }
-                .onEnded { _ in
+                .onEnded { value in
+                    if case .pressing = drag { click(at: value.startLocation) }
                     drag = .none
                     withAnimation(.easeOut(duration: 0.2)) { session.endMove() }
                 })
     }
 
-    private func begin(at location: CGFloat) {
-        let markers = mix.tracks.indices.dropFirst()
-        let nearest = markers.min { abs(x(mix.tracks[$0].start) - location) < abs(x(mix.tracks[$1].start) - location) }
-        if let nearest, abs(x(mix.tracks[nearest].start) - location) <= reach {
-            drag = .moving(nearest)
-            session.select(nearest)
+    /// The playhead moves at once. On a marker or a label, it depends whether this becomes a drag.
+    private func begin(at point: CGPoint) -> Drag {
+        let toPlayhead = session.selectedMarker == nil ? abs(x(open.player.playhead) - point.x) : .infinity
+        let marker = mix.tracks.indices.dropFirst()
+            .map { (index: $0, distance: abs(x(mix.tracks[$0].start) - point.x)) }
+            .filter { $0.distance <= reach && $0.distance < toPlayhead }
+            .min { $0.distance < $1.distance }
+        return marker != nil || point.y < labelHeight ? .pressing(marker: marker?.index) : .movingPlayhead
+    }
+
+    private func click(at point: CGPoint) {
+        if point.y < labelHeight {
+            session.select(mix.index(at: frame(point.x)))
         } else {
-            drag = .selecting
-            session.select(mix.tracks.lastIndex { $0.start <= frame(location) } ?? 0)
+            session.movePlayhead(to: frame(point.x))
         }
     }
 

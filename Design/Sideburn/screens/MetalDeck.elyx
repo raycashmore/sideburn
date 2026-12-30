@@ -426,8 +426,15 @@ export DeckRecording = frame {
       left: 0px,
       top: 0px,
 
+      current {
+        fill[0].color: rgb(70.1961%, 14.902%, 5.098%),
+        left: 38px,
+        width: 41px,
+        display: .visible
+      }
+
       rec {
-        fill[0].color: rgb(70.1961%, 14.902%, 5.098%)
+        fill[0].color: rgb(93.3333%, 94.902%, 86.2745%)
       }
 
       recLight {
@@ -867,12 +874,15 @@ DeckNoSound = frame {
       left: 0px,
       top: 0px,
 
-      noSound {
-        fill[0].color: rgb(70.1961%, 14.902%, 5.098%)
+      current {
+        fill[0].color: rgb(70.1961%, 14.902%, 5.098%),
+        left: 38px,
+        width: 41px,
+        display: .visible
       }
 
       rec {
-        fill[0].color: rgb(70.1961%, 14.902%, 5.098%)
+        fill[0].color: rgb(93.3333%, 94.902%, 86.2745%)
       }
 
       recLight {
@@ -1332,7 +1342,22 @@ export DeckMarkers = frame {
       left: 0px,
       top: 0px,
 
+      current {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%),
+        left: 86px,
+        width: 51px,
+        display: .visible
+      }
+
       mark {
+        fill[0].color: rgb(93.3333%, 94.902%, 86.2745%)
+      }
+
+      name {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
+      }
+
+      burn {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
       }
 
@@ -1709,12 +1734,44 @@ export DeckMarkers = frame {
       }
     ],
     corner-radius: 6px,
-    children: [remove, earlier, listen, later, nameSongs],
+    children: [play, addMarker, remove, earlier, listen, later, nameSongs],
 
-    remove = frame : deck.DeckKey {
+    play = frame : deck.DeckKey {
       left: 2px,
       top: 2px,
-      width: 148px,
+      width: 72px,
+
+      glyphRow {
+        glyph {
+          contents: playIcon
+        }
+      }
+
+      label {
+        contents: "Play"
+      }
+    }
+
+    addMarker = frame : deck.DeckKey {
+      left: 76px,
+      top: 2px,
+      width: 118px,
+
+      glyphRow {
+        glyph {
+          contents: markerIcon
+        }
+      }
+
+      label {
+        contents: "Add Marker"
+      }
+    }
+
+    remove = frame : deck.DeckKey {
+      left: 196px,
+      top: 2px,
+      width: 88px,
 
       glyphRow {
         glyph {
@@ -1723,14 +1780,14 @@ export DeckMarkers = frame {
       }
 
       label {
-        contents: "Remove Marker"
+        contents: "Remove"
       }
     }
 
     earlier = frame : deck.DeckKey {
-      left: 152px,
+      left: 286px,
       top: 2px,
-      width: 118px,
+      width: 82px,
 
       glyphRow {
         glyph {
@@ -1744,9 +1801,9 @@ export DeckMarkers = frame {
     }
 
     listen = frame : deck.DeckKeyLit {
-      left: 272px,
+      left: 370px,
       top: 2px,
-      width: 250px,
+      width: 224px,
 
       glyphRow {
         glyph {
@@ -1760,9 +1817,9 @@ export DeckMarkers = frame {
     }
 
     later = frame : deck.DeckKey {
-      left: 524px,
+      left: 596px,
       top: 2px,
-      width: 118px,
+      width: 72px,
 
       glyphRow {
         glyph {
@@ -1776,9 +1833,9 @@ export DeckMarkers = frame {
     }
 
     nameSongs = frame : deck.DeckKey {
-      left: 644px,
+      left: 670px,
       top: 2px,
-      width: 146px,
+      width: 120px,
 
       glyphRow {
         glyph {
@@ -2280,7 +2337,22 @@ export DeckNames = frame {
       left: 0px,
       top: 0px,
 
+      current {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%),
+        left: 140px,
+        width: 53px,
+        display: .visible
+      }
+
+      mark {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
+      }
+
       name {
+        fill[0].color: rgb(93.3333%, 94.902%, 86.2745%)
+      }
+
+      burn {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
       }
 
@@ -3183,15 +3255,30 @@ export DeckReady = frame {
       left: 0px,
       top: 0px,
 
+      current {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%),
+        left: 196px,
+        width: 52px,
+        display: .visible
+      }
+
+      mark {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
+      }
+
+      name {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
+      }
+
+      burn {
+        fill[0].color: rgb(93.3333%, 94.902%, 86.2745%)
+      }
+
       audioCd {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
       }
 
       cdr {
-        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
-      }
-
-      burn {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
       }
 
@@ -4208,16 +4295,23 @@ export DeckBurning = frame {
       left: 0px,
       top: 0px,
 
+      current {
+        fill[0].color: rgb(70.1961%, 14.902%, 5.098%),
+        left: 196px,
+        width: 52px,
+        display: .visible
+      }
+
+      burn {
+        fill[0].color: rgb(93.3333%, 94.902%, 86.2745%)
+      }
+
       audioCd {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
       }
 
       cdr {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
-      }
-
-      burn {
-        fill[0].color: rgb(70.1961%, 14.902%, 5.098%)
       }
 
       detail {
@@ -5224,6 +5318,25 @@ export DeckDone = frame {
     display = frame : deck.DeckDisplay {
       left: 0px,
       top: 0px,
+
+      current {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%),
+        left: 196px,
+        width: 52px,
+        display: .visible
+      }
+
+      mark {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
+      }
+
+      name {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
+      }
+
+      burn {
+        fill[0].color: rgb(93.3333%, 94.902%, 86.2745%)
+      }
 
       audioCd {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
@@ -6283,15 +6396,26 @@ DeckBurnFailed = frame {
       left: 0px,
       top: 0px,
 
-      cdr {
+      current {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%),
+        left: 196px,
+        width: 52px,
+        display: .visible
+      }
+
+      mark {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
       }
 
-      discError {
-        fill[0].color: rgb(70.1961%, 14.902%, 5.098%)
+      name {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
       }
 
       burn {
+        fill[0].color: rgb(93.3333%, 94.902%, 86.2745%)
+      }
+
+      cdr {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
       }
 

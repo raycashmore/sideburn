@@ -6,7 +6,7 @@ import "resources/assets/deck-level-left.svg" as levelLeft
 import "resources/assets/deck-level-right.svg" as levelRight
 
 export DeckDisplay = frame {
-  doc: "Shared readout. Step words light up as the mix moves from REC to BURN. Titles over 15 letters scroll.",
+  doc: "Shared readout. The step words are tabs, from REC to BURN. States like NO SOUND go in the message, not here. Titles over 15 letters scroll.",
   left: 0px,
   top: 0px,
   width: 792px,
@@ -41,13 +41,11 @@ export DeckDisplay = frame {
   corner-radius: 9px,
   children: [
     recLight,
+    current,
     rec,
-    pause,
     mark,
     name,
     burn,
-    noSound,
-    discError,
     cdr,
     audioCd,
     rule,
@@ -81,8 +79,19 @@ export DeckDisplay = frame {
     corner-radius: 5px
   }
 
+  current = frame {
+    doc: "Marks the current step. Place it behind that step’s word. The other words you can go to are dark; click one to jump there.",
+    left: 86px,
+    top: 10px,
+    width: 51px,
+    height: 22px,
+    display: .none,
+    fill: rgb(12.1569%, 16.4706%, 7.8431%),
+    corner-radius: 4px
+  }
+
   rec = text {
-    left: 38px,
+    left: 46px,
     top: 14px,
     fill: rgb(17.2549%, 22.7451%, 10.1961%, 14.902%),
     contents: "REC",
@@ -91,18 +100,8 @@ export DeckDisplay = frame {
     font-style: "Bold"
   }
 
-  pause = text {
-    left: 78px,
-    top: 14px,
-    fill: rgb(17.2549%, 22.7451%, 10.1961%, 14.902%),
-    contents: "PAUSE",
-    font-size: 11,
-    font-family: "Lucida Grande",
-    font-style: "Bold"
-  }
-
   mark = text {
-    left: 134px,
+    left: 94px,
     top: 14px,
     fill: rgb(17.2549%, 22.7451%, 10.1961%, 14.902%),
     contents: "MARK",
@@ -112,7 +111,7 @@ export DeckDisplay = frame {
   }
 
   name = text {
-    left: 186px,
+    left: 148px,
     top: 14px,
     fill: rgb(17.2549%, 22.7451%, 10.1961%, 14.902%),
     contents: "NAME",
@@ -122,30 +121,10 @@ export DeckDisplay = frame {
   }
 
   burn = text {
-    left: 238px,
+    left: 204px,
     top: 14px,
     fill: rgb(17.2549%, 22.7451%, 10.1961%, 14.902%),
     contents: "BURN",
-    font-size: 11,
-    font-family: "Lucida Grande",
-    font-style: "Bold"
-  }
-
-  noSound = text {
-    left: 300px,
-    top: 14px,
-    fill: rgb(17.2549%, 22.7451%, 10.1961%, 14.902%),
-    contents: "NO SOUND",
-    font-size: 11,
-    font-family: "Lucida Grande",
-    font-style: "Bold"
-  }
-
-  discError = text {
-    left: 382px,
-    top: 14px,
-    fill: rgb(17.2549%, 22.7451%, 10.1961%, 14.902%),
-    contents: "DISC ERROR",
     font-size: 11,
     font-family: "Lucida Grande",
     font-style: "Bold"

@@ -47,15 +47,20 @@ public struct Mix: Equatable, Sendable {
         seconds(end(of: index) - tracks[index].start)
     }
 
-    public func canAddMarker(in index: Int) -> Bool {
-        end(of: index) - tracks[index].start >= 2 * shortestTrack
+    public func index(at frame: Int64) -> Int { tracks.lastIndex { $0.start <= frame } ?? 0 }
+
+    public func middle(of index: Int) -> Int64 { (tracks[index].start + end(of: index)) / 2 }
+
+    /// Both halves must be long enough for a CD.
+    public func canAddMarker(at frame: Int64) -> Bool {
+        let index = index(at: frame)
+        return frame - tracks[index].start >= shortestTrack && end(of: index) - frame >= shortestTrack
     }
 
-    /// Splits a track in the middle. The new second half has no name yet.
-    public mutating func addMarker(in index: Int) {
-        guard canAddMarker(in: index) else { return }
-        let middle = (tracks[index].start + end(of: index)) / 2
-        tracks.insert(Track(start: middle), at: index + 1)
+    /// Splits the track at this point. The new second half has no name yet.
+    public mutating func addMarker(at frame: Int64) {
+        guard canAddMarker(at: frame) else { return }
+        tracks.insert(Track(start: frame), at: index(at: frame) + 1)
     }
 
     /// Moves where a track starts, stopping short of its neighbours.

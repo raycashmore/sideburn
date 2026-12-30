@@ -1,35 +1,41 @@
 import SwiftUI
 
-/// The first track has no marker of its own, so its keys offer to add the next one.
+/// Listening and adding a marker always work. The other keys appear at a marker, because they change it.
 struct MarkKeys: View {
     let session: MixSession
 
     var body: some View {
+        let playing = session.open?.player.playing
+        let isAtMarker = session.selectedMarker != nil
         KeyRow {
-            if session.selected == 0 {
-                DeckKey("Add Marker", glyph: "marker", isLit: true) { session.addMarker() }
-                    .disabled(session.open?.mix.canAddMarker(in: 0) != true)
-            } else {
-                DeckKey("Remove Marker", glyph: "cross") { session.removeSelectedMarker() }
-                    .frame(width: 160)
-                DeckKey("Earlier", glyph: "back") { session.nudgeMarker(bySeconds: -0.1) }
-                    .keyboardShortcut(.leftArrow, modifiers: [])
-                    .buttonRepeatBehavior(.enabled)
-                    .frame(width: 106)
-                if session.open?.player.isPlaying == true {
-                    DeckKey("Stop", glyph: "stop", isLit: true) { session.listenToJoin() }
-                        .keyboardShortcut(.space, modifiers: [])
-                } else {
-                    DeckKey("Listen to the Join", glyph: "play", isLit: true) { session.listenToJoin() }
-                        .keyboardShortcut(.space, modifiers: [])
-                }
-                DeckKey("Later", glyph: "forward") { session.nudgeMarker(bySeconds: 0.1) }
-                    .keyboardShortcut(.rightArrow, modifiers: [])
-                    .buttonRepeatBehavior(.enabled)
-                    .frame(width: 106)
+            DeckKey(playing == .mix ? "Stop" : "Play", glyph: playing == .mix ? "stop" : "play", isLit: !isAtMarker) {
+                session.listenToMix()
             }
+            .keyboardShortcut(isAtMarker ? nil : KeyboardShortcut(.space, modifiers: []))
+            .frame(width: isAtMarker ? 72 : nil)
+            DeckKey("Add Marker", glyph: "marker") { session.addMarker() }
+                .disabled(!session.canAddMarker)
+                .frame(width: isAtMarker ? 118 : 160)
+            if isAtMarker { markerKeys(isPlaying: playing == .join) }
             DeckKey("Name Songs", glyph: "names") { session.show(.name) }
-                .frame(width: 136)
+                .frame(width: isAtMarker ? 122 : 136)
         }
+    }
+
+    @ViewBuilder private func markerKeys(isPlaying: Bool) -> some View {
+        DeckKey("Remove", glyph: "cross") { session.removeSelectedMarker() }
+            .frame(width: 88)
+        DeckKey("Earlier", glyph: "back") { session.nudgeMarker(bySeconds: -0.1) }
+            .keyboardShortcut(.leftArrow, modifiers: [])
+            .buttonRepeatBehavior(.enabled)
+            .frame(width: 82)
+        DeckKey(isPlaying ? "Stop" : "Listen to the Join", glyph: isPlaying ? "stop" : "play", isLit: true) {
+            session.listenToJoin()
+        }
+        .keyboardShortcut(.space, modifiers: [])
+        DeckKey("Later", glyph: "forward") { session.nudgeMarker(bySeconds: 0.1) }
+            .keyboardShortcut(.rightArrow, modifiers: [])
+            .buttonRepeatBehavior(.enabled)
+            .frame(width: 72)
     }
 }

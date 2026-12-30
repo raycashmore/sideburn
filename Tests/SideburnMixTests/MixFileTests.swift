@@ -22,7 +22,7 @@ import Testing
         let audio = Data("untouched".utf8)
         try audio.write(to: recording)
         var mix = Mix(length: 6000, sampleRate: 100)
-        mix.addMarker(in: 0)
+        mix.addMarker(at: mix.middle(of: 0))
         mix.moveMarker(of: 1, to: 2345)
         mix.name(1, title: "Headlights")
         mix.name(1, artist: "Nova Club")

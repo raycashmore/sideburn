@@ -17,7 +17,7 @@ struct DeckDisplay: View {
         let readout = readout
         ZStack(alignment: .topLeading) {
             glass
-            stepWords.at(22, 12)
+            StepTabs(session: session).at(20, 6)
             Rectangle().fill(Theme.segment.opacity(0.25)).frame(width: 752, height: 1).at(20, 36)
             Group {
                 caption("TRACK").at(22, 41)
@@ -40,15 +40,16 @@ struct DeckDisplay: View {
 
     private var readout: Readout {
         var readout = Readout()
-        if let mix = session.open?.mix {
+        if let mix = session.open?.mix, let playhead = session.open?.player.playhead {
             let index = session.selected
             let track = mix.tracks[index]
             readout.track = String(format: "%02d", index + 1)
             switch session.step {
             case .mark:
-                readout.timeLabel = "STARTS AT"
-                readout.time = Theme.time(mix.seconds(track.start), padded: true)
-                readout.message = "TRACK \(index + 1) START"
+                let isAtMarker = session.selectedMarker != nil
+                readout.timeLabel = isAtMarker ? "STARTS AT" : "TIME"
+                readout.time = Theme.time(mix.seconds(playhead), padded: true)
+                readout.message = "TRACK \(index + 1)" + (isAtMarker ? " START" : "")
             case .name:
                 readout.timeLabel = "LENGTH"
                 readout.time = Theme.time(mix.lengthInSeconds(of: index), padded: true)
@@ -79,30 +80,6 @@ struct DeckDisplay: View {
             .strokeBorder(Color(red: 0.239, green: 0.271, blue: 0.212), lineWidth: 2.5)
             .shadow(color: .white.opacity(0.8), radius: 0, y: 1)
     }
-
-    /// Only the current step is lit. The rest are the unlit words of the whole deck.
-    private var stepWords: some View {
-        let lit: MixSession.Step? = session.open == nil ? nil : session.step
-        return HStack(spacing: 13) {
-            Circle().frame(width: 12, height: 12).padding(.trailing, -8)
-            ForEach(Self.words, id: \.text) { word in
-                if word.text == "CD-R" { Spacer(minLength: 0) }
-                Text(word.text)
-                    .foregroundStyle(word.step != nil && word.step == lit ? Theme.ink : Self.unlit)
-            }
-        }
-        .font(Theme.label(17, bold: true))
-        .foregroundStyle(Self.unlit)
-        .frame(width: 748, height: 20)
-        .accessibilityHidden(true)
-    }
-
-    private static let unlit = Theme.segment.opacity(0.5)
-
-    private static let words: [(text: String, step: MixSession.Step?)] = [
-        ("REC", nil), ("PAUSE", nil), ("MARK", .mark), ("NAME", .name), ("BURN", nil), ("NO SOUND", nil),
-        ("DISC ERROR", nil), ("CD-R", nil), ("AUDIO CD", nil),
-    ]
 
     private func caption(_ text: String) -> some View {
         Text(text).font(Theme.label(13, bold: true)).foregroundStyle(Theme.caption)

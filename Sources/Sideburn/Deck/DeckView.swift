@@ -80,7 +80,7 @@ struct DeckView: View {
         // The selection travels with the tracks it points into, so a view never holds one without the other.
         Group {
             switch session.step {
-            case .mark: MarkPanel(session: session, open: open, selected: session.selected)
+            case .mark: MarkPanel(session: session, open: open)
             case .name: NamePanel(session: session, mix: open.mix, selected: session.selected)
             }
         }
