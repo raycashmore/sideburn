@@ -10,10 +10,21 @@ ones that still say Mixtape.
 
 - The LCD leads every step. The display and keys keep their places; a panel opens
   below when a step needs room.
-- Every key is brushed metal. A small light marks the main one: green, or red for
-  Record.
+- Think of a real deck: few keys, each with one job, that never move, swap or change
+  their words. MARK and NAME share one row: Play, Stop, Previous, Next, Add Marker and
+  Remove Marker. The marker keys dim when they can't be used; the first four never do.
+  Don't add a key for something the existing keys and the waveform already do.
+- Every key is brushed metal. On the MARK and NAME row a green light on Play means it is
+  playing. Elsewhere a light marks the main key: green, or red for Record.
+- The NAME design still shows keys for confirming suggested songs. Fit those to the
+  shared row when suggestions are built.
 - Selection, markers and waveforms use the LCD's dark green. Red means recording,
   burning or a problem.
+- The step words on the LCD are tabs: REC, MARK, NAME, BURN. Click one to go to that
+  step. States like NO SOUND go in the message line, never in that row.
+- Marking has one playhead. Play starts from it and Stop leaves it there. TIME counts
+  from the start of the track, as on a CD player. Remove Marker takes away the start of
+  the track the playhead is in.
 - The disc appears from Ready to burn onwards.
 - No captions that reassure, coach or explain. The display shows state and facts;
   the keys say what happens next. Fix an unclear screen instead of captioning it.
@@ -32,3 +43,5 @@ ones that still say Mixtape.
   Give each part of a control its own fixed row, and ask Ray to check in the app.
 - A project font needs a `use "resources/fonts/…"` line in each file that uses it.
 - `icon` fails to parse as a layer name. The parts use `glyph`.
+- `elyx diagnostics` passes an invalid value, such as `display: .flex`, and
+  `elyx normalize` deletes it. Look values up with `elyx man`, then render the screen.

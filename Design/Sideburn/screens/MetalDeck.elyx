@@ -8,7 +8,8 @@ import "blocks/DeckParts.elyx" as deck
 import "resources/assets/pause.svg" as pauseIcon
 import "resources/assets/marker.svg" as markerIcon
 import "resources/assets/back.svg" as backIcon
-import "resources/assets/forward.svg" as forwardIcon
+import "resources/assets/previous.svg" as previousIcon
+import "resources/assets/next.svg" as nextIcon
 import "resources/assets/check.svg" as checkIcon
 import "resources/assets/record.svg" as recordIcon
 import "resources/assets/disc.svg" as discIcon
@@ -426,8 +427,15 @@ export DeckRecording = frame {
       left: 0px,
       top: 0px,
 
+      current {
+        fill[0].color: rgb(70.1961%, 14.902%, 5.098%),
+        left: 38px,
+        width: 41px,
+        display: .visible
+      }
+
       rec {
-        fill[0].color: rgb(70.1961%, 14.902%, 5.098%)
+        fill[0].color: rgb(93.3333%, 94.902%, 86.2745%)
       }
 
       recLight {
@@ -867,12 +875,15 @@ DeckNoSound = frame {
       left: 0px,
       top: 0px,
 
-      noSound {
-        fill[0].color: rgb(70.1961%, 14.902%, 5.098%)
+      current {
+        fill[0].color: rgb(70.1961%, 14.902%, 5.098%),
+        left: 38px,
+        width: 41px,
+        display: .visible
       }
 
       rec {
-        fill[0].color: rgb(70.1961%, 14.902%, 5.098%)
+        fill[0].color: rgb(93.3333%, 94.902%, 86.2745%)
       }
 
       recLight {
@@ -1332,13 +1343,28 @@ export DeckMarkers = frame {
       left: 0px,
       top: 0px,
 
+      current {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%),
+        left: 86px,
+        width: 51px,
+        display: .visible
+      }
+
       mark {
+        fill[0].color: rgb(93.3333%, 94.902%, 86.2745%)
+      }
+
+      name {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
+      }
+
+      burn {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
       }
 
       message {
         top: 48px,
-        contents: "TRACK 4 START",
+        contents: "TRACK 4",
         font-size: 46
       }
 
@@ -1391,7 +1417,7 @@ export DeckMarkers = frame {
       }
 
       timeDigits {
-        contents: "11:43"
+        contents: "00:00"
       }
 
       trackDigits {
@@ -1399,7 +1425,7 @@ export DeckMarkers = frame {
       }
 
       timeLabel {
-        contents: "STARTS AT"
+        contents: "TIME"
       }
     }
 
@@ -1709,12 +1735,92 @@ export DeckMarkers = frame {
       }
     ],
     corner-radius: 6px,
-    children: [remove, earlier, listen, later, nameSongs],
+    children: [play, stop, previous, next, addMarker, removeMarker],
 
-    remove = frame : deck.DeckKey {
+    play = frame : deck.DeckKey {
       left: 2px,
       top: 2px,
-      width: 148px,
+      width: 118px,
+
+      glyphRow {
+        glyph {
+          contents: playIcon
+        }
+      }
+
+      label {
+        contents: "Play"
+      }
+    }
+
+    stop = frame : deck.DeckKey {
+      left: 122px,
+      top: 2px,
+      width: 118px,
+
+      glyphRow {
+        glyph {
+          contents: stopIcon
+        }
+      }
+
+      label {
+        contents: "Stop"
+      }
+    }
+
+    previous = frame : deck.DeckKey {
+      left: 242px,
+      top: 2px,
+      width: 118px,
+
+      glyphRow {
+        glyph {
+          contents: previousIcon
+        }
+      }
+
+      label {
+        contents: "Previous"
+      }
+    }
+
+    next = frame : deck.DeckKey {
+      left: 362px,
+      top: 2px,
+      width: 118px,
+
+      glyphRow {
+        glyph {
+          contents: nextIcon
+        }
+      }
+
+      label {
+        contents: "Next"
+      }
+    }
+
+    addMarker = frame : deck.DeckKey {
+      left: 482px,
+      top: 2px,
+      width: 153px,
+
+      glyphRow {
+        glyph {
+          contents: markerIcon
+        }
+      }
+
+      label {
+        contents: "Add Marker"
+      }
+    }
+
+    removeMarker = frame : deck.DeckKey {
+      left: 637px,
+      top: 2px,
+      width: 153px,
 
       glyphRow {
         glyph {
@@ -1724,70 +1830,6 @@ export DeckMarkers = frame {
 
       label {
         contents: "Remove Marker"
-      }
-    }
-
-    earlier = frame : deck.DeckKey {
-      left: 152px,
-      top: 2px,
-      width: 118px,
-
-      glyphRow {
-        glyph {
-          contents: backIcon
-        }
-      }
-
-      label {
-        contents: "Earlier"
-      }
-    }
-
-    listen = frame : deck.DeckKeyLit {
-      left: 272px,
-      top: 2px,
-      width: 250px,
-
-      glyphRow {
-        glyph {
-          contents: playIcon
-        }
-      }
-
-      label {
-        contents: "Listen to the Join"
-      }
-    }
-
-    later = frame : deck.DeckKey {
-      left: 524px,
-      top: 2px,
-      width: 118px,
-
-      glyphRow {
-        glyph {
-          contents: forwardIcon
-        }
-      }
-
-      label {
-        contents: "Later"
-      }
-    }
-
-    nameSongs = frame : deck.DeckKey {
-      left: 644px,
-      top: 2px,
-      width: 146px,
-
-      glyphRow {
-        glyph {
-          contents: namesIcon
-        }
-      }
-
-      label {
-        contents: "Name Songs"
       }
     }
   }
@@ -2146,17 +2188,7 @@ export DeckMarkers = frame {
       border: rgb(35.6863%, 38.4314%, 34.1176%),
       corner-radius: 4px,
       overflow: .clip,
-      children: [before, after, wave, marker, handle],
-
-      before = text {
-        left: 12px,
-        top: 8px,
-        fill: rgb(26.6667%, 32.1569%, 37.2549%),
-        contents: "End of track 3",
-        font-size: 12,
-        font-family: "Lucida Grande",
-        font-style: "Bold"
-      }
+      children: [after, wave, marker, handle],
 
       after = text {
         left: 352px,
@@ -2280,7 +2312,22 @@ export DeckNames = frame {
       left: 0px,
       top: 0px,
 
+      current {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%),
+        left: 140px,
+        width: 53px,
+        display: .visible
+      }
+
+      mark {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
+      }
+
       name {
+        fill[0].color: rgb(93.3333%, 94.902%, 86.2745%)
+      }
+
+      burn {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
       }
 
@@ -3183,15 +3230,30 @@ export DeckReady = frame {
       left: 0px,
       top: 0px,
 
+      current {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%),
+        left: 196px,
+        width: 52px,
+        display: .visible
+      }
+
+      mark {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
+      }
+
+      name {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
+      }
+
+      burn {
+        fill[0].color: rgb(93.3333%, 94.902%, 86.2745%)
+      }
+
       audioCd {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
       }
 
       cdr {
-        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
-      }
-
-      burn {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
       }
 
@@ -4208,16 +4270,23 @@ export DeckBurning = frame {
       left: 0px,
       top: 0px,
 
+      current {
+        fill[0].color: rgb(70.1961%, 14.902%, 5.098%),
+        left: 196px,
+        width: 52px,
+        display: .visible
+      }
+
+      burn {
+        fill[0].color: rgb(93.3333%, 94.902%, 86.2745%)
+      }
+
       audioCd {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
       }
 
       cdr {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
-      }
-
-      burn {
-        fill[0].color: rgb(70.1961%, 14.902%, 5.098%)
       }
 
       detail {
@@ -5224,6 +5293,25 @@ export DeckDone = frame {
     display = frame : deck.DeckDisplay {
       left: 0px,
       top: 0px,
+
+      current {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%),
+        left: 196px,
+        width: 52px,
+        display: .visible
+      }
+
+      mark {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
+      }
+
+      name {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
+      }
+
+      burn {
+        fill[0].color: rgb(93.3333%, 94.902%, 86.2745%)
+      }
 
       audioCd {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
@@ -6283,15 +6371,26 @@ DeckBurnFailed = frame {
       left: 0px,
       top: 0px,
 
-      cdr {
+      current {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%),
+        left: 196px,
+        width: 52px,
+        display: .visible
+      }
+
+      mark {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
       }
 
-      discError {
-        fill[0].color: rgb(70.1961%, 14.902%, 5.098%)
+      name {
+        fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
       }
 
       burn {
+        fill[0].color: rgb(93.3333%, 94.902%, 86.2745%)
+      }
+
+      cdr {
         fill[0].color: rgb(12.1569%, 16.4706%, 7.8431%)
       }
 

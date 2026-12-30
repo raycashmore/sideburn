@@ -1,17 +1,15 @@
 import SwiftUI
 
-/// The whole mix on top, for choosing a track or moving a marker a long way.
-/// Below it, a close-up of the join.
+/// The whole mix on top, for going to any point or moving a marker a long way.
+/// Below it, a close-up of where you are.
 struct MarkPanel: View {
     let session: MixSession
     let open: MixSession.OpenMix
-    let selected: Int
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            OverviewStrip(session: session, open: open, selected: selected).at(20, 16)
-            // A new close-up for each track, so a drag can't carry over to another marker.
-            JoinView(session: session, open: open, index: selected).id(selected).at(20, 104)
+            OverviewStrip(session: session, open: open, selected: session.selected).at(20, 16)
+            CloseUp(session: session, open: open).at(20, 104)
         }
     }
 }

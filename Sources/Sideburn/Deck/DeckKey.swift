@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A brushed metal key. The lit one is the main action.
+/// A brushed metal key, with a light that can be on.
 struct DeckKey: View {
     private let title: String
     private let glyph: String
@@ -51,9 +51,9 @@ private struct DeckKeyStyle: ButtonStyle {
                     .offset(y: 15)
                     .accessibilityHidden(true)
                 configuration.label
-                    .font(Theme.label(isLit ? 20 : 17, bold: true))
+                    .font(Theme.label(17, bold: true))
                     .shadow(color: .white.opacity(0.69), radius: 0, y: 1)
-                    .offset(y: isLit ? 42 : 44)
+                    .offset(y: 44)
             }
             .opacity(isEnabled ? 1 : 0.5)
         }
@@ -63,8 +63,8 @@ private struct DeckKeyStyle: ButtonStyle {
     }
 
     private var metal: LinearGradient {
-        let shades = isLit ? [0.965, 0.865, 0.768, 0.815] : [0.897, 0.8, 0.695, 0.742]
-        return LinearGradient(colors: shades.map { Color(white: $0) }, startPoint: .top, endPoint: .bottom)
+        LinearGradient(
+            colors: [0.897, 0.8, 0.695, 0.742].map { Color(white: $0) }, startPoint: .top, endPoint: .bottom)
     }
 }
 
