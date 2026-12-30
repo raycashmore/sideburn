@@ -17,15 +17,9 @@ jobs:
       - run: swift format lint --strict --recursive Sources Tests Package.swift
       - run: swift test
       - run: scripts/build-app.sh
-
-  design:
-    # macOS, because the screens use Lucida Grande.
-    runs-on: macos-26
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
           node-version: 24
+      # In this job, not its own, so each run waits for only one Mac.
       - run: npx --yes @elyx-design/cli@1.0.3 diagnostics
         working-directory: Design/Sideburn
