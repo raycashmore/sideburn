@@ -10,3 +10,4 @@ recordings/
 *.mp3
 .swiftpm/
 *.sideburn
+.idea
