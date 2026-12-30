@@ -5,6 +5,7 @@ import SwiftUI
 struct DeckView: View {
     let session: MixSession
     @Environment(\.undoManager) private var undoManager
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// The deck is laid out near the size of the Elyx design, then drawn smaller.
     /// Text and icons are larger than in the design so they stay readable.
@@ -16,26 +17,39 @@ struct DeckView: View {
     private var height: CGFloat { session.step == .record ? 362 : 614 }
 
     var body: some View {
-        ZStack(alignment: .topLeading) {
-            deck.disabled(session.markerToRemove != nil).accessibilityHidden(session.markerToRemove != nil)
+        deck
+            .disabled(session.markerToRemove != nil)
+            .accessibilityHidden(session.markerToRemove != nil)
+            .foregroundStyle(Theme.text)
+            .frame(width: 840, height: height, alignment: .topLeading)
+            .clipped()
+            .scaleEffect(Self.scale, anchor: .topLeading)
+            .frame(width: 840 * Self.scale, height: height * Self.scale, alignment: .topLeading)
+            .overlay(alignment: .bottom) { sheet }
+            // The window adds its title bar to this height, and the deck draws up behind it.
+            .frame(height: height * Self.scale - Self.titleBarHeight, alignment: .bottom)
+            .preferredColorScheme(.light)
+            .onOpenURL { session.openRecording(at: $0) }
+            .onChange(of: undoManager, initial: true) { session.undoManager = undoManager }
+    }
+
+    /// Slides out from under the title bar, which hides it on the way.
+    private var sheet: some View {
+        ZStack(alignment: .top) {
+            Color.clear.allowsHitTesting(false)
             if let marker = session.markerToRemove {
                 DeckConfirm(
                     question: "Remove the marker for track \(marker + 1)?",
                     consequence: "Track \(marker + 1) will become part of track \(marker).",
                     action: "Remove Marker",
-                    proceed: { session.confirmRemoval() }, cancel: { session.cancelRemoval() })
+                    proceed: { session.confirmRemoval() }, cancel: { session.cancelRemoval() }
+                )
+                .transition(reduceMotion ? .opacity : .move(edge: .top))
             }
         }
-        .foregroundStyle(Theme.text)
-        .frame(width: 840, height: height, alignment: .topLeading)
+        .frame(height: height * Self.scale - Self.titleBarHeight)
         .clipped()
-        .scaleEffect(Self.scale, anchor: .topLeading)
-        .frame(width: 840 * Self.scale, height: height * Self.scale, alignment: .topLeading)
-        // The window adds its title bar to this height, and the deck draws up behind it.
-        .frame(height: height * Self.scale - Self.titleBarHeight, alignment: .bottom)
-        .preferredColorScheme(.light)
-        .onOpenURL { session.openRecording(at: $0) }
-        .onChange(of: undoManager, initial: true) { session.undoManager = undoManager }
+        .animation(.easeOut(duration: 0.2), value: session.markerToRemove)
     }
 
     private var deck: some View {

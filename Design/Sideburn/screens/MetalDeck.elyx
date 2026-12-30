@@ -1740,7 +1740,7 @@ export DeckMarkers = frame {
     play = frame : deck.DeckKey {
       left: 2px,
       top: 2px,
-      width: 118px,
+      width: 130px,
 
       glyphRow {
         glyph {
@@ -1754,9 +1754,9 @@ export DeckMarkers = frame {
     }
 
     stop = frame : deck.DeckKey {
-      left: 122px,
+      left: 134px,
       top: 2px,
-      width: 118px,
+      width: 130px,
 
       glyphRow {
         glyph {
@@ -1770,9 +1770,9 @@ export DeckMarkers = frame {
     }
 
     previous = frame : deck.DeckKey {
-      left: 242px,
+      left: 266px,
       top: 2px,
-      width: 118px,
+      width: 129px,
 
       glyphRow {
         glyph {
@@ -1786,9 +1786,9 @@ export DeckMarkers = frame {
     }
 
     next = frame : deck.DeckKey {
-      left: 362px,
+      left: 397px,
       top: 2px,
-      width: 118px,
+      width: 129px,
 
       glyphRow {
         glyph {
@@ -1802,9 +1802,9 @@ export DeckMarkers = frame {
     }
 
     addMarker = frame : deck.DeckKey {
-      left: 482px,
+      left: 528px,
       top: 2px,
-      width: 153px,
+      width: 130px,
 
       glyphRow {
         glyph {
@@ -1818,9 +1818,9 @@ export DeckMarkers = frame {
     }
 
     removeMarker = frame : deck.DeckKey {
-      left: 637px,
+      left: 660px,
       top: 2px,
-      width: 153px,
+      width: 130px,
 
       glyphRow {
         glyph {
@@ -7364,26 +7364,31 @@ DeckStopConfirm = frame : DeckBurning {
     top: 32px,
 
     box {
+      keys {
+        proceed {
+          border[0].color: rgb(12%, 25%, 58%),
+          fill[0].linear-gradient.stops[0].color: rgb(50%, 70%, 95%),
+          fill[0].linear-gradient.stops[1].color: rgb(40%, 63%, 93%),
+          fill[0].linear-gradient.stops[2].color: rgb(76%, 93%, 100%),
+
+          label {
+            contents: "Keep Burning"
+          }
+        }
+
+        cancel {
+          label {
+            contents: "Stop Burning"
+          }
+        }
+      }
+
       question {
         contents: "Stop burning?"
       }
 
       consequence {
         contents: "This disc will be ruined."
-      }
-
-      keys {
-        cancel {
-          label {
-            contents: "Stop Burning"
-          }
-        }
-
-        proceed {
-          label {
-            contents: "Keep Burning"
-          }
-        }
       }
     }
   }
