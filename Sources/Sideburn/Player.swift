@@ -4,10 +4,10 @@ import Observation
 /// Plays the recording, and remembers the point you are at in it.
 @MainActor @Observable
 final class Player {
-    enum Passage { case mix, join, track }
+    enum Passage { case mix, track }
 
     private(set) var playing: Passage?
-    /// In frames. It follows the mix as it plays. Listening to a join or a track leaves it where it was.
+    /// In frames. It follows the mix as it plays. Playing one track leaves it where it was.
     private(set) var playhead: Int64 = 0
     @ObservationIgnored private let audio: AVAudioPlayer
     @ObservationIgnored private var stopAtEnd: Task<Void, Never>?
@@ -27,12 +27,16 @@ final class Player {
         play(.mix, from: audio.duration - start < 0.1 ? 0 : start, to: audio.duration, while: mayContinue)
     }
 
+    func playTrack(from start: Double, to end: Double, while mayContinue: @escaping @MainActor () -> Bool) {
+        play(.track, from: start, to: end, while: mayContinue)
+    }
+
     /// Stops at `end`, or as soon as `mayContinue` says no.
-    func play(
+    private func play(
         _ passage: Passage, from start: Double, to end: Double, while mayContinue: @escaping @MainActor () -> Bool
     ) {
         stop()
-        audio.currentTime = max(0, start)
+        audio.currentTime = start
         guard audio.play() else { return }
         playing = passage
         stopAtEnd = Task { [weak self] in

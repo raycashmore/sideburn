@@ -45,7 +45,7 @@ import Testing
         session.name(1, artist: "Nova Club")
         try await draw("named")
         session.show(.mark)
-        session.removeSelectedMarker()
+        session.removeMarker()
         try await draw("marker-removed")
         #expect(session.open?.mix.tracks.count == 2)
     }

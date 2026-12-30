@@ -46,10 +46,8 @@ struct DeckDisplay: View {
             readout.track = String(format: "%02d", index + 1)
             switch session.step {
             case .mark:
-                let isAtMarker = session.selectedMarker != nil
-                readout.timeLabel = isAtMarker ? "STARTS AT" : "TIME"
                 readout.time = Theme.time(mix.seconds(playhead), padded: true)
-                readout.message = "TRACK \(index + 1)" + (isAtMarker ? " START" : "")
+                readout.message = "TRACK \(index + 1)"
             case .name:
                 readout.timeLabel = "LENGTH"
                 readout.time = Theme.time(mix.lengthInSeconds(of: index), padded: true)

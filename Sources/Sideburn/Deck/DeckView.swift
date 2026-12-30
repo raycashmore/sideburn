@@ -69,10 +69,7 @@ struct DeckView: View {
                     .disabled(session.isReading)
             }
         } else {
-            switch session.step {
-            case .mark: MarkKeys(session: session)
-            case .name: NameKeys(session: session)
-            }
+            TransportKeys(session: session)
         }
     }
 

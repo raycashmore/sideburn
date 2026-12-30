@@ -30,15 +30,9 @@ final class MixSession {
     private(set) var step = Step.mark
     /// The track the playhead is in.
     var selected: Int { open.map { $0.mix.index(at: $0.player.playhead) } ?? 0 }
-    /// The track whose start the playhead rests on. The first track has no marker.
-    var selectedMarker: Int? {
-        guard let open, selected > 0, open.player.playing != .mix,
-            open.player.playhead == open.mix.tracks[selected].start
-        else { return nil }
-        return selected
-    }
     @ObservationIgnored var undoManager: UndoManager?
-    @ObservationIgnored private var startBeforeMove: Int64?
+    /// The marker being moved, and where it was.
+    @ObservationIgnored private var move: (index: Int, start: Int64)?
 
     // MARK: Opening
 
@@ -76,7 +70,7 @@ final class MixSession {
                 open = OpenMix(
                     name: url.deletingPathExtension().lastPathComponent, file: file, waveform: waveform,
                     player: try Player(recording: url), mix: mix)
-                startBeforeMove = nil
+                move = nil
                 undoManager?.removeAllActions(withTarget: self)
                 step = .mark
             } catch {
@@ -101,6 +95,7 @@ final class MixSession {
 
     func show(_ step: Step) {
         guard step != self.step else { return }
+        endMove()
         open?.player.stop()
         // Undo while naming must not move markers that are out of sight.
         if step == .name { undoManager?.removeAllActions(withTarget: self) }
@@ -109,18 +104,33 @@ final class MixSession {
 
     /// Goes to the start of a track.
     func select(_ index: Int) {
-        guard let open, open.player.playhead != open.mix.tracks[index].start else { return }
-        rest(at: open.mix.tracks[index].start)
+        guard let open, open.mix.tracks.indices.contains(index),
+            open.player.playhead != open.mix.tracks[index].start
+        else { return }
+        movePlayhead(to: open.mix.tracks[index].start)
     }
 
+    /// The mix plays on from the new point.
     func movePlayhead(to frame: Int64) {
         guard let open else { return }
         open.player.movePlayhead(to: min(max(0, frame), open.mix.length - 1))
     }
 
-    private func rest(at frame: Int64) {
-        open?.player.stop()
-        open?.player.movePlayhead(to: frame)
+    /// A second press goes back another track, as on a CD player.
+    func previous() {
+        guard let open else { return }
+        let sinceStart = open.mix.seconds(open.player.playhead - open.mix.tracks[selected].start)
+        go(to: max(0, step == .name || sinceStart < 2 ? selected - 1 : selected))
+    }
+
+    func next() { go(to: selected + 1) }
+
+    private func go(to index: Int) {
+        guard let open, open.mix.tracks.indices.contains(index) else { return }
+        let wasPlayingTrack = open.player.playing == .track
+        if wasPlayingTrack { stop() }
+        select(index)
+        if wasPlayingTrack { play() }
     }
 
     // MARK: Markers
@@ -138,60 +148,68 @@ final class MixSession {
 
     /// The mix plays on, so markers can go in as the songs change.
     func addMarker() {
+        cancelMove()
         guard let open, let frame = nextMarker else { return }
         let index = selected + 1
-        edit { $0.addMarker(at: frame) }
-        if open.player.playing != .mix { rest(at: frame) }
+        editMarkers { $0.addMarker(at: frame) }
+        if open.player.playing != .mix { movePlayhead(to: frame) }
         registerUndo("Add Marker") { $0.removeMarker(of: index) }
     }
 
-    func removeSelectedMarker() {
-        guard let selectedMarker else { return }
-        removeMarker(of: selectedMarker)
-    }
+    /// Joins the track you are in onto the one before it.
+    func removeMarker() { removeMarker(of: selected) }
 
     private func removeMarker(of index: Int) {
         var removed: Track?
         editMarkers { removed = $0.removeMarker(of: index) }
         guard let removed else { return }
-        rest(at: removed.start)
+        if open?.player.playing != .mix { movePlayhead(to: removed.start) }
         registerUndo("Remove Marker") { $0.restore(removed, at: index) }
     }
 
     private func restore(_ track: Track, at index: Int) {
         editMarkers { $0.restore(track, at: index) }
-        rest(at: track.start)
+        if open?.player.playing != .mix { movePlayhead(to: track.start) }
         registerUndo("Add Marker") { $0.removeMarker(of: index) }
     }
 
-    func nudgeMarker(bySeconds seconds: Double) {
-        guard let mix = open?.mix, let selectedMarker else { return }
-        moveMarker(of: selectedMarker, to: mix.tracks[selectedMarker].start + Int64(seconds * mix.sampleRate))
+    func nudgeMarker(_ index: Int, bySeconds seconds: Double) {
+        guard let mix = open?.mix else { return }
+        beginMove(of: index)
+        moveMarker(to: mix.tracks[index].start + Int64(seconds * mix.sampleRate))
         endMove()
     }
 
-    /// Follows a drag. Nothing is saved until `endMove`. A drag loses its marker if undo takes it away.
-    func moveMarker(of index: Int, to frame: Int64) {
-        guard index == selectedMarker, var mix = open?.mix else { return }
-        if startBeforeMove == nil { startBeforeMove = mix.tracks[index].start }
-        mix.moveMarker(of: index, to: frame)
+    func beginMove(of index: Int) {
+        cancelMove()
+        guard let tracks = open?.mix.tracks, tracks.indices.contains(index) else { return }
+        move = (index, tracks[index].start)
+    }
+
+    private func cancelMove() {
+        guard let (index, start) = move else { return }
+        move = nil
+        open?.mix.moveMarker(of: index, to: start)
+    }
+
+    /// Follows a drag, and takes the playhead along. Nothing is saved until `endMove`.
+    /// Any other change to the markers cancels the move, so a drag can't carry on with the wrong one.
+    func moveMarker(to frame: Int64) {
+        guard let move, var mix = open?.mix else { return }
+        mix.moveMarker(of: move.index, to: frame)
         open?.mix = mix
-        rest(at: mix.tracks[index].start)
+        stop()
+        movePlayhead(to: mix.tracks[move.index].start)
     }
 
     func endMove() {
-        guard let previous = startBeforeMove else { return }
-        startBeforeMove = nil
-        guard open?.mix.tracks[selected].start != previous else { return }
+        guard let (index, start) = move else { return }
+        move = nil
+        guard open?.mix.tracks[index].start != start else { return }
         save()
-        registerMoveUndo(of: selected, to: previous)
-    }
-
-    private func registerMoveUndo(of index: Int, to frame: Int64) {
         registerUndo("Move Marker") { session in
-            session.startBeforeMove = nil
-            session.select(index)
-            session.moveMarker(of: index, to: frame)
+            session.beginMove(of: index)
+            session.moveMarker(to: start)
             session.endMove()
         }
     }
@@ -217,39 +235,25 @@ final class MixSession {
 
     // MARK: Listening
 
-    /// Plays from just before the marker to just after it.
-    func listenToJoin() {
-        guard let mix = open?.mix else { return }
-        let start = mix.seconds(mix.tracks[selected].start)
-        listen(to: .join) { $0.play(.join, from: start - 4, to: start + 6, while: $1) }
-    }
-
-    func listenToTrack() {
-        guard let mix = open?.mix else { return }
-        let start = mix.seconds(mix.tracks[selected].start)
-        let end = start + mix.lengthInSeconds(of: selected)
-        listen(to: .track) { $0.play(.track, from: start, to: end, while: $1) }
-    }
-
-    /// Plays on from the playhead.
-    func listenToMix() {
-        listen(to: .mix) { $0.playMix(while: $1) }
-    }
-
-    /// Stops the passage if it is already playing.
-    private func listen(to passage: Player.Passage, play: (Player, @escaping @MainActor () -> Bool) -> Void) {
-        guard let player = open?.player else { return }
-        if player.playing == passage {
-            player.stop()
-            return
-        }
+    /// While marking, plays on from the playhead. While naming, plays the song you are naming.
+    func play() {
+        guard let open, open.player.playing == nil else { return }
         guard !Self.isRecording else {
             notice = Problem(headline: "RECORDING", detail: "Stop recording to listen.")
             return
         }
         notice = nil
-        play(player) { !Self.isRecording }
+        switch step {
+        case .mark: open.player.playMix { !Self.isRecording }
+        case .name:
+            let start = open.mix.seconds(open.mix.tracks[selected].start)
+            open.player.playTrack(from: start, to: start + open.mix.lengthInSeconds(of: selected)) {
+                !Self.isRecording
+            }
+        }
     }
+
+    func stop() { open?.player.stop() }
 
     /// The recorder would pick up anything Sideburn plays.
     private static var isRecording: Bool {
@@ -259,8 +263,7 @@ final class MixSession {
     // MARK: Saving
 
     private func editMarkers(_ change: (inout Mix) -> Void) {
-        startBeforeMove = nil
-        open?.player.stop()
+        cancelMove()
         edit(change)
     }
 

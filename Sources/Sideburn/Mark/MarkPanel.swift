@@ -9,8 +9,7 @@ struct MarkPanel: View {
     var body: some View {
         ZStack(alignment: .topLeading) {
             OverviewStrip(session: session, open: open, selected: session.selected).at(20, 16)
-            // A new close-up for each marker, so a drag can't carry over to another marker.
-            CloseUp(session: session, open: open, marker: session.selectedMarker).id(session.selectedMarker).at(20, 104)
+            CloseUp(session: session, open: open).at(20, 104)
         }
     }
 }

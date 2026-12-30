@@ -10,9 +10,8 @@ struct OverviewStrip: View {
     @State private var drag = Drag.none
 
     private enum Drag: Equatable {
-        case none, movingPlayhead
+        case none, movingPlayhead, movingMarker
         case pressing(marker: Int?)
-        case movingMarker(Int)
     }
 
     private let size = CGSize(width: 752, height: 72)
@@ -36,10 +35,8 @@ struct OverviewStrip: View {
                 .accessibilityAction { session.select(index) }
                 .at(x(mix.tracks[index].start), 0)
             }
-            if session.selectedMarker == nil {
-                Rectangle().fill(Theme.named).frame(width: 2, height: size.height).at(x(open.player.playhead) - 1, 0)
-                    .accessibilityHidden(true)
-            }
+            Rectangle().fill(Theme.named).frame(width: 2, height: size.height).at(x(open.player.playhead) - 1, 0)
+                .accessibilityHidden(true)
         }
         .frame(width: size.width, height: size.height, alignment: .topLeading)
         .modifier(WaveCard())
@@ -47,13 +44,15 @@ struct OverviewStrip: View {
         .gesture(
             DragGesture(minimumDistance: 0)
                 .onChanged { value in
-                    if drag == .none { drag = begin(at: value.startLocation) }
+                    if drag == .none {
+                        drag = begin(at: value.startLocation)
+                        if case .pressing(let marker?) = drag { session.beginMove(of: marker) }
+                    }
                     if case .pressing(let marker) = drag, abs(value.translation.width) >= 2 {
-                        if let marker { session.select(marker) }
-                        drag = marker.map(Drag.movingMarker) ?? .movingPlayhead
+                        drag = marker == nil ? .movingPlayhead : .movingMarker
                     }
                     switch drag {
-                    case .movingMarker(let index): session.moveMarker(of: index, to: frame(value.location.x))
+                    case .movingMarker: session.moveMarker(to: frame(value.location.x))
                     case .movingPlayhead: session.movePlayhead(to: frame(value.location.x))
                     case .none, .pressing: break
                     }
@@ -67,10 +66,10 @@ struct OverviewStrip: View {
 
     /// The playhead moves at once. On a marker or a label, it depends whether this becomes a drag.
     private func begin(at point: CGPoint) -> Drag {
-        let toPlayhead = session.selectedMarker == nil ? abs(x(open.player.playhead) - point.x) : .infinity
+        let toPlayhead = abs(x(open.player.playhead) - point.x)
         let marker = mix.tracks.indices.dropFirst()
             .map { (index: $0, distance: abs(x(mix.tracks[$0].start) - point.x)) }
-            .filter { $0.distance <= reach && $0.distance < toPlayhead }
+            .filter { $0.distance <= reach && $0.distance <= toPlayhead }
             .min { $0.distance < $1.distance }
         return marker != nil || point.y < labelHeight ? .pressing(marker: marker?.index) : .movingPlayhead
     }

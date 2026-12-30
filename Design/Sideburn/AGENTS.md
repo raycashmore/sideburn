@@ -10,14 +10,20 @@ ones that still say Mixtape.
 
 - The LCD leads every step. The display and keys keep their places; a panel opens
   below when a step needs room.
-- Every key is brushed metal. A small light marks the main one: green, or red for
-  Record.
+- Think of a real deck: few keys, each with one job, that never move, swap or change
+  their words. MARK and NAME share one row: Play, Stop, Previous, Next, Add Marker and
+  Remove Marker. The marker keys dim when they can't be used; the first four never do.
+  Don't add a key for something the existing keys and the waveform already do.
+- Every key is brushed metal. On the MARK and NAME row a green light on Play means it is
+  playing. Elsewhere a light marks the main key: green, or red for Record.
+- The NAME design still shows keys for confirming suggested songs. Fit those to the
+  shared row when suggestions are built.
 - Selection, markers and waveforms use the LCD's dark green. Red means recording,
   burning or a problem.
 - The step words on the LCD are tabs: REC, MARK, NAME, BURN. Click one to go to that
   step. States like NO SOUND go in the message line, never in that row.
-- Marking has one playhead. Away from a marker the keys are Play, Add Marker and Name
-  Songs. The keys that change a marker join them when the playhead is on one.
+- Marking has one playhead. Play starts from it and Stop leaves it there. Remove Marker
+  takes away the start of the track it is in.
 - The disc appears from Ready to burn onwards.
 - No captions that reassure, coach or explain. The display shows state and facts;
   the keys say what happens next. Fix an unclear screen instead of captioning it.

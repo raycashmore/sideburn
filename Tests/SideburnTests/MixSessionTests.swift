@@ -38,8 +38,8 @@ import Testing
 
     @Test func undoAndRedoRetraceMarkerChanges() {
         step { session.addMarker() }
-        step { session.nudgeMarker(bySeconds: 2) }
-        step { session.removeSelectedMarker() }
+        step { session.nudgeMarker(1, bySeconds: 2) }
+        step { session.removeMarker() }
         #expect(starts == [0])
 
         undo.undo()
@@ -55,13 +55,12 @@ import Testing
     }
 
     @Test func markersGoWhereYouAreAndThereIsNoLimit() {
-        #expect(session.selectedMarker == nil)
         for seconds in [5, 14, 9.5] {
             session.movePlayhead(to: Int64(seconds * 8000))
             step { session.addMarker() }
         }
         #expect(starts == [0, 5, 9.5, 14])
-        #expect(session.selectedMarker == 2)
+        #expect(session.selected == 2)
     }
 
     @Test func addingAgainAtAMarkerSplitsTheRestOfTheTrack() {
@@ -76,28 +75,44 @@ import Testing
     @Test func aRemovedMarkerLeavesYouWhereItWas() {
         session.movePlayhead(to: 7 * 8000)
         step { session.addMarker() }
-        step { session.removeSelectedMarker() }
+        step { session.removeMarker() }
         #expect(starts == [0])
         step { session.addMarker() }
         #expect(starts == [0, 7])
     }
 
-    @Test func markerKeysDoNothingAwayFromAMarker() {
+    @Test func removeTakesAwayTheStartOfTheTrackYouAreIn() {
+        for seconds in [5, 14] {
+            session.movePlayhead(to: Int64(seconds * 8000))
+            step { session.addMarker() }
+        }
+        session.movePlayhead(to: 9 * 8000)
+        step { session.removeMarker() }
+        #expect(starts == [0, 14])
+        step { session.removeMarker() }
+        #expect(starts == [0, 14], "The first track has no marker")
+    }
+
+    @Test func previousAndNextStepThroughTheTracks() {
         step { session.addMarker() }
-        session.movePlayhead(to: 13 * 8000)
-        session.nudgeMarker(bySeconds: 1)
-        session.removeSelectedMarker()
-        #expect(starts == [0, 10])
-        #expect(session.selected == 1)
+        session.movePlayhead(to: 15 * 8000)
+        session.previous()
+        #expect(session.open?.player.playhead == 80_000)
+        session.previous()
+        #expect(session.open?.player.playhead == 0)
+        session.previous()
+        session.next()
+        session.next()
+        #expect(session.open?.player.playhead == 80_000)
     }
 
     @Test func undoingAMoveWorksFromAnywhere() {
         step { session.addMarker() }
-        step { session.nudgeMarker(bySeconds: 2) }
+        step { session.nudgeMarker(1, bySeconds: 2) }
         session.movePlayhead(to: 0)
         undo.undo()
         #expect(starts == [0, 10])
-        #expect(session.selectedMarker == 1)
+        #expect(session.selected == 1)
     }
 
     /// Needs a sound output, which the CI machines may not have. It plays silence.
@@ -108,11 +123,16 @@ import Testing
         try await session.finishOpening(url)
         let player = try #require(session.open?.player)
 
-        session.listenToMix()
+        session.play()
         step { session.addMarker() }
         #expect(starts == [0], "Too close to the start for a CD")
         session.movePlayhead(to: 8 * 8000)
         step { session.addMarker() }
+        #expect(starts == [0, 8])
+        #expect(player.playing == .mix)
+        step { session.removeMarker() }
+        #expect(player.playing == .mix)
+        undo.undo()
         #expect(starts == [0, 8])
         #expect(player.playing == .mix)
 
@@ -120,12 +140,13 @@ import Testing
         while player.playing != nil { try await Task.sleep(for: .milliseconds(20)) }
         #expect(session.selected == 1, "Rests at the end, in the last track")
 
-        session.select(1)
-        session.listenToJoin()
-        try await Task.sleep(for: .milliseconds(200))
-        #expect(player.playing == .join)
-        player.stop()
-        #expect(player.playhead == 8 * 8000)
+        session.show(.name)
+        session.play()
+        #expect(player.playing == .track)
+        session.previous()
+        #expect(player.playing == .track)
+        #expect(session.selected == 0)
+        session.stop()
     }
 
     @Test func undoWhileNamingLeavesMarkersAlone() {
@@ -137,19 +158,80 @@ import Testing
 
     @Test func undoDuringADragDoesNotMoveAnotherMarker() {
         step { session.addMarker() }
-        session.moveMarker(of: 1, to: 96_000)
+        session.beginMove(of: 1)
+        session.moveMarker(to: 96_000)
         undo.undo()
-        session.moveMarker(of: 1, to: 100_000)
+        session.moveMarker(to: 100_000)
         session.endMove()
         #expect(starts == [0])
         #expect(undo.canRedo)
+    }
+
+    @Test func undoDuringADragPutsTheDraggedMarkerBackFirst() async throws {
+        for seconds in [10, 15] {
+            session.movePlayhead(to: Int64(seconds * 8000))
+            step { session.addMarker() }
+        }
+        step { session.removeMarker() }
+        session.beginMove(of: 1)
+        session.moveMarker(to: 16 * 8000)
+        undo.undo()
+        session.moveMarker(to: 12 * 8000)
+        session.endMove()
+        #expect(starts == [0, 10, 15])
+
+        try await session.finishOpening(folder.appending(path: "take.caf"))
+        #expect(starts == [0, 10, 15])
+    }
+
+    @Test func undoingAMoveWhileDraggingAnotherMarkerCancelsTheDrag() {
+        for seconds in [6, 13] {
+            session.movePlayhead(to: Int64(seconds * 8000))
+            step { session.addMarker() }
+        }
+        step { session.nudgeMarker(1, bySeconds: 1) }
+        session.beginMove(of: 2)
+        session.moveMarker(to: 15 * 8000)
+        undo.undo()
+        #expect(starts == [0, 6, 13])
+        undo.redo()
+        #expect(starts == [0, 7, 13])
+    }
+
+    @Test func undoBetweenPressingAndDraggingAMarkerIsSafe() {
+        step { session.addMarker() }
+        session.beginMove(of: 1)
+        undo.undo()
+        session.moveMarker(to: 12 * 8000)
+        session.endMove()
+        session.select(1)
+        #expect(starts == [0])
+    }
+
+    @Test func addingDuringADragCanBeUndone() {
+        step { session.addMarker() }
+        session.beginMove(of: 1)
+        session.moveMarker(to: 5 * 8000)
+        step { session.addMarker() }
+        #expect(starts == [0, 5, 10])
+        undo.undo()
+        #expect(starts == [0, 10])
+    }
+
+    @Test func changingStepKeepsAMoveInProgress() async throws {
+        step { session.addMarker() }
+        session.beginMove(of: 1)
+        session.moveMarker(to: 12 * 8000)
+        step { session.show(.name) }
+        try await session.finishOpening(folder.appending(path: "take.caf"))
+        #expect(starts == [0, 12])
     }
 
     @Test func anUnsavedChangeStaysOnTheDisplayUntilItIsSaved() async throws {
         try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: folder.path)
         step { session.addMarker() }
         #expect(session.problem?.headline == "NOT SAVED")
-        session.listenToJoin()
+        session.play()
         #expect(session.problem?.headline == "NOT SAVED")
         session.openRecording(at: folder.appending(path: "other.caf"))
         #expect(session.open?.name == "take")

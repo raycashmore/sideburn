@@ -43,16 +43,19 @@ Everything the Mac plays is recorded, including notification sounds.
 open build/Sideburn.app
 ```
 
-Open a recording and press Play, or click anywhere in the top strip to go there.
-Click a track’s label to go to its start. Add
-a marker for each new song, even while the mix plays. Drag a marker in the top strip
-to move it a long way, or in the close-up to be precise. Then name the songs. Click
-MARK or NAME on the display to switch between the two.
+Open a recording and press Play. Click anywhere in the top strip to go there, or click
+a track's label to go to its start. Press Add Marker as each new song starts, even while
+the mix plays.
+
+The lower strip is a close-up. Drag a marker there to move it precisely. To check a
+join, click just before the marker and press Play.
+
+Click NAME on the display to name the songs, and MARK to go back.
 
 | Key | On the marking screen |
 |---|---|
-| Space | Play or stop. At a marker, listen to the join |
-| ← → | Move the marker by a tenth of a second |
+| Space | Play or stop |
+| ← → | Previous or next track |
 | ⌘Z | Undo |
 
 Markers and names are saved as you go, in a small `.sideburn` file beside the
