@@ -13,7 +13,10 @@ Record a mix together from whatever the Mac is playing, then burn it to an audio
 - This repo is public. Keep family details and private Notion content out of it.
 - For UI work, start with `Design/Sideburn/AGENTS.md`. After a UI change, run
   `scripts/screenshots.sh <folder>` and look at the pictures. Add new screens to
-  `ScreenTests`.
+  `ScreenTests`, and replace `docs/app-marking.png` when the marking screen changes.
+- The pictures leave out SwiftUI's `.brightness`. Draw states with colours or overlays,
+  so what you check is what Ray sees.
 - Simulated mouse events reach buttons but not SwiftUI drag gestures. Test the
   `MixSession` calls a gesture makes, and ask Ray to try the drag by hand.
-- CI fails on formatting. Fix it with `swift format -i -r Sources Tests Package.swift`.
+- CI fails on compiler warnings and formatting. Fix formatting with
+  `swift format -i -r Sources Tests Package.swift`.

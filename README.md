@@ -3,7 +3,7 @@
 A Mac app for making a mix CD together. Press Record, take turns choosing songs,
 then burn the result to an audio CD.
 
-![Marking where the second track starts, on a brushed metal deck with a green LCD](docs/app-marking.png)
+![Marking where the third track starts, on a brushed metal deck with a green LCD](docs/app-marking.png)
 
 ## What works today
 

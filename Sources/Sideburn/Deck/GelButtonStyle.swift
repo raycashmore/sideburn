@@ -16,8 +16,8 @@ struct GelButtonStyle: ButtonStyle {
             .frame(height: 20)
             .background {
                 if gel == .red && !reduceMotion {
-                    capsule.phaseAnimator([0.0, 0.12]) { capsule, glow in
-                        capsule.brightness(glow)
+                    capsule.phaseAnimator([0.0, 0.3]) { capsule, glow in
+                        capsule.overlay { Capsule().fill(.white.opacity(glow)) }
                     } animation: { _ in
                         .easeInOut(duration: 0.7)
                     }
@@ -25,7 +25,7 @@ struct GelButtonStyle: ButtonStyle {
                     capsule
                 }
             }
-            .brightness(configuration.isPressed ? -0.15 : 0)
+            .overlay { Capsule().fill(.black.opacity(configuration.isPressed ? 0.2 : 0)) }
             .contentShape(.capsule)
     }
 

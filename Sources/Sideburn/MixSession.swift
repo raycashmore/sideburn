@@ -127,7 +127,6 @@ final class MixSession {
 
     /// A second press goes back another track, as on a CD player.
     func previous() {
-        guard let open else { return }
         go(to: max(0, step == .name || secondsIntoTrack < 2 ? selected - 1 : selected))
     }
 

@@ -16,7 +16,8 @@ ones that still say Mixtape.
   first four never do, except behind a sheet.
   Don't add a key for something the existing keys and the waveform already do.
 - Every key is brushed metal. On the MARK and NAME row Play stays pushed in, with a bright
-  green light, while it is playing. Stop has no state of its own. Elsewhere a light marks the main key: green, or red for Record.
+  green light, while it is playing. Stop has no state of its own. Elsewhere a light
+  marks the main key: green, or red for Record.
 - The NAME design still shows keys for confirming suggested songs. Fit those to the
   shared row when suggestions are built.
 - Selection, markers and waveforms use the LCD's dark green. Red means recording,
@@ -34,13 +35,16 @@ ones that still say Mixtape.
 - `DeckConfirm` asks before burning a disc, stopping a burn and removing a marker.
   Nothing else gets a popup. It names what it acts on and leaves it in sight.
 - `DeckConfirm` is a Mac OS X 10.2 sheet: pinstripes, disc icon on the left, gel buttons
-  at the bottom right. Sheets on metal windows kept the Aqua look (Apple's 2002 Aqua
-  Human Interface Guidelines, pages 72, 97 and 155). Apple coloured
-  the default button blue. Ours is red when it removes something or burns.
+  at the bottom right. Apple coloured the default button blue. Ours is red when it
+  removes something or burns.
+- The period is Mac OS X 10.2. Before drawing a control that is not on the deck yet,
+  find it in Apple's 2002 Aqua Human Interface Guidelines and use its measurements:
+  https://daringfireball.net/misc/2026/07/2002%20Aqua%20Human%20Interface%20Guidelines.pdf
+  Sheets are on pages 72, 97 and 155, and push buttons on pages 120 to 122.
 - The app draws the deck at 60% of the size here, 504 points wide. Its text, icons
   and unlit step words are larger and stronger than these screens to stay readable.
   The sizes in `Sources/Sideburn` are the agreed ones.
-- Before building a new screen, show Ray the design at the size the app will draw it.
+- Before building a new screen or popup, show Ray the design at the size the app will draw it.
 - Songs and artists are made up.
 
 ## Elyx gotchas
