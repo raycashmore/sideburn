@@ -3,6 +3,7 @@ import SwiftUI
 
 /// A close-up of the playhead, which follows the mix as it plays.
 /// Click to go to a point, drag the waveform past the playhead, or drag a marker to move it.
+/// The dark marker starts the track you are in, and is the one Remove Marker takes away.
 struct CloseUp: View {
     let session: MixSession
     let open: MixSession.OpenMix
@@ -48,7 +49,8 @@ struct CloseUp: View {
                 let x = x(of: index, from: firstSecond)
                 if x > -size.width && x < size.width + markerWidth {
                     Text("Start of track \(index + 1)")
-                        .font(Theme.label(16, bold: true)).foregroundStyle(Theme.ink).at(x + 14, 6)
+                        .font(Theme.label(16, bold: true))
+                        .foregroundStyle(index == session.selected ? Theme.ink : Theme.wave).at(x + 14, 6)
                     if index > 0 { marker(index).at(x - markerWidth / 2, 0) }
                 }
             }
@@ -62,13 +64,15 @@ struct CloseUp: View {
     }
 
     private func marker(_ index: Int) -> some View {
-        ZStack(alignment: .bottom) {
-            Rectangle().fill(Theme.ink).frame(width: 3)
+        let isSelected = index == session.selected
+        return ZStack(alignment: .bottom) {
+            Rectangle().fill(isSelected ? Theme.ink : Theme.wave).frame(width: isSelected ? 3 : 1)
             Theme.artwork("marker").renderingMode(.template).resizable()
                 .frame(width: 20, height: 20)
-                .foregroundStyle(.white)
+                .foregroundStyle(isSelected ? .white : Theme.wave)
                 .frame(width: markerWidth, height: 28)
-                .background(Theme.ink, in: .rect(cornerRadius: 4))
+                .background(isSelected ? Theme.ink : Theme.lcdPaper, in: .rect(cornerRadius: 4))
+                .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(isSelected ? Theme.ink : Theme.wave))
         }
         .frame(width: markerWidth, height: size.height)
         .contentShape(.rect)
@@ -76,6 +80,7 @@ struct CloseUp: View {
         .accessibilityElement()
         .accessibilityLabel("Start of track \(index + 1)")
         .accessibilityValue(Theme.time(open.mix.seconds(open.mix.tracks[index].start)))
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityAdjustableAction { direction in
             session.nudgeMarker(index, bySeconds: direction == .increment ? 0.1 : -0.1)
         }

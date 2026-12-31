@@ -11,6 +11,7 @@ enum Theme {
     static let quietText = Color(red: 0.267, green: 0.322, blue: 0.373)
     static let wave = Color(red: 0.376, green: 0.443, blue: 0.282)
     static let light = Color(red: 0.561, green: 0.863, blue: 0.227)
+    static let brightLight = Color(red: 0.68, green: 0.98, blue: 0.35)
     static let named = Color(red: 0.106, green: 0.416, blue: 0.204)
     static let selection = LinearGradient(
         colors: [Color(red: 0.275, green: 0.337, blue: 0.173), segment], startPoint: .top, endPoint: .bottom)

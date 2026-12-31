@@ -7,7 +7,7 @@ struct StepTabs: View {
     var body: some View {
         HStack(spacing: 4) {
             Circle().frame(width: 12, height: 12)
-            unlit("REC")
+            tab("REC", .record)
             tab("MARK", .mark)
             tab("NAME", .name)
             unlit("BURN")
@@ -21,7 +21,7 @@ struct StepTabs: View {
     }
 
     @ViewBuilder private func tab(_ title: String, _ step: MixSession.Step) -> some View {
-        if session.open == nil {
+        if session.open == nil && step != .record {
             unlit(title)
         } else {
             let isCurrent = session.step == step

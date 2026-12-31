@@ -2,6 +2,7 @@ use "resources/fonts/DSEG7Classic-Bold.ttf"
 use "resources/fonts/Doto.ttf"
 
 import "resources/assets/play.svg" as playIcon
+import "resources/assets/pinstripes.svg" as pinstripes
 import "resources/assets/deck-level-left.svg" as levelLeft
 import "resources/assets/deck-level-right.svg" as levelRight
 
@@ -540,6 +541,38 @@ export DeckKeyLit = frame {
   }
 }
 
+export DeckKeyDown = frame : DeckKeyLit {
+  doc: "Play while it is playing. It stays pushed in until it stops.",
+  left: 0px,
+  top: 380px,
+  fill[0].linear-gradient.stops[0].color: rgb(79%, 79.4%, 79.4%),
+  fill[0].linear-gradient.stops[1].color: rgb(70%, 70.4%, 70.8%),
+  fill[0].linear-gradient.stops[2].color: rgb(59%, 59.4%, 60%),
+  fill[0].linear-gradient.stops[3].color: rgb(64%, 64.4%, 65%),
+  shadow[0].inner-shadow.blur-radius: 7px,
+  shadow[0].inner-shadow.color: rgb(0%, 0%, 0%, 60%),
+  shadow[0].inner-shadow.offset: [0px, 3px],
+  shadow[1]: .nil,
+  shadow[2]: .nil,
+
+  ledRow {
+    led {
+      fill[0].color: rgb(68%, 98%, 35%)
+    }
+
+    top: 8px
+  }
+
+  label {
+    top: 39px,
+    font-size: 13
+  }
+
+  glyphRow {
+    top: 19px
+  }
+}
+
 export DeckKeyRecord = frame {
   left: 480px,
   top: 260px,
@@ -641,93 +674,209 @@ export DeckKeyRecord = frame {
   }
 }
 
+export GelButton = frame {
+  doc: "Aqua push button for the sheet. Clear, except the one Return presses, which has a colour and pulses.",
+  left: 480px,
+  top: 380px,
+  width: 116px,
+  height: 34px,
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [
+        stop(0%, rgb(93%, 93%, 93%)),
+        stop(50%, rgb(86%, 86%, 86%)),
+        stop(100%, .white)
+      ]
+    }
+  },
+  border: rgb(48%, 48%, 48%),
+  shadow: {
+    drop-shadow: {
+      color: rgb(0%, 0%, 0%, 35%),
+      offset: point(0px, 2px),
+      blur-radius: 2px
+    }
+  },
+  corner-radius: 17px,
+  padding: [0px, 24px],
+  children: [shine, label],
+
+  shine = frame {
+    left: 8px,
+    top: 2px,
+    right: 8px,
+    height: 13px,
+    ignore-stack: .true,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, rgb(100%, 100%, 100%, 90%)),
+          stop(100%, rgb(100%, 100%, 100%, 15%))
+        ]
+      }
+    },
+    corner-radius: 6.5px
+  }
+
+  label = text {
+    fill: .black,
+    contents: "Cancel",
+    font-size: 21.5,
+    font-family: "Lucida Grande",
+    font-style: "Regular"
+  }
+}
+
 export DeckConfirm = frame {
-  doc: "Popup for a step that can’t be undone. The lit key is the one Return presses.",
+  doc: "Sheet that asks before burning, stopping a burn or removing a marker. It slides out from under the title bar, clear of the panel, so what it asks about stays in sight. Sizes follow figure 8-5 of Apple’s 2002 Aqua guidelines. Return presses the coloured button: red, or blue when it is the safe choice.",
   left: 0px,
   top: 720px,
   width: 840px,
   height: 564px,
-  fill: rgb(0%, 0%, 0%, 34.902%),
+  overflow: .clip,
   children: box,
 
   box = frame {
-    left: 190px,
-    top: 224px,
-    width: 460px,
-    height: 184px,
-    fill: rgb(92.549%, 92.9412%, 93.3333%),
-    border: rgb(40%, 41.1765%, 42.3529%),
+    left: 100px,
+    top: 0px,
+    width: 640px,
+    height: 180px,
+    fill: rgb(97%, 97%, 97%, 94%),
+    border: rgb(0%, 0%, 0%, 25%),
     shadow: {
       drop-shadow: {
-        color: rgb(0%, 0%, 0%, 45.098%),
-        offset: point(0px, 10px),
-        blur-radius: 28px
+        color: rgb(0%, 0%, 0%, 50%),
+        offset: point(0px, 8px),
+        blur-radius: 26px
       }
     },
-    corner-radius: 8px,
-    children: [question, consequence, keys],
+    children: [stripes, disc, question, consequence, keys],
+
+    stripes = frame {
+      left: 0px,
+      top: 0px,
+      right: 0px,
+      bottom: 0px,
+      overflow: .clip,
+      children: lines,
+
+      lines = asset {
+        left: 0px,
+        top: 0px,
+        width: 840px,
+        height: 540px,
+        contents: pinstripes
+      }
+    }
+
+    disc = frame {
+      doc: "Stands in for the app’s icon until it has one.",
+      left: 45px,
+      top: 30px,
+      width: 97px,
+      height: 97px,
+      fill: {
+        angular-gradient: {
+          at: point(50%, 50%),
+          angle: 25deg,
+          stops: [
+            stop(0%, rgb(53.7255%, 59.6078%, 72.9412%)),
+            stop(7.6923%, .white),
+            stop(15.3846%, rgb(65.8824%, 80%, 100%)),
+            stop(23.0769%, rgb(49.8039%, 94.902%, 92.549%)),
+            stop(30.7692%, rgb(100%, 96.0784%, 65.8824%)),
+            stop(38.4615%, rgb(98.8235%, 73.3333%, 91.7647%)),
+            stop(46.1538%, rgb(58.0392%, 59.6078%, 80.3922%)),
+            stop(53.8462%, rgb(85.098%, 88.6274%, 93.3333%)),
+            stop(61.5385%, .white),
+            stop(69.2308%, rgb(61.1765%, 68.6275%, 78.4314%)),
+            stop(76.9231%, rgb(47.451%, 54.1176%, 75.2941%)),
+            stop(84.6154%, rgb(71.7647%, 96.4706%, 100%)),
+            stop(92.3077%, .white),
+            stop(100%, rgb(53.7255%, 59.6078%, 72.9412%))
+          ]
+        }
+      },
+      border: rgb(45%, 45%, 45%),
+      shadow: {
+        drop-shadow: {
+          color: rgb(0%, 0%, 0%, 45%),
+          offset: point(0px, 3px),
+          blur-radius: 6px
+        }
+      },
+      corner-radius: 48.5px,
+      children: [hub, hole],
+
+      hub = frame {
+        left: 31px,
+        top: 31px,
+        width: 35px,
+        height: 35px,
+        fill: rgb(90%, 90%, 90%, 85%),
+        border: rgb(55%, 55%, 55%),
+        corner-radius: 17.5px
+      }
+
+      hole = frame {
+        left: 41px,
+        top: 41px,
+        width: 15px,
+        height: 15px,
+        fill: rgb(98%, 98%, 98%),
+        border: rgb(55%, 55%, 55%),
+        corner-radius: 7.5px
+      }
+    }
 
     question = text {
-      left: 24px,
-      top: 26px,
-      width: 412px,
-      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      left: 174px,
+      top: 25px,
+      width: 426px,
+      fill: .black,
       contents: "Burn “Summer Signal”?",
-      font-size: 18,
+      font-size: 21.5,
       font-family: "Lucida Grande",
-      font-style: "Bold",
-      align: .center
+      font-style: "Bold"
     }
 
     consequence = text {
-      left: 24px,
-      top: 58px,
-      width: 412px,
-      fill: rgb(8.6275%, 12.549%, 16.4706%),
+      left: 174px,
+      top: 66px,
+      width: 426px,
+      fill: .black,
       contents: "This disc can’t be erased or used again.",
-      font-size: 13,
+      font-size: 18.5,
       font-family: "Lucida Grande",
-      font-style: "Regular",
-      align: .center
+      font-style: "Regular"
     }
 
     keys = frame {
-      left: 24px,
-      top: 96px,
-      width: 412px,
-      height: 64px,
-      fill: rgb(44.3137%, 45.4902%, 46.6667%),
-      corner-radius: 6px,
+      left: 174px,
+      top: 113px,
+      width: 426px,
+      height: 34px,
+      layout: {
+        stack: {justify-content: .end, align-items: .center, item-gap: 20px}
+      },
       children: [cancel, proceed],
 
-      cancel = frame : DeckKey {
-        left: 2px,
-        top: 2px,
-        width: 203px,
-
-        label {
-          top: 21px,
-          contents: "Cancel",
-          font-size: 15
-        }
-
-        glyphRow {
-          display: .none
-        }
+      cancel = frame : GelButton {
+        width: .auto
       }
 
-      proceed = frame : DeckKeyLit {
-        left: 207px,
-        top: 2px,
-        width: 203px,
+      proceed = frame : GelButton {
+        width: .auto,
+        border[0].color: rgb(55%, 12%, 10%),
+        fill[0].linear-gradient.stops[0].color: rgb(93%, 45%, 42%),
+        fill[0].linear-gradient.stops[1].color: rgb(91%, 36%, 33%),
+        fill[0].linear-gradient.stops[2].color: rgb(100%, 74%, 69%),
 
         label {
-          top: 21px,
           contents: "Burn CD"
-        }
-
-        glyphRow {
-          display: .none
         }
       }
     }
