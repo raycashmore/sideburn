@@ -11,6 +11,7 @@ Record a mix together from whatever the Mac is playing, then burn it to an audio
 - Recordings stay on this Mac. Never commit audio.
 - Native Core Audio taps only; do not install an audio driver.
 - This repo is public. Keep family details and private Notion content out of it.
+- Before any command that burns or rehearses a disc, read `docs/burning-discs.md`.
 - For UI work, start with `Design/Sideburn/AGENTS.md`. After a UI change, run
   `scripts/screenshots.sh <folder>` and look at the pictures. Add new screens to
   `ScreenTests`, and replace `docs/app-marking.png` when the marking screen changes.
