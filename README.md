@@ -12,7 +12,7 @@ then burn the result to an audio CD.
 | Record what the Mac is playing | Works, from the command line |
 | Mark where tracks start | Works, in the app |
 | Name the songs | Works, in the app |
-| Burn an audio CD | Designed |
+| Burn an audio CD | In testing, from the command line |
 
 Sideburn records sound from any app into one lossless file. You keep hearing the
 music while it records, and the microphone stays off. Recordings stay on your Mac.
