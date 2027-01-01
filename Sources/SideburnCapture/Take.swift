@@ -20,6 +20,7 @@ final class Take: @unchecked Sendable {
     private var reportedDrops = 0
     private var peak: Float = 0
     private var recentPeak: Float = 0
+    private var levels = (left: Float(0), right: Float(0))
 
     init(
         master: MasterFile,
@@ -31,7 +32,7 @@ final class Take: @unchecked Sendable {
         self.onFailure = onFailure
 
         let timer = DispatchSource.makeTimerSource(queue: queue)
-        timer.schedule(deadline: .now(), repeating: 0.1)
+        timer.schedule(deadline: .now(), repeating: 0.05)
         timer.setEventHandler { [weak self] in self?.saveOrFail() }
         timer.resume()
         self.timer = timer
@@ -55,6 +56,16 @@ final class Take: @unchecked Sendable {
 
     func secondsSaved() -> Double {
         queue.sync { Double(master.framesWritten) / master.sampleRate }
+    }
+
+    /// How much is saved, and the levels since the last call.
+    func takeStatus(silence: RecordingStatus.Silence?) -> RecordingStatus {
+        queue.sync {
+            defer { levels = (0, 0) }
+            return RecordingStatus(
+                frames: master.framesWritten, sampleRate: master.sampleRate, left: levels.left, right: levels.right,
+                silence: levels.left > 0 || levels.right > 0 ? nil : silence)
+        }
     }
 
     /// The loudest sample since the last call.
@@ -91,7 +102,14 @@ final class Take: @unchecked Sendable {
 
     private func save() throws {
         try ring.drain { samples in
-            for sample in samples { recentPeak = max(recentPeak, abs(sample)) }
+            var left: Float = 0
+            var right: Float = 0
+            for index in stride(from: 0, to: samples.count, by: StereoRing.channels) {
+                left = max(left, abs(samples[index]))
+                right = max(right, abs(samples[index + 1]))
+            }
+            levels = (max(levels.left, left), max(levels.right, right))
+            recentPeak = max(recentPeak, left, right)
             peak = max(peak, recentPeak)
             try master.write(samples)
         }

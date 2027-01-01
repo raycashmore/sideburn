@@ -1,6 +1,14 @@
 use "resources/fonts/DSEG7Classic-Bold.ttf"
 use "resources/fonts/Doto.ttf"
 
+import "resources/assets/folder.svg" as folderIcon
+import "resources/assets/cross.svg" as crossIcon
+import "resources/assets/marker.svg" as markerIcon
+import "resources/assets/next.svg" as nextIcon
+import "resources/assets/previous.svg" as previousIcon
+import "resources/assets/stop.svg" as stopIcon
+import "resources/assets/disc.svg" as discIcon
+import "resources/assets/record.svg" as recordIcon
 import "resources/assets/play.svg" as playIcon
 import "resources/assets/pinstripes.svg" as pinstripes
 import "resources/assets/deck-level-left.svg" as levelLeft
@@ -880,5 +888,529 @@ export DeckConfirm = frame {
         }
       }
     }
+  }
+}
+
+export RecKeys = frame {
+  doc: "The keys for REC. Each step has its own keys, all one width. The first starts and the second is always Stop. None of them moves, appears or changes its words; a key that can’t be used is dimmed.",
+  left: 0px,
+  top: 1700px,
+  width: 528.67px,
+  height: 64px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [
+        stop(0%, rgb(29.4118%, 30.5882%, 31.7647%)),
+        stop(50%, rgb(44.3137%, 45.4902%, 46.6667%)),
+        stop(100%, rgb(58.8235%, 60%, 61.1765%))
+      ]
+    }
+  },
+  shadow: [
+    {
+      inner-shadow: {
+        color: rgb(0%, 0%, 0%, 50.1961%),
+        offset: point(0px, 1px),
+        blur-radius: 2px
+      }
+    },
+    {
+      drop-shadow: {
+        color: rgb(100%, 100%, 100%, 81.5686%),
+        offset: point(0px, 1px),
+        blur-radius: 0px
+      }
+    }
+  ],
+  corner-radius: 6px,
+  children: [record, stop, addMarker, open, recordDown],
+
+  record = frame : DeckKey {
+    left: 2px,
+    top: 2px,
+    width: 129.67px,
+
+    glyphRow {
+      glyph {
+        fill[0].color: rgb(70.1961%, 12.549%, 4.7059%),
+        contents: recordIcon
+      }
+    }
+
+    label {
+      contents: "Record"
+    }
+  }
+
+  stop = frame : DeckKey {
+    left: 133.67px,
+    top: 2px,
+    width: 129.67px,
+
+    glyphRow {
+      glyph {
+        contents: stopIcon
+      }
+    }
+
+    label {
+      contents: "Stop"
+    }
+  }
+
+  addMarker = frame : DeckKey {
+    left: 265.33px,
+    top: 2px,
+    width: 129.67px,
+
+    glyphRow {
+      glyph {
+        contents: markerIcon
+      }
+    }
+
+    label {
+      contents: "Add Marker"
+    }
+  }
+
+  open = frame : DeckKey {
+    left: 397px,
+    top: 2px,
+    width: 129.67px,
+
+    glyphRow {
+      glyph {
+        contents: folderIcon
+      }
+    }
+
+    label {
+      contents: "Open"
+    }
+  }
+
+  recordDown = frame : DeckKeyDown {
+    left: 2px,
+    top: 2px,
+    width: 129.67px,
+    display: .none,
+
+    glyphRow {
+      glyph {
+        fill[0].color: rgb(70.1961%, 12.549%, 4.7059%),
+        contents: recordIcon
+      }
+    }
+
+    ledRow {
+      led {
+        fill[0].color: rgb(100%, 23.1373%, 12.1569%)
+      }
+    }
+
+    label {
+      contents: "Record"
+    }
+  }
+}
+
+export RecKeysReady = frame : RecKeys {
+  doc: "Before recording.",
+  top: 1812px,
+
+  stop {
+    glyphRow {
+      opacity: 0.5
+    }
+
+    label {
+      opacity: 0.5
+    }
+  }
+
+  addMarker {
+    glyphRow {
+      opacity: 0.5
+    }
+
+    label {
+      opacity: 0.5
+    }
+  }
+}
+
+export RecKeysRecording = frame : RecKeys {
+  doc: "Record stays pushed in, with a red light, until Stop.",
+  top: 1924px,
+
+  record {
+    display: .none
+  }
+
+  open {
+    glyphRow {
+      opacity: 0.5
+    }
+
+    label {
+      opacity: 0.5
+    }
+  }
+
+  recordDown {
+    display: .visible
+  }
+}
+
+export MarkKeys = frame {
+  doc: "The keys for MARK.",
+  left: 0px,
+  top: 2036px,
+  width: 792px,
+  height: 64px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [
+        stop(0%, rgb(29.4118%, 30.5882%, 31.7647%)),
+        stop(50%, rgb(44.3137%, 45.4902%, 46.6667%)),
+        stop(100%, rgb(58.8235%, 60%, 61.1765%))
+      ]
+    }
+  },
+  shadow: [
+    {
+      inner-shadow: {
+        color: rgb(0%, 0%, 0%, 50.1961%),
+        offset: point(0px, 1px),
+        blur-radius: 2px
+      }
+    },
+    {
+      drop-shadow: {
+        color: rgb(100%, 100%, 100%, 81.5686%),
+        offset: point(0px, 1px),
+        blur-radius: 0px
+      }
+    }
+  ],
+  corner-radius: 6px,
+  children: [play, stop, previous, next, addMarker, removeMarker],
+
+  play = frame : DeckKey {
+    left: 2px,
+    top: 2px,
+    width: 129.67px,
+
+    glyphRow {
+      glyph {
+        contents: playIcon
+      }
+    }
+
+    label {
+      contents: "Play"
+    }
+  }
+
+  stop = frame : DeckKey {
+    left: 133.67px,
+    top: 2px,
+    width: 129.67px,
+
+    glyphRow {
+      glyph {
+        contents: stopIcon
+      }
+    }
+
+    label {
+      contents: "Stop"
+    }
+  }
+
+  previous = frame : DeckKey {
+    left: 265.33px,
+    top: 2px,
+    width: 129.67px,
+
+    glyphRow {
+      glyph {
+        contents: previousIcon
+      }
+    }
+
+    label {
+      contents: "Previous"
+    }
+  }
+
+  next = frame : DeckKey {
+    left: 397px,
+    top: 2px,
+    width: 129.67px,
+
+    glyphRow {
+      glyph {
+        contents: nextIcon
+      }
+    }
+
+    label {
+      contents: "Next"
+    }
+  }
+
+  addMarker = frame : DeckKey {
+    left: 528.67px,
+    top: 2px,
+    width: 129.67px,
+
+    glyphRow {
+      glyph {
+        contents: markerIcon
+      }
+    }
+
+    label {
+      contents: "Add Marker"
+    }
+  }
+
+  removeMarker = frame : DeckKey {
+    left: 660.34px,
+    top: 2px,
+    width: 129.67px,
+
+    glyphRow {
+      glyph {
+        contents: crossIcon
+      }
+    }
+
+    label {
+      contents: "Remove Marker"
+    }
+  }
+}
+
+export NameKeys = frame {
+  doc: "The keys for NAME.",
+  left: 0px,
+  top: 2148px,
+  width: 528.67px,
+  height: 64px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [
+        stop(0%, rgb(29.4118%, 30.5882%, 31.7647%)),
+        stop(50%, rgb(44.3137%, 45.4902%, 46.6667%)),
+        stop(100%, rgb(58.8235%, 60%, 61.1765%))
+      ]
+    }
+  },
+  shadow: [
+    {
+      inner-shadow: {
+        color: rgb(0%, 0%, 0%, 50.1961%),
+        offset: point(0px, 1px),
+        blur-radius: 2px
+      }
+    },
+    {
+      drop-shadow: {
+        color: rgb(100%, 100%, 100%, 81.5686%),
+        offset: point(0px, 1px),
+        blur-radius: 0px
+      }
+    }
+  ],
+  corner-radius: 6px,
+  children: [play, stop, previous, next],
+
+  play = frame : DeckKey {
+    left: 2px,
+    top: 2px,
+    width: 129.67px,
+
+    glyphRow {
+      glyph {
+        contents: playIcon
+      }
+    }
+
+    label {
+      contents: "Play"
+    }
+  }
+
+  stop = frame : DeckKey {
+    left: 133.67px,
+    top: 2px,
+    width: 129.67px,
+
+    glyphRow {
+      glyph {
+        contents: stopIcon
+      }
+    }
+
+    label {
+      contents: "Stop"
+    }
+  }
+
+  previous = frame : DeckKey {
+    left: 265.33px,
+    top: 2px,
+    width: 129.67px,
+
+    glyphRow {
+      glyph {
+        contents: previousIcon
+      }
+    }
+
+    label {
+      contents: "Previous"
+    }
+  }
+
+  next = frame : DeckKey {
+    left: 397px,
+    top: 2px,
+    width: 129.67px,
+
+    glyphRow {
+      glyph {
+        contents: nextIcon
+      }
+    }
+
+    label {
+      contents: "Next"
+    }
+  }
+}
+
+export BurnKeys = frame {
+  doc: "The keys for BURN.",
+  left: 0px,
+  top: 2260px,
+  width: 265.33px,
+  height: 64px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [
+        stop(0%, rgb(29.4118%, 30.5882%, 31.7647%)),
+        stop(50%, rgb(44.3137%, 45.4902%, 46.6667%)),
+        stop(100%, rgb(58.8235%, 60%, 61.1765%))
+      ]
+    }
+  },
+  shadow: [
+    {
+      inner-shadow: {
+        color: rgb(0%, 0%, 0%, 50.1961%),
+        offset: point(0px, 1px),
+        blur-radius: 2px
+      }
+    },
+    {
+      drop-shadow: {
+        color: rgb(100%, 100%, 100%, 81.5686%),
+        offset: point(0px, 1px),
+        blur-radius: 0px
+      }
+    }
+  ],
+  corner-radius: 6px,
+  children: [burn, stop, burnDown],
+
+  burn = frame : DeckKey {
+    left: 2px,
+    top: 2px,
+    width: 129.67px,
+
+    glyphRow {
+      glyph {
+        contents: discIcon
+      }
+    }
+
+    label {
+      contents: "Burn CD"
+    }
+  }
+
+  stop = frame : DeckKey {
+    left: 133.67px,
+    top: 2px,
+    width: 129.67px,
+
+    glyphRow {
+      glyph {
+        contents: stopIcon
+      }
+    }
+
+    label {
+      contents: "Stop"
+    }
+  }
+
+  burnDown = frame : DeckKeyDown {
+    left: 2px,
+    top: 2px,
+    width: 129.67px,
+    display: .none,
+
+    ledRow {
+      led {
+        fill[0].color: rgb(100%, 23.1373%, 12.1569%)
+      }
+    }
+
+    glyphRow {
+      glyph {
+        contents: discIcon
+      }
+    }
+
+    label {
+      contents: "Burn CD"
+    }
+  }
+}
+
+export BurnKeysReady = frame : BurnKeys {
+  doc: "Before burning.",
+  top: 2372px,
+
+  stop {
+    glyphRow {
+      opacity: 0.5
+    }
+
+    label {
+      opacity: 0.5
+    }
+  }
+}
+
+export BurnKeysBurning = frame : BurnKeys {
+  doc: "Burn CD stays pushed in, with a red light, until the disc is done.",
+  top: 2484px,
+
+  burn {
+    display: .none
+  }
+
+  burnDown {
+    display: .visible
   }
 }

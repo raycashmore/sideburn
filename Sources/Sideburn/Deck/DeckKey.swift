@@ -1,35 +1,36 @@
 import SwiftUI
 
-/// A brushed metal key, with a light that can be on. It can also stay pushed in, with a brighter light.
+/// A brushed metal key, which can stay pushed in with its light on.
 struct DeckKey: View {
     private let title: String
     private let glyph: String
-    private let isLit: Bool
     private let isDown: Bool
+    private let isRed: Bool
     private let action: () -> Void
 
-    init(_ title: String, glyph: String, isLit: Bool = false, isDown: Bool = false, action: @escaping () -> Void) {
+    init(_ title: String, glyph: String, isDown: Bool = false, isRed: Bool = false, action: @escaping () -> Void) {
         self.title = title
         self.glyph = glyph
-        self.isLit = isLit
         self.isDown = isDown
+        self.isRed = isRed
         self.action = action
     }
 
     var body: some View {
         Button(title, action: action)
-            .buttonStyle(DeckKeyStyle(glyph: glyph, isLit: isLit, isDown: isDown))
+            .buttonStyle(DeckKeyStyle(glyph: glyph, isDown: isDown, isRed: isRed))
             .accessibilityAddTraits(isDown ? .isSelected : [])
     }
 }
 
 private struct DeckKeyStyle: ButtonStyle {
     let glyph: String
-    let isLit: Bool
     let isDown: Bool
+    let isRed: Bool
     @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
+        let light = isRed ? Theme.redLight : Theme.brightLight
         let isIn = configuration.isPressed || isDown
         return ZStack(alignment: .top) {
             RoundedRectangle(cornerRadius: 4)
@@ -40,18 +41,19 @@ private struct DeckKeyStyle: ButtonStyle {
                 .overlay(alignment: .bottom) { Rectangle().fill(.black.opacity(0.22)).frame(height: 1) }
                 .clipShape(.rect(cornerRadius: 4))
                 .shadow(color: .black.opacity(isIn ? 0 : 0.44), radius: 1, y: 1)
-            if (isLit || isDown) && isEnabled {
+            if isDown && isEnabled {
                 RoundedRectangle(cornerRadius: 2)
-                    .fill(isDown ? Theme.brightLight : Theme.light)
+                    .fill(light)
                     .frame(width: 36, height: 5)
-                    .shadow(color: Theme.light.opacity(isDown ? 1 : 0.7), radius: isDown ? 6 : 3.5)
-                    .offset(y: isIn ? 8 : 6)
+                    .shadow(color: light, radius: 6)
+                    .offset(y: 8)
             }
             Group {
                 Theme.artwork(glyph)
                     .renderingMode(.template)
                     .resizable()
                     .frame(width: 26, height: 26)
+                    .foregroundStyle(isRed ? Theme.red : Theme.text)
                     .offset(y: 15)
                     .accessibilityHidden(true)
                 configuration.label
@@ -66,7 +68,7 @@ private struct DeckKeyStyle: ButtonStyle {
             .opacity(isEnabled ? 1 : 0.5)
         }
         .foregroundStyle(Theme.text)
-        .frame(height: 72)
+        .frame(width: KeyRow<EmptyView>.keyWidth, height: 72)
         .contentShape(.rect)
     }
 
@@ -77,14 +79,15 @@ private struct DeckKeyStyle: ButtonStyle {
     }
 }
 
-/// The dark well the keys sit in.
+/// The dark well the keys sit in. Six keys fill the deck. Fewer leave bare metal beside them.
 struct KeyRow<Keys: View>: View {
+    static var keyWidth: CGFloat { (792 - 2 * 2 - 5 * 2) / 6 }
     @ViewBuilder let keys: Keys
 
     var body: some View {
         HStack(spacing: 2) { keys }
             .padding(2)
-            .frame(width: 792, height: 76)
+            .frame(height: 76)
             .background(
                 LinearGradient(
                     colors: [Color(white: 0.306), Color(white: 0.455), Color(white: 0.6)],

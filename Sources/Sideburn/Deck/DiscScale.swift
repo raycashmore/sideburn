@@ -5,6 +5,7 @@ import SwiftUI
 struct DiscScale: View {
     let mix: Mix?
     let selected: Int
+    var isRecording = false
 
     private let width: CGFloat = 752
     private let minutes = 80
@@ -33,17 +34,23 @@ struct DiscScale: View {
         let blockWidth = max(2, x(mix.lengthInSeconds(of: index)) - gap)
         let isSelected = index == selected
         return RoundedRectangle(cornerRadius: 2)
-            .fill(isSelected ? Theme.ink : Theme.segment.opacity(0.25))
+            .fill(fill(isSelected: isSelected))
             .overlay {
                 // A very short track has no room for its number.
                 if blockWidth >= 12 {
                     Text("\(index + 1)")
                         .font(Theme.label(14, bold: true))
-                        .foregroundStyle(isSelected ? Theme.lcdPaper : Theme.ink)
+                        .foregroundStyle(isSelected || isRecording ? Theme.lcdPaper : Theme.ink)
                 }
             }
             .frame(width: blockWidth, height: 20)
             .at(x(mix.seconds(mix.tracks[index].start)), 0)
+    }
+
+    /// While recording, what is saved is dark and the track going down is red.
+    private func fill(isSelected: Bool) -> Color {
+        if isRecording { return isSelected ? Theme.red : Theme.ink }
+        return isSelected ? Theme.ink : Theme.segment.opacity(0.25)
     }
 
     private func x(_ seconds: Double) -> CGFloat { width * seconds / Double(minutes * 60) }

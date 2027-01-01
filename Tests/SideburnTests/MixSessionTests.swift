@@ -150,8 +150,9 @@ import Testing
         session.show(.record)
         #expect(!undo.canUndo, "The markers are out of sight")
         #expect(starts == [0, 10])
+        #expect(session.shown == nil, "Record starts a new recording, so the deck is blank")
         session.show(.name)
-        #expect(session.open?.name == "take")
+        #expect(session.shown?.name == "take")
 
         session.show(.record)
         try await openRecording("second")

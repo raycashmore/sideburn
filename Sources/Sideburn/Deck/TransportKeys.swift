@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The same keys in the same places for every step, as on a real deck. Play stays pushed in while it is playing.
+/// The keys for listening, and for changing markers while marking. Play stays pushed in while it is playing.
 struct TransportKeys: View {
     let session: MixSession
 
@@ -21,11 +21,13 @@ struct TransportKeys: View {
                 .keyboardShortcut(isMarking ? KeyboardShortcut(.leftArrow, modifiers: []) : nil)
             DeckKey("Next", glyph: "next") { session.next() }
                 .keyboardShortcut(isMarking ? KeyboardShortcut(.rightArrow, modifiers: []) : nil)
-            DeckKey("Add Marker", glyph: "marker") { session.addMarker() }
-                .disabled(!isMarking || !session.canAddMarker)
-            DeckKey("Remove Marker", glyph: "cross") { session.askToRemoveMarker() }
-                .keyboardShortcut(isMarking ? KeyboardShortcut(Self.deleteKey, modifiers: []) : nil)
-                .disabled(!isMarking || session.selected == 0)
+            if isMarking {
+                DeckKey("Add Marker", glyph: "marker") { session.addMarker() }
+                    .disabled(!session.canAddMarker)
+                DeckKey("Remove Marker", glyph: "cross") { session.askToRemoveMarker() }
+                    .keyboardShortcut(Self.deleteKey, modifiers: [])
+                    .disabled(session.selected == 0)
+            }
         }
     }
 }

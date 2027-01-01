@@ -4,9 +4,11 @@ import SwiftUI
 struct StepTabs: View {
     let session: MixSession
 
+    private var isRecording: Bool { session.live?.isRunning == true }
+
     var body: some View {
         HStack(spacing: 4) {
-            Circle().frame(width: 12, height: 12)
+            Circle().fill(isRecording ? Theme.red : Theme.segment.opacity(0.5)).frame(width: 12, height: 12)
             tab("REC", .record)
             tab("MARK", .mark)
             tab("NAME", .name)
@@ -21,7 +23,7 @@ struct StepTabs: View {
     }
 
     @ViewBuilder private func tab(_ title: String, _ step: MixSession.Step) -> some View {
-        if session.open == nil && step != .record {
+        if (session.open == nil || session.live != nil) && step != .record {
             unlit(title)
         } else {
             let isCurrent = session.step == step
@@ -30,7 +32,7 @@ struct StepTabs: View {
             } label: {
                 word(title)
                     .foregroundStyle(isCurrent ? Theme.lcdPaper : Theme.ink)
-                    .background(isCurrent ? Theme.ink : .clear, in: .rect(cornerRadius: 4))
+                    .background(isCurrent ? (isRecording ? Theme.red : Theme.ink) : .clear, in: .rect(cornerRadius: 4))
                     .contentShape(.rect)
             }
             .buttonStyle(.plain)

@@ -2,21 +2,12 @@ use "resources/fonts/DSEG7Classic-Bold.ttf"
 use "resources/fonts/Doto.ttf"
 
 import "blocks/AquaParts.elyx" as parts
-import "resources/assets/play.svg" as playIcon
-import "resources/assets/stop.svg" as stopIcon
 import "blocks/DeckParts.elyx" as deck
-import "resources/assets/pause.svg" as pauseIcon
 import "resources/assets/marker.svg" as markerIcon
-import "resources/assets/back.svg" as backIcon
-import "resources/assets/previous.svg" as previousIcon
-import "resources/assets/next.svg" as nextIcon
-import "resources/assets/check.svg" as checkIcon
-import "resources/assets/record.svg" as recordIcon
 import "resources/assets/disc.svg" as discIcon
-import "resources/assets/cross.svg" as crossIcon
-import "resources/assets/names.svg" as namesIcon
-import "resources/assets/folder.svg" as folderIcon
-import "resources/assets/clock.svg" as clockIcon
+import "resources/assets/record.svg" as recordIcon
+import "resources/assets/back.svg" as backIcon
+import "resources/assets/check.svg" as checkIcon
 import "resources/assets/brushed.svg" as brushedTexture
 import "resources/assets/deck-level-none.svg" as levelNone
 import "resources/assets/deck-waveform-mix.svg" as waveMix
@@ -95,9 +86,7 @@ export DeckStandby = frame {
       }
 
       detail {
-        top: 106px,
-        contents: "Then play a song in any app.",
-        font-size: 14
+        display: .none
       }
 
       leftLabel {
@@ -293,76 +282,14 @@ export DeckStandby = frame {
     }
   }
 
-  keys = frame {
+  keys = frame : deck.RecKeysReady {
     left: 24px,
-    top: 256px,
-    width: 792px,
-    height: 64px,
-    fill: {
-      linear-gradient: {
-        angle: 180deg,
-        stops: [
-          stop(0%, rgb(29.4118%, 30.5882%, 31.7647%)),
-          stop(50%, rgb(44.3137%, 45.4902%, 46.6667%)),
-          stop(100%, rgb(58.8235%, 60%, 61.1765%))
-        ]
-      }
-    },
-    shadow: [
-      {
-        inner-shadow: {
-          color: rgb(0%, 0%, 0%, 50.1961%),
-          offset: point(0px, 1px),
-          blur-radius: 2px
-        }
-      },
-      {
-        drop-shadow: {
-          color: rgb(100%, 100%, 100%, 81.5686%),
-          offset: point(0px, 1px),
-          blur-radius: 0px
-        }
-      }
-    ],
-    corner-radius: 6px,
-    children: [openMix, record],
-
-    openMix = frame : deck.DeckKey {
-      left: 2px,
-      top: 2px,
-      width: 178px,
-
-      glyphRow {
-        glyph {
-          contents: folderIcon
-        }
-      }
-
-      label {
-        contents: "Open a Mix"
-      }
-    }
-
-    record = frame : deck.DeckKeyRecord {
-      left: 182px,
-      top: 2px,
-      width: 608px,
-
-      glyphRow {
-        glyph {
-          contents: recordIcon
-        }
-      }
-
-      label {
-        contents: "Record"
-      }
-    }
+    top: 256px
   }
 }
 
 export DeckRecording = frame {
-  doc: "2. Recording together. Press New Track when the next song starts.",
+  doc: "2. Recording together. Press Add Marker when the next song starts.",
   left: 1160px,
   top: 0px,
   width: 840px,
@@ -443,7 +370,7 @@ export DeckRecording = frame {
       }
 
       detail {
-        contents: "57:32 left on the disc"
+        contents: "57:29 left on the disc"
       }
 
       message {
@@ -725,92 +652,14 @@ export DeckRecording = frame {
     }
   }
 
-  keys = frame {
+  keys = frame : deck.RecKeysRecording {
     left: 24px,
-    top: 256px,
-    width: 792px,
-    height: 64px,
-    fill: {
-      linear-gradient: {
-        angle: 180deg,
-        stops: [
-          stop(0%, rgb(29.4118%, 30.5882%, 31.7647%)),
-          stop(50%, rgb(44.3137%, 45.4902%, 46.6667%)),
-          stop(100%, rgb(58.8235%, 60%, 61.1765%))
-        ]
-      }
-    },
-    shadow: [
-      {
-        inner-shadow: {
-          color: rgb(0%, 0%, 0%, 50.1961%),
-          offset: point(0px, 1px),
-          blur-radius: 2px
-        }
-      },
-      {
-        drop-shadow: {
-          color: rgb(100%, 100%, 100%, 81.5686%),
-          offset: point(0px, 1px),
-          blur-radius: 0px
-        }
-      }
-    ],
-    corner-radius: 6px,
-    children: [stop, pause, newTrack],
-
-    stop = frame : deck.DeckKey {
-      left: 2px,
-      top: 2px,
-      width: 138px,
-
-      glyphRow {
-        glyph {
-          contents: stopIcon
-        }
-      }
-
-      label {
-        contents: "Stop"
-      }
-    }
-
-    pause = frame : deck.DeckKey {
-      left: 142px,
-      top: 2px,
-      width: 138px,
-
-      glyphRow {
-        glyph {
-          contents: pauseIcon
-        }
-      }
-
-      label {
-        contents: "Pause"
-      }
-    }
-
-    newTrack = frame : deck.DeckKeyLit {
-      left: 282px,
-      top: 2px,
-      width: 508px,
-
-      glyphRow {
-        glyph {
-          contents: markerIcon
-        }
-      }
-
-      label {
-        contents: "New Track"
-      }
-    }
+    top: 256px
   }
 }
 
 DeckNoSound = frame {
-  doc: "If the music goes silent. Appears after five seconds, because macOS gives no other warning.",
+  doc: "If the music goes silent. Appears after five seconds, because macOS gives no other warning. When no app is playing, it says “No app is playing” instead.",
   left: 2320px,
   top: 0px,
   width: 840px,
@@ -899,7 +748,7 @@ DeckNoSound = frame {
       }
 
       detail {
-        contents: "Is something playing? Some apps block recording."
+        contents: "Blocked by the app or Privacy settings?"
       }
 
       message {
@@ -1185,87 +1034,9 @@ DeckNoSound = frame {
     }
   }
 
-  keys = frame {
+  keys = frame : deck.RecKeysRecording {
     left: 24px,
-    top: 256px,
-    width: 792px,
-    height: 64px,
-    fill: {
-      linear-gradient: {
-        angle: 180deg,
-        stops: [
-          stop(0%, rgb(29.4118%, 30.5882%, 31.7647%)),
-          stop(50%, rgb(44.3137%, 45.4902%, 46.6667%)),
-          stop(100%, rgb(58.8235%, 60%, 61.1765%))
-        ]
-      }
-    },
-    shadow: [
-      {
-        inner-shadow: {
-          color: rgb(0%, 0%, 0%, 50.1961%),
-          offset: point(0px, 1px),
-          blur-radius: 2px
-        }
-      },
-      {
-        drop-shadow: {
-          color: rgb(100%, 100%, 100%, 81.5686%),
-          offset: point(0px, 1px),
-          blur-radius: 0px
-        }
-      }
-    ],
-    corner-radius: 6px,
-    children: [stop, pause, newTrack],
-
-    stop = frame : deck.DeckKey {
-      left: 2px,
-      top: 2px,
-      width: 138px,
-
-      glyphRow {
-        glyph {
-          contents: stopIcon
-        }
-      }
-
-      label {
-        contents: "Stop"
-      }
-    }
-
-    pause = frame : deck.DeckKey {
-      left: 142px,
-      top: 2px,
-      width: 138px,
-
-      glyphRow {
-        glyph {
-          contents: pauseIcon
-        }
-      }
-
-      label {
-        contents: "Pause"
-      }
-    }
-
-    newTrack = frame : deck.DeckKeyLit {
-      left: 282px,
-      top: 2px,
-      width: 508px,
-
-      glyphRow {
-        glyph {
-          contents: markerIcon
-        }
-      }
-
-      label {
-        contents: "New Track"
-      }
-    }
+    top: 256px
   }
 }
 
@@ -1703,135 +1474,9 @@ export DeckMarkers = frame {
     }
   }
 
-  keys = frame {
+  keys = frame : deck.MarkKeys {
     left: 24px,
-    top: 256px,
-    width: 792px,
-    height: 64px,
-    fill: {
-      linear-gradient: {
-        angle: 180deg,
-        stops: [
-          stop(0%, rgb(29.4118%, 30.5882%, 31.7647%)),
-          stop(50%, rgb(44.3137%, 45.4902%, 46.6667%)),
-          stop(100%, rgb(58.8235%, 60%, 61.1765%))
-        ]
-      }
-    },
-    shadow: [
-      {
-        inner-shadow: {
-          color: rgb(0%, 0%, 0%, 50.1961%),
-          offset: point(0px, 1px),
-          blur-radius: 2px
-        }
-      },
-      {
-        drop-shadow: {
-          color: rgb(100%, 100%, 100%, 81.5686%),
-          offset: point(0px, 1px),
-          blur-radius: 0px
-        }
-      }
-    ],
-    corner-radius: 6px,
-    children: [play, stop, previous, next, addMarker, removeMarker],
-
-    play = frame : deck.DeckKey {
-      left: 2px,
-      top: 2px,
-      width: 130px,
-
-      glyphRow {
-        glyph {
-          contents: playIcon
-        }
-      }
-
-      label {
-        contents: "Play"
-      }
-    }
-
-    stop = frame : deck.DeckKey {
-      left: 134px,
-      top: 2px,
-      width: 130px,
-
-      glyphRow {
-        glyph {
-          contents: stopIcon
-        }
-      }
-
-      label {
-        contents: "Stop"
-      }
-    }
-
-    previous = frame : deck.DeckKey {
-      left: 266px,
-      top: 2px,
-      width: 129px,
-
-      glyphRow {
-        glyph {
-          contents: previousIcon
-        }
-      }
-
-      label {
-        contents: "Previous"
-      }
-    }
-
-    next = frame : deck.DeckKey {
-      left: 397px,
-      top: 2px,
-      width: 129px,
-
-      glyphRow {
-        glyph {
-          contents: nextIcon
-        }
-      }
-
-      label {
-        contents: "Next"
-      }
-    }
-
-    addMarker = frame : deck.DeckKey {
-      left: 528px,
-      top: 2px,
-      width: 130px,
-
-      glyphRow {
-        glyph {
-          contents: markerIcon
-        }
-      }
-
-      label {
-        contents: "Add Marker"
-      }
-    }
-
-    removeMarker = frame : deck.DeckKey {
-      left: 660px,
-      top: 2px,
-      width: 130px,
-
-      glyphRow {
-        glyph {
-          contents: crossIcon
-        }
-      }
-
-      label {
-        contents: "Remove Marker"
-      }
-    }
+    top: 256px
   }
 
   panel = frame {
@@ -2674,103 +2319,9 @@ export DeckNames = frame {
     }
   }
 
-  keys = frame {
+  keys = frame : deck.NameKeys {
     left: 24px,
-    top: 256px,
-    width: 792px,
-    height: 64px,
-    fill: {
-      linear-gradient: {
-        angle: 180deg,
-        stops: [
-          stop(0%, rgb(29.4118%, 30.5882%, 31.7647%)),
-          stop(50%, rgb(44.3137%, 45.4902%, 46.6667%)),
-          stop(100%, rgb(58.8235%, 60%, 61.1765%))
-        ]
-      }
-    },
-    shadow: [
-      {
-        inner-shadow: {
-          color: rgb(0%, 0%, 0%, 50.1961%),
-          offset: point(0px, 1px),
-          blur-radius: 2px
-        }
-      },
-      {
-        drop-shadow: {
-          color: rgb(100%, 100%, 100%, 81.5686%),
-          offset: point(0px, 1px),
-          blur-radius: 0px
-        }
-      }
-    ],
-    corner-radius: 6px,
-    children: [play, wrong, right, later],
-
-    play = frame : deck.DeckKey {
-      left: 2px,
-      top: 2px,
-      width: 138px,
-
-      glyphRow {
-        glyph {
-          contents: playIcon
-        }
-      }
-
-      label {
-        contents: "Play"
-      }
-    }
-
-    wrong = frame : deck.DeckKey {
-      left: 142px,
-      top: 2px,
-      width: 168px,
-
-      glyphRow {
-        glyph {
-          contents: crossIcon
-        }
-      }
-
-      label {
-        contents: "Not This Song"
-      }
-    }
-
-    right = frame : deck.DeckKeyLit {
-      left: 312px,
-      top: 2px,
-      width: 330px,
-
-      glyphRow {
-        glyph {
-          contents: checkIcon
-        }
-      }
-
-      label {
-        contents: "That’s It"
-      }
-    }
-
-    later = frame : deck.DeckKey {
-      left: 644px,
-      top: 2px,
-      width: 146px,
-
-      glyphRow {
-        glyph {
-          contents: clockIcon
-        }
-      }
-
-      label {
-        contents: "Finish Later"
-      }
-    }
+    top: 256px
   }
 
   panel = frame {
@@ -3600,87 +3151,9 @@ export DeckReady = frame {
     }
   }
 
-  keys = frame {
+  keys = frame : deck.BurnKeysReady {
     left: 24px,
-    top: 256px,
-    width: 792px,
-    height: 64px,
-    fill: {
-      linear-gradient: {
-        angle: 180deg,
-        stops: [
-          stop(0%, rgb(29.4118%, 30.5882%, 31.7647%)),
-          stop(50%, rgb(44.3137%, 45.4902%, 46.6667%)),
-          stop(100%, rgb(58.8235%, 60%, 61.1765%))
-        ]
-      }
-    },
-    shadow: [
-      {
-        inner-shadow: {
-          color: rgb(0%, 0%, 0%, 50.1961%),
-          offset: point(0px, 1px),
-          blur-radius: 2px
-        }
-      },
-      {
-        drop-shadow: {
-          color: rgb(100%, 100%, 100%, 81.5686%),
-          offset: point(0px, 1px),
-          blur-radius: 0px
-        }
-      }
-    ],
-    corner-radius: 6px,
-    children: [editMarkers, editNames, burn],
-
-    editMarkers = frame : deck.DeckKey {
-      left: 2px,
-      top: 2px,
-      width: 148px,
-
-      glyphRow {
-        glyph {
-          contents: markerIcon
-        }
-      }
-
-      label {
-        contents: "Edit Markers"
-      }
-    }
-
-    editNames = frame : deck.DeckKey {
-      left: 152px,
-      top: 2px,
-      width: 148px,
-
-      glyphRow {
-        glyph {
-          contents: namesIcon
-        }
-      }
-
-      label {
-        contents: "Edit Names"
-      }
-    }
-
-    burn = frame : deck.DeckKeyLit {
-      left: 302px,
-      top: 2px,
-      width: 488px,
-
-      glyphRow {
-        glyph {
-          contents: discIcon
-        }
-      }
-
-      label {
-        contents: "Burn CD"
-      }
-    }
+    top: 256px
   }
 
   panel = frame {
@@ -4632,55 +4105,9 @@ export DeckBurning = frame {
     }
   }
 
-  keys = frame {
+  keys = frame : deck.BurnKeysBurning {
     left: 24px,
-    top: 256px,
-    width: 200px,
-    height: 64px,
-    fill: {
-      linear-gradient: {
-        angle: 180deg,
-        stops: [
-          stop(0%, rgb(29.4118%, 30.5882%, 31.7647%)),
-          stop(50%, rgb(44.3137%, 45.4902%, 46.6667%)),
-          stop(100%, rgb(58.8235%, 60%, 61.1765%))
-        ]
-      }
-    },
-    shadow: [
-      {
-        inner-shadow: {
-          color: rgb(0%, 0%, 0%, 50.1961%),
-          offset: point(0px, 1px),
-          blur-radius: 2px
-        }
-      },
-      {
-        drop-shadow: {
-          color: rgb(100%, 100%, 100%, 81.5686%),
-          offset: point(0px, 1px),
-          blur-radius: 0px
-        }
-      }
-    ],
-    corner-radius: 6px,
-    children: stop,
-
-    stop = frame : deck.DeckKey {
-      left: 2px,
-      top: 2px,
-      width: 196px,
-
-      glyphRow {
-        glyph {
-          contents: stopIcon
-        }
-      }
-
-      label {
-        contents: "Stop Burning"
-      }
-    }
+    top: 256px
   }
 
   panel = frame {

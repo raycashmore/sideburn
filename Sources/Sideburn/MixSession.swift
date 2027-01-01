@@ -1,5 +1,6 @@
 import AppKit
 import Observation
+import SideburnCapture
 import SideburnMix
 import UniformTypeIdentifiers
 
@@ -22,6 +23,10 @@ final class MixSession {
     }
 
     private(set) var open: OpenMix?
+    /// The mix being recorded. The one that was open stays until this one is ready to mark.
+    private(set) var live: LiveRecording?
+    /// The open mix, except on REC. That is always a blank deck, because Record starts a new recording.
+    var shown: OpenMix? { step == .record ? nil : open }
     private(set) var isReading = false
     /// An unsaved change matters more than anything else the display could say.
     var problem: Problem? { saveFailure ?? notice }
@@ -40,51 +45,113 @@ final class MixSession {
     /// The marker being moved, and where it was.
     @ObservationIgnored private var move: (index: Int, start: Int64)?
 
+    /// Recording can fail before it has finished starting.
+    @ObservationIgnored private var failureWhileStarting: Error?
+    @ObservationIgnored private let recordings: URL
+    @ObservationIgnored private let makeRecorder: LiveRecording.MakeRecorder
+
+    init(
+        recordings: URL = MixSession.recordingsFolder,
+        makeRecorder: @escaping LiveRecording.MakeRecorder = { Recorder(url: $0, report: { _ in }, onFailure: $1) }
+    ) {
+        self.recordings = recordings
+        self.makeRecorder = makeRecorder
+    }
+
+    // MARK: Recording
+
+    func record() {
+        guard live == nil, !isReading, step == .record, saveUnsavedChange() else { return }
+        open?.player.stop()
+        notice = nil
+        let live = LiveRecording(in: recordings, makeRecorder: makeRecorder) { [weak self] in
+            self?.stopRecording(after: $0)
+        }
+        self.live = live
+        failureWhileStarting = nil
+        Task {
+            do {
+                try await live.start()
+                if let failureWhileStarting { stopRecording(after: failureWhileStarting) }
+            } catch {
+                self.live = nil
+                notice = Problem(headline: "CAN'T RECORD", detail: error.localizedDescription)
+            }
+        }
+    }
+
+    /// Saves the recording and opens it for marking.
+    func stopRecording() { stopRecording(after: nil) }
+
+    private func stopRecording(after failure: Error?) {
+        guard let live, !isReading else { return }
+        guard live.isRunning else {
+            failureWhileStarting = failure
+            return
+        }
+        isReading = true
+        Task {
+            let problem = await live.stop(after: failure)
+            self.live = nil
+            await read(live.url)
+            if notice == nil { notice = problem }
+        }
+    }
+
+    /// Quitting keeps what has been recorded.
+    func finishBeforeQuitting() { live?.finishNow() }
+
     // MARK: Opening
 
     func chooseRecording() {
+        guard live == nil else { return }
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [UTType("com.apple.coreaudio-format")].compactMap { $0 }
         panel.prompt = "Open"
-        if FileManager.default.fileExists(atPath: Self.recordingsFolder.path) {
-            panel.directoryURL = Self.recordingsFolder
+        if FileManager.default.fileExists(atPath: recordings.path) {
+            panel.directoryURL = recordings
         }
         guard panel.runModal() == .OK, let url = panel.url else { return }
         openRecording(at: url)
     }
 
     /// Where `scripts/record.sh` saves, seen from `build/Sideburn.app`.
-    private static let recordingsFolder = Bundle.main.bundleURL
+    static let recordingsFolder = Bundle.main.bundleURL
         .deletingLastPathComponent().deletingLastPathComponent().appending(path: "recordings")
 
     func openRecording(at url: URL) {
-        guard !isReading else { return }
+        guard !isReading, live == nil else { return }
         endMove()
         open?.player.stop()
-        if saveFailure != nil {
-            save()
-            guard saveFailure == nil else { return }
-        }
+        guard saveUnsavedChange() else { return }
         isReading = true
         notice = nil
-        Task {
-            defer {
-                isReading = false
-                markerToRemove = nil
-            }
-            do {
-                let waveform = try await Task.detached { try Waveform(recording: url) }.value
-                let file = MixFile(recording: url)
-                let mix = try file.load(length: waveform.length, sampleRate: waveform.sampleRate)
-                open = OpenMix(
-                    name: url.deletingPathExtension().lastPathComponent, file: file, waveform: waveform,
-                    player: try Player(recording: url), mix: mix)
-                move = nil
-                undoManager?.removeAllActions(withTarget: self)
-                step = .mark
-            } catch {
-                notice = Problem(headline: "CAN'T OPEN", detail: Self.explain(error, opening: url))
-            }
+        Task { await read(url) }
+    }
+
+    /// Tries again if the last change couldn't be saved. Returns false if it still can't.
+    private func saveUnsavedChange() -> Bool {
+        if saveFailure != nil { save() }
+        return saveFailure == nil
+    }
+
+    private func read(_ url: URL) async {
+        defer {
+            isReading = false
+            markerToRemove = nil
+        }
+        do {
+            let waveform = try await Task.detached { try Waveform(recording: url) }.value
+            let file = MixFile(recording: url)
+            let mix = try file.load(length: waveform.length, sampleRate: waveform.sampleRate)
+            open = OpenMix(
+                name: url.deletingPathExtension().lastPathComponent, file: file, waveform: waveform,
+                player: try Player(recording: url), mix: mix)
+            move = nil
+            undoManager?.removeAllActions(withTarget: self)
+            step = .mark
+        } catch {
+            notice = Problem(headline: "CAN'T OPEN", detail: Self.explain(error, opening: url))
         }
     }
 
@@ -102,7 +169,7 @@ final class MixSession {
     // MARK: Moving around
 
     func show(_ step: Step) {
-        guard step != self.step else { return }
+        guard step != self.step, live == nil else { return }
         endMove()
         open?.player.stop()
         notice = nil

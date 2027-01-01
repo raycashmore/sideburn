@@ -14,7 +14,7 @@ public struct Mix: Equatable, Sendable {
     /// Audio CDs don't allow shorter tracks.
     static let shortestTrackSeconds = 4.0
 
-    public let length: Int64
+    public private(set) var length: Int64
     public let sampleRate: Double
     public private(set) var tracks: [Track]
 
@@ -62,6 +62,28 @@ public struct Mix: Equatable, Sendable {
         guard canAddMarker(at: frame) else { return }
         tracks.insert(Track(start: frame), at: index(at: frame) + 1)
     }
+
+    // MARK: While recording
+
+    /// The recording is now this long.
+    public mutating func grow(to length: Int64) { self.length = max(self.length, length) }
+
+    public var canStartTrack: Bool { length - tracks[tracks.count - 1].start >= shortestTrack }
+
+    /// Starts a track at the end of what is recorded so far.
+    public mutating func startTrack() {
+        guard canStartTrack else { return }
+        tracks.append(Track(start: length))
+    }
+
+    /// The mix if recording stopped now. A last track too short for a CD joins the one before it.
+    public var stoppedHere: Mix {
+        var mix = self
+        if tracks.count > 1, !canStartTrack { mix.tracks.removeLast() }
+        return mix
+    }
+
+    // MARK: After recording
 
     /// Moves where a track starts, stopping short of its neighbours.
     public mutating func moveMarker(of index: Int, to frame: Int64) {

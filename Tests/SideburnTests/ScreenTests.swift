@@ -9,7 +9,12 @@ import Testing
 /// `scripts/screenshots.sh` sets `SIDEBURN_SCREENSHOTS` to keep the pictures.
 @MainActor @Suite(.serialized) final class ScreenTests {
     private let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
-    private let session = MixSession()
+    private var recorder: FakeRecorder?
+    private lazy var session = MixSession(recordings: folder) { [unowned self] url, onFailure in
+        let recorder = FakeRecorder(url: url, onFailure: onFailure)
+        self.recorder = recorder
+        return recorder
+    }
     private let window = NSWindow(
         contentRect: .zero, styleMask: [.titled, .closable, .fullSizeContentView], backing: .buffered, defer: false)
     private let pictures = ProcessInfo.processInfo.environment["SIDEBURN_SCREENSHOTS"].map(URL.init(fileURLWithPath:))
@@ -69,6 +74,34 @@ import Testing
         try await draw("back-to-start")
         session.show(.mark)
         try await draw("marked-again")
+        try await drawRecording()
+    }
+
+    private func drawRecording() async throws {
+        session.show(.record)
+        session.record()
+        let live = try #require(session.live)
+        while !live.isRunning { try await Task.sleep(for: .milliseconds(5)) }
+        try await draw("recording-begins")
+        let recorder = try #require(recorder)
+        for minutes in [3.7, 7.9, 12, 16.4, 20.3] {
+            recorder.hear(seconds: minutes * 60, level: 0.45)
+            try await Task.sleep(for: .milliseconds(150))
+            live.addMarker()
+        }
+        recorder.hear(seconds: 22.43 * 60, level: 0.45)
+        try await draw("recording")
+        recorder.hear(seconds: 22.55 * 60, level: 0, silence: .nothingPlaying)
+        try await Task.sleep(for: .seconds(1.5))
+        try await draw("no-sound")
+        recorder.hear(seconds: 22.55 * 60, level: 0, silence: .blocked)
+        try await draw("no-sound-blocked")
+        recorder.hear(seconds: 81.2 * 60, level: 1.2)
+        try await draw("too-long")
+        // The pretend recording is much shorter than it claimed, so its markers can't be opened.
+        session.stopRecording()
+        while session.live != nil || session.isReading { try await Task.sleep(for: .milliseconds(5)) }
+        try await draw("cannot-open")
     }
 
     /// What the window does with a key before it reaches a text field.
@@ -94,8 +127,8 @@ import Testing
     }
 
     private func useBuiltApp() throws {
-        let repo = URL(fileURLWithPath: #filePath).appending(path: "../../..").standardizedFileURL
-        let app = try #require(Bundle(url: repo.appending(path: "build/Sideburn.app")))
+        let path = try #require(ProcessInfo.processInfo.environment["SIDEBURN_APP"])
+        let app = try #require(Bundle(path: path))
         Theme.resources = app
         let fonts = try #require(app.urls(forResourcesWithExtension: "ttf", subdirectory: nil))
         CTFontManagerRegisterFontURLs(fonts as CFArray, .process, true, nil)
