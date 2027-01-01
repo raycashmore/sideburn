@@ -81,7 +81,7 @@ export DeckStandby = frame {
 
       message {
         top: 48px,
-        contents: "PRESS RECORD",
+        contents: "NEW RECORDING",
         font-size: 46
       }
 
