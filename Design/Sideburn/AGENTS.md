@@ -29,8 +29,8 @@ ones that still say Mixtape.
   burning, removing or a problem.
 - The step words on the LCD are tabs: REC, MARK, NAME, BURN. Click one to go to that
   step. While recording, the other tabs are off.
-- REC is always a blank deck, so it is clear that Record starts a new recording. MARK and
-  NAME go back to the open mix, which stays until another is recorded or opened.
+- REC is always a blank deck that says NEW RECORDING, so it is clear what Record starts.
+  MARK and NAME go back to the open mix, which stays until another is recorded or opened.
 - States like NO SOUND go in the message line, never in the row of tabs. It says STARTING
   until macOS lets Sideburn record.
 - Marking has one playhead. Play starts from it and Stop leaves it there. TIME counts

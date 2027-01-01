@@ -10,7 +10,7 @@ struct DeckDisplay: View {
         var track = "--"
         var timeLabel = "TIME"
         var time = "00:00"
-        var message = "PRESS RECORD"
+        var message = "NEW RECORDING"
         var detail = ""
     }
 
