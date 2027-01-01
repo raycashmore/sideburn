@@ -1,13 +1,17 @@
 import AVFAudio
 
 /// Streams a recording as 44.1 kHz, 16-bit stereo.
-final class CDAudio {
+///
+/// Used from one thread. The converter asks for input on the thread that calls it, though older
+/// SDKs can't tell the compiler so.
+final class CDAudio: @unchecked Sendable {
     private(set) var clippedSeconds: [Int] = []
     private let source: AVAudioFile
     private let converter: AVAudioConverter
     private let input: AVAudioPCMBuffer
     private var framesWritten = 0
     private var hasEnded = false
+    private var readFailure: Error?
 
     init(source: AVAudioFile) throws {
         guard source.processingFormat.channelCount == 2,
@@ -52,8 +56,7 @@ final class CDAudio {
     private func convert(into output: AVAudioPCMBuffer) throws {
         guard !hasEnded else { return }
         var failure: NSError?
-        var readFailure: Error?
-        let status = converter.convert(to: output, error: &failure) { [source, input] _, status in
+        let status = converter.convert(to: output, error: &failure) { [self] _, status in
             guard source.framePosition < source.length else {
                 status.pointee = .endOfStream
                 return nil
