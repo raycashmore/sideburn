@@ -60,8 +60,8 @@ join, click just before the marker and press Play.
 
 The dark marker starts the track you are in. That is the one Remove Marker takes away.
 
-Click NAME on the display to name the songs, and MARK to go back. Click REC to go back
-to the start, to record again or open another recording.
+Click NAME on the display to name the songs, and MARK to go back. Click REC to start
+a new recording or open another. The one you were working on is saved, and MARK goes back to it.
 
 | Key | On the marking screen |
 |---|---|

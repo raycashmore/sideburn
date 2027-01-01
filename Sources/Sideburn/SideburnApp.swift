@@ -15,6 +15,9 @@ struct SideburnApp: App {
         .windowResizability(.contentSize)
         .commands {
             CommandGroup(replacing: .newItem) {
+                Button("New Recording") { session.show(.record) }
+                    .keyboardShortcut("n")
+                    .disabled(session.live != nil)
                 Button("Open a Recording…") { session.chooseRecording() }
                     .keyboardShortcut("o")
                     .disabled(session.live != nil)

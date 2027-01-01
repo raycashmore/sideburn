@@ -39,7 +39,7 @@ struct DeckDisplay: View {
                 LevelMeters(left: live.left, right: live.right).at(370, 102)
                 DiscScale(mix: live.mix, selected: live.mix.tracks.count - 1, isRecording: true).at(20, 150)
             } else {
-                DiscScale(mix: session.open?.mix, selected: session.selected).at(20, 150)
+                DiscScale(mix: session.shown?.mix, selected: session.selected).at(20, 150)
             }
         }
         .frame(width: 792, height: 200, alignment: .topLeading)
@@ -71,16 +71,13 @@ struct DeckDisplay: View {
     private var readout: Readout {
         if let live = session.live { return readout(of: live) }
         var readout = Readout()
-        if let open = session.open {
+        if let open = session.shown {
             let mix = open.mix
             let index = session.selected
             let track = mix.tracks[index]
-            if session.step != .record { readout.track = String(format: "%02d", index + 1) }
+            readout.track = String(format: "%02d", index + 1)
             switch session.step {
-            case .record:
-                readout.timeLabel = "LENGTH"
-                readout.time = Theme.time(mix.seconds(mix.length), padded: true)
-                readout.message = open.name.uppercased()
+            case .record: break
             case .mark:
                 readout.time = Theme.time(session.secondsIntoTrack, padded: true)
                 readout.message = "TRACK \(index + 1)"

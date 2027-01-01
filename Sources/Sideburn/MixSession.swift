@@ -25,6 +25,8 @@ final class MixSession {
     private(set) var open: OpenMix?
     /// The mix being recorded. The one that was open stays until this one is ready to mark.
     private(set) var live: LiveRecording?
+    /// The open mix, except on REC. That is always a blank deck, because Record starts a new recording.
+    var shown: OpenMix? { step == .record ? nil : open }
     private(set) var isReading = false
     /// An unsaved change matters more than anything else the display could say.
     var problem: Problem? { saveFailure ?? notice }

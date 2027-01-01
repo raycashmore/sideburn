@@ -55,14 +55,14 @@ struct DeckView: View {
     private var deck: some View {
         ZStack(alignment: .topLeading) {
             metal
-            Text(session.live == nil ? session.open?.name ?? "Sideburn" : "Sideburn")
+            Text(session.shown?.name ?? "Sideburn")
                 .font(Theme.label(20, bold: true))
                 .lineLimit(1)
                 .frame(width: 600, height: Self.titleBarHeight / Self.scale)
                 .at(120, 0)
             DeckDisplay(session: session).at(24, 46)
             keys.at(24, 262)
-            if let open = session.open, session.step != .record {
+            if let open = session.shown {
                 panel(for: open).at(24, 354)
             }
         }
