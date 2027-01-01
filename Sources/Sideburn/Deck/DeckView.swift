@@ -55,7 +55,7 @@ struct DeckView: View {
     private var deck: some View {
         ZStack(alignment: .topLeading) {
             metal
-            Text(session.open?.name ?? "Sideburn")
+            Text(session.live == nil ? session.open?.name ?? "Sideburn" : "Sideburn")
                 .font(Theme.label(20, bold: true))
                 .lineLimit(1)
                 .frame(width: 600, height: Self.titleBarHeight / Self.scale)
@@ -91,10 +91,7 @@ struct DeckView: View {
 
     @ViewBuilder private var keys: some View {
         if session.step == .record {
-            KeyRow {
-                DeckKey("Open a Recording", glyph: "folder", isLit: true) { session.chooseRecording() }
-                    .disabled(session.isReading)
-            }
+            RecordKeys(session: session)
         } else {
             TransportKeys(session: session)
         }

@@ -3,6 +3,7 @@ import SwiftUI
 /// The big dot-matrix line. Text too long for the display scrolls, unless Reduce Motion is on.
 struct ScrollingMessage: View {
     let text: String
+    var size: CGFloat = 46
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var textWidth: CGFloat = 0
     @State private var shownSince = Date.now
@@ -28,7 +29,7 @@ struct ScrollingMessage: View {
     }
 
     private var line: some View {
-        Text(text).font(Theme.message).foregroundStyle(Theme.ink).lineLimit(1).fixedSize()
+        Text(text).font(Theme.message(size)).foregroundStyle(Theme.ink).lineLimit(1).fixedSize()
     }
 
     /// Rests at the start of the text, then runs once round.

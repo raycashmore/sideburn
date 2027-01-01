@@ -7,6 +7,8 @@ Record a mix together from whatever the Mac is playing, then burn it to an audio
   Update the issue’s State, Next action, handoff and evidence at session end.
 - Capture system output only. Never open the microphone.
 - Offer playback only when recording has stopped. The tap would record it.
+- Tests record with `FakeRecorder`. `Recorder` needs a permission macOS gives each app
+  separately, so try real sound in `build/Sideburn.app`.
 - The master recording is lossless and never edited in place.
 - Recordings stay on this Mac. Never commit audio.
 - Native Core Audio taps only; do not install an audio driver.
@@ -14,7 +16,8 @@ Record a mix together from whatever the Mac is playing, then burn it to an audio
 - Before any command that burns or rehearses a disc, read `docs/burning-discs.md`.
 - For UI work, start with `Design/Sideburn/AGENTS.md`. After a UI change, run
   `scripts/screenshots.sh <folder>` and look at the pictures. Add new screens to
-  `ScreenTests`, and replace `docs/app-marking.png` when the marking screen changes.
+  `ScreenTests`, and replace `docs/app-marking.png` or `docs/app-recording.png` when that
+  screen changes.
 - The pictures leave out SwiftUI's `.brightness`. Draw states with colours or overlays,
   so what you check is what Ray sees.
 - Simulated mouse events reach buttons but not SwiftUI drag gestures. Test the

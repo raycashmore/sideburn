@@ -1,8 +1,9 @@
 import CoreAudio
 import Foundation
 
-public struct CaptureError: Error, CustomStringConvertible {
+public struct CaptureError: LocalizedError, CustomStringConvertible {
     public let description: String
+    public var errorDescription: String? { description }
 }
 
 func check(_ status: OSStatus, _ action: String) throws {

@@ -1,3 +1,4 @@
+import SideburnCapture
 import SideburnMix
 import SwiftUI
 
@@ -9,7 +10,7 @@ struct DeckDisplay: View {
         var track = "--"
         var timeLabel = "TIME"
         var time = "00:00"
-        var message = "NO RECORDING"
+        var message = "PRESS RECORD"
         var detail = ""
     }
 
@@ -24,21 +25,51 @@ struct DeckDisplay: View {
                 digits(readout.track, ghost: "88").at(20, 65)
                 caption(readout.timeLabel).at(146, 41)
                 digits(readout.time, ghost: "88:88").at(144, 65)
-                ScrollingMessage(text: readout.message).at(370, 48)
+                // The levels need the room below.
+                ScrollingMessage(text: readout.message, size: isRecording ? 38 : 46).at(370, isRecording ? 38 : 48)
                 Text(readout.detail)
                     .font(Theme.label(18))
                     .foregroundStyle(Theme.caption)
                     .lineLimit(1)
                     .frame(width: 398, alignment: .leading)
-                    .at(374, 104)
+                    .at(374, isRecording ? 77 : 104)
             }
             .accessibilityElement(children: .combine)
-            DiscScale(mix: session.open?.mix, selected: session.selected).at(20, 150)
+            if let live = session.live {
+                LevelMeters(left: live.left, right: live.right).at(370, 102)
+                DiscScale(mix: live.mix, selected: live.mix.tracks.count - 1, isRecording: true).at(20, 150)
+            } else {
+                DiscScale(mix: session.open?.mix, selected: session.selected).at(20, 150)
+            }
         }
         .frame(width: 792, height: 200, alignment: .topLeading)
     }
 
+    private var isRecording: Bool { session.live != nil }
+
+    private func readout(of live: LiveRecording) -> Readout {
+        var readout = Readout(
+            track: String(format: "%02d", live.mix.tracks.count),
+            time: Theme.time(live.secondsIntoTrack, padded: true), message: "RECORDING")
+        guard live.isRunning else {
+            readout.message = "STARTING"
+            return readout
+        }
+        let left = live.secondsLeftOnDisc
+        readout.detail = left >= 0 ? "\(Theme.time(left)) left on the disc" : "\(Theme.time(-left)) too long for a disc"
+        if let silence = live.silence {
+            readout.message = "NO SOUND"
+            readout.detail =
+                switch silence {
+                case .nothingPlaying: "No app is playing"
+                case .blocked: "Blocked by the app or Privacy settings?"
+                }
+        }
+        return readout
+    }
+
     private var readout: Readout {
+        if let live = session.live { return readout(of: live) }
         var readout = Readout()
         if let open = session.open {
             let mix = open.mix

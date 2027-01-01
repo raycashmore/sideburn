@@ -12,8 +12,8 @@ let package = Package(
         .target(name: "SideburnDisc", dependencies: ["SideburnMix"]),
         .executableTarget(name: "SideburnBurner", dependencies: ["SideburnDisc", "SideburnMix"]),
         .testTarget(name: "SideburnDiscTests", dependencies: ["SideburnDisc", "SideburnMix"]),
-        .executableTarget(name: "Sideburn", dependencies: ["SideburnMix"]),
+        .executableTarget(name: "Sideburn", dependencies: ["SideburnCapture", "SideburnMix"]),
         .testTarget(name: "SideburnMixTests", dependencies: ["SideburnMix"]),
-        .testTarget(name: "SideburnTests", dependencies: ["Sideburn"]),
+        .testTarget(name: "SideburnTests", dependencies: ["Sideburn", "SideburnCapture", "SideburnMix"]),
     ]
 )

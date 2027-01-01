@@ -26,9 +26,13 @@ import Testing
             report: { _ in }, onFailure: { Issue.record($0) })
 
         deliver([0.1, -0.1, 0.2, -0.2], at: 100, to: take)
-        deliver([0.5, -0.5], at: 110, to: take)
+        deliver([0.5, -0.4], at: 110, to: take)
+        let status = take.takeStatus(silence: .blocked)
         let summary = try take.finish(interruptions: 0)
 
+        // The writer may not have saved anything yet, but it never mixes up the sides or invents a level.
+        #expect([0, 0.2, 0.5].contains(status.left))
+        #expect([0, 0.2, 0.4].contains(status.right))
         #expect(summary.droppedFrames == 8)
         #expect(summary.peak == 0.5)
 
@@ -37,6 +41,6 @@ import Testing
         try file.read(into: buffer)
         let channels = try #require(buffer.floatChannelData)
         #expect(Array(UnsafeBufferPointer(start: channels[0], count: Int(buffer.frameLength))) == [0.1, 0.2, 0.5])
-        #expect(Array(UnsafeBufferPointer(start: channels[1], count: Int(buffer.frameLength))) == [-0.1, -0.2, -0.5])
+        #expect(Array(UnsafeBufferPointer(start: channels[1], count: Int(buffer.frameLength))) == [-0.1, -0.2, -0.4])
     }
 }

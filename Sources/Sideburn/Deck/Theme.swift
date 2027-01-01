@@ -10,8 +10,9 @@ enum Theme {
     static let text = Color(red: 0.086, green: 0.125, blue: 0.165)
     static let quietText = Color(red: 0.267, green: 0.322, blue: 0.373)
     static let wave = Color(red: 0.376, green: 0.443, blue: 0.282)
-    static let light = Color(red: 0.561, green: 0.863, blue: 0.227)
     static let brightLight = Color(red: 0.68, green: 0.98, blue: 0.35)
+    static let red = Color(red: 0.702, green: 0.125, blue: 0.047)
+    static let redLight = Color(red: 1, green: 0.231, blue: 0.122)
     static let named = Color(red: 0.106, green: 0.416, blue: 0.204)
     static let selection = LinearGradient(
         colors: [Color(red: 0.275, green: 0.337, blue: 0.173), segment], startPoint: .top, endPoint: .bottom)
@@ -20,7 +21,7 @@ enum Theme {
         .custom(bold ? "LucidaGrande-Bold" : "LucidaGrande", fixedSize: size)
     }
     static let digits = Font.custom("DSEG7Classic-Bold", fixedSize: 54)
-    static let message = Font.custom("Doto-Black", fixedSize: 46)
+    static func message(_ size: CGFloat) -> Font { .custom("Doto-Black", fixedSize: size) }
 
     /// The app's own resources, or the built app's when tests draw the screens.
     @MainActor static var resources = Bundle.main

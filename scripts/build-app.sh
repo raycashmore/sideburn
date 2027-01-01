@@ -24,6 +24,6 @@ bundle() {
 }
 
 design=Design/Sideburn/resources
-glyphs=(brushed check cross folder marker next play previous stop)
+glyphs=(brushed check cross folder marker next play previous record stop)
 bundle SideburnRecorder "Sideburn Recorder"
 bundle Sideburn Sideburn $design/fonts/* $design/assets/${^glyphs}.svg

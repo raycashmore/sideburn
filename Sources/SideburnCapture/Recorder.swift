@@ -7,6 +7,35 @@ public struct RecordingSummary: Sendable {
     public let peak: Float
     public let droppedFrames: Int
     public let interruptions: Int
+
+    public init(seconds: Double, sampleRate: Double, peak: Float, droppedFrames: Int, interruptions: Int) {
+        self.seconds = seconds
+        self.sampleRate = sampleRate
+        self.peak = peak
+        self.droppedFrames = droppedFrames
+        self.interruptions = interruptions
+    }
+}
+
+/// What a recording is doing now.
+public struct RecordingStatus: Sendable {
+    public enum Silence: Sendable { case nothingPlaying, blocked }
+
+    public let frames: Int64
+    public let sampleRate: Double
+    /// The loudest sample on each side since the last status.
+    public let left: Float
+    public let right: Float
+    /// Set after five seconds of silence.
+    public let silence: Silence?
+
+    public init(frames: Int64, sampleRate: Double, left: Float, right: Float, silence: Silence?) {
+        self.frames = frames
+        self.sampleRate = sampleRate
+        self.left = left
+        self.right = right
+        self.silence = silence
+    }
 }
 
 /// Records the Mac's output to one master file until stopped.
@@ -30,6 +59,8 @@ public final class Recorder: @unchecked Sendable {
     private var timer: DispatchSourceTimer?
     private var interruptions = 0
     private var silence = SilenceWatch()
+    /// Keeps the Mac awake, and keeps macOS from slowing the app down behind other windows.
+    private var activity: NSObjectProtocol?
 
     public init(
         url: URL,
@@ -47,26 +78,47 @@ public final class Recorder: @unchecked Sendable {
             let take = try Take(
                 master: MasterFile(url: url, sampleRate: tap.format.mSampleRate),
                 report: report, onFailure: onFailure)
-            try tap.start { take.receive($0, at: $1) }
             self.tap = tap
             self.take = take
-            try watchForInterruptions(to: tap)
-            startSilenceChecks()
-            report("Listening to \(try AudioSystem.outputDevice().name) at \(Int(tap.format.mSampleRate)) Hz")
+            activity = ProcessInfo.processInfo.beginActivity(options: .userInitiated, reason: "Recording")
+            do {
+                try tap.start { take.receive($0, at: $1) }
+                try watchForInterruptions(to: tap)
+                startSilenceChecks()
+                report("Listening to \(try AudioSystem.outputDevice().name) at \(Int(tap.format.mSampleRate)) Hz")
+            } catch {
+                // Nothing worth keeping was recorded, so don't leave an empty file behind.
+                _ = try? finish()
+                try? FileManager.default.removeItem(at: url)
+                throw error
+            }
         }
     }
 
     public func stop() throws -> RecordingSummary {
-        try queue.sync {
-            timer?.cancel()
-            formatListener = nil
-            outputListener = nil
-            outputRateListener = nil
-            tap?.stop()
-            tap = nil
-            guard let take else { throw CaptureError(description: "Nothing was being recorded") }
-            self.take = nil
-            return try take.finish(interruptions: interruptions)
+        try queue.sync { try finish() }
+    }
+
+    private func finish() throws -> RecordingSummary {
+        timer?.cancel()
+        formatListener = nil
+        outputListener = nil
+        outputRateListener = nil
+        tap?.stop()
+        tap = nil
+        if let activity { ProcessInfo.processInfo.endActivity(activity) }
+        activity = nil
+        guard let take else { throw CaptureError(description: "Nothing was being recorded") }
+        self.take = nil
+        return try take.finish(interruptions: interruptions)
+    }
+
+    /// Nil when nothing is being recorded.
+    public func status() async -> RecordingStatus? {
+        await withCheckedContinuation { continuation in
+            queue.async { [self] in
+                continuation.resume(returning: take?.takeStatus(silence: silence.silence))
+            }
         }
     }
 
@@ -80,7 +132,7 @@ public final class Recorder: @unchecked Sendable {
         formatListener = try PropertyListener(
             object: tap.tapID, selector: kAudioTapPropertyFormat, queue: queue
         ) {
-            onFailure(CaptureError(description: "The Mac's audio format changed, so recording stopped"))
+            onFailure(CaptureError(description: "The Mac's audio format changed"))
         }
     }
 

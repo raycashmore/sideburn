@@ -7,6 +7,9 @@ struct SideburnApp: App {
     var body: some Scene {
         Window("Sideburn", id: "deck") {
             DeckView(session: session)
+                .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in
+                    session.finishBeforeQuitting()
+                }
         }
         .windowStyle(.hiddenTitleBar)
         .windowResizability(.contentSize)
@@ -14,6 +17,7 @@ struct SideburnApp: App {
             CommandGroup(replacing: .newItem) {
                 Button("Open a Recording…") { session.chooseRecording() }
                     .keyboardShortcut("o")
+                    .disabled(session.live != nil)
             }
         }
     }
