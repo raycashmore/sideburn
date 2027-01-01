@@ -43,4 +43,17 @@ import Testing
         #expect(Array(UnsafeBufferPointer(start: channels[0], count: Int(buffer.frameLength))) == [0.1, 0.2, 0.5])
         #expect(Array(UnsafeBufferPointer(start: channels[1], count: Int(buffer.frameLength))) == [-0.1, -0.2, -0.4])
     }
+
+    @Test func aRecordingThatWasNeverClosedStillOpens() throws {
+        let url = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).caf")
+        defer { try? FileManager.default.removeItem(at: url) }
+        let master = try MasterFile(url: url, sampleRate: 48000)
+        var samples = [Float](repeating: 0.25, count: 48000 * 2)
+        try samples.withUnsafeMutableBufferPointer { try master.write($0) }
+
+        // What a crash would leave behind.
+        let left = try AVAudioFile(forReading: url)
+        #expect(left.length == 48000)
+        try master.close()
+    }
 }

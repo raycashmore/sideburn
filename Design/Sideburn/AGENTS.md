@@ -52,7 +52,9 @@ ones that still say Mixtape.
 - The app draws the deck at 60% of the size here, 504 points wide. Its text, icons
   and unlit step words are larger and stronger than these screens to stay readable.
   The sizes in `Sources/Sideburn` are the agreed ones.
-- Before building a new screen or popup, show Ray the design at the size the app will draw it.
+- Before building a new screen, popup or key, show Ray the design at the size the app will
+  draw it. Draw every tab it affects, and each way you can arrive: with nothing open, and
+  with a mix open.
 - Songs and artists are made up.
 
 ## Elyx gotchas

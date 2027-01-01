@@ -127,8 +127,8 @@ import Testing
     }
 
     private func useBuiltApp() throws {
-        let repo = URL(fileURLWithPath: #filePath).appending(path: "../../..").standardizedFileURL
-        let app = try #require(Bundle(url: repo.appending(path: "build/Sideburn.app")))
+        let path = try #require(ProcessInfo.processInfo.environment["SIDEBURN_APP"])
+        let app = try #require(Bundle(path: path))
         Theme.resources = app
         let fonts = try #require(app.urls(forResourcesWithExtension: "ttf", subdirectory: nil))
         CTFontManagerRegisterFontURLs(fonts as CFArray, .process, true, nil)
