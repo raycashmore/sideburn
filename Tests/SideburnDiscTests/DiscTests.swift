@@ -24,16 +24,19 @@ import Testing
     }
 
     @Test func joinedTracksPlayTheWholeMixInTime() throws {
-        let disc = try prepare(seconds: 12, markers: [5 * 48000 + 321]) { 0.5 * sin(2 * .pi * 440 * $0) }
+        func tone(_ second: Double) -> Double { 0.5 * sin(2 * Double.pi * 440 * second) }
+        let disc = try prepare(seconds: 12, markers: [5 * 48000 + 321], sample: tone)
 
         let samples = try disc.tracks.flatMap { try left($0.url) }
         #expect(disc.tracks.map(\.sectors) == [375, 525])
         #expect(samples.count == 12 * 44100)
         // The very ends are left out, where the converter meets the edge of the recording.
-        let worst = (100..<samples.count - 100).map { frame in
-            abs(Double(samples[frame]) / 32768 - 0.5 * sin(2 * .pi * 440 * Double(frame) / 44100))
-        }.max()
-        #expect(try #require(worst) < 0.0001)
+        var worst = 0.0
+        for frame in 100..<samples.count - 100 {
+            let played = Double(samples[frame]) / 32768
+            worst = max(worst, abs(played - tone(Double(frame) / 44100)))
+        }
+        #expect(worst < 0.0001)
         #expect(disc.clippedSeconds.isEmpty)
     }
 
