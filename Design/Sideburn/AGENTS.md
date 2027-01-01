@@ -10,21 +10,27 @@ ones that still say Mixtape.
 
 - The LCD leads every step. The display and keys keep their places; a panel opens
   below when a step needs room.
-- Think of a real deck: few keys, each with one job, that never move, swap or change
-  their words. MARK and NAME share one row: Play, Stop, Previous, Next, Add Marker and
-  Remove Marker, all the same width. The marker keys dim when they can't be used; the
-  first four never do, except behind a sheet.
+- Think of a real deck: few keys, each with one job. Each step has its own keys, and within
+  a step they never move, appear or change their words. A key that can't be used dims,
+  but Play, Stop, Previous and Next on MARK and NAME only dim behind a sheet.
+  - REC: Record, Stop, Add Marker, Open
+  - MARK: Play, Stop, Previous, Next, Add Marker, Remove Marker
+  - NAME: Play, Stop, Previous, Next
+  - BURN: Burn CD, Stop
+- The first key starts things and the second is always Stop. Every key is a sixth of the deck
+  wide. Fewer keys leave bare metal; never stretch one to fill the space.
   Don't add a key for something the existing keys and the waveform already do.
-- Every key is brushed metal. On the MARK and NAME row Play stays pushed in, with a bright
-  green light, while it is playing. Stop has no state of its own. Elsewhere a light
-  marks the main key: green, or red for Record.
-- The NAME design still shows keys for confirming suggested songs. Fit those to the
-  shared row when suggestions are built.
+- Ray chose this over one row shared by every step, because burning had no place in it.
+- Every key is brushed metal. The starting key stays pushed in with its light on until it is
+  done: green for Play, red for Record and Burn CD. Stop has no state of its own.
+- The BURN keys on the finished, failed and stop-burning screens are older. Fit them to the
+  rules above when burning is built, and the suggestion keys on NAME when suggestions are.
 - Selection, markers and waveforms use the LCD's dark green. Red means recording,
   burning, removing or a problem.
 - The step words on the LCD are tabs: REC, MARK, NAME, BURN. Click one to go to that
-  step. REC goes back to the start to open another recording, and keeps the mix until
-  one opens. States like NO SOUND go in the message line, never in that row.
+  step. REC goes back to the start to record again or open another recording, and keeps the
+  mix until then. While recording, the other tabs are off. States like NO SOUND go in the
+  message line, never in that row. It says STARTING until macOS lets Sideburn record.
 - Marking has one playhead. Play starts from it and Stop leaves it there. TIME counts
   from the start of the track, as on a CD player. Remove Marker, or the Delete key, takes
   away the start of the track the playhead is in. In the close-up that marker is dark

@@ -12,7 +12,7 @@ TwoTrackStart = frame : deck.DeckStandby {
 }
 
 TwoTrackFirstSong = frame : deck.DeckRecording {
-  doc: "2. The first song is recording. Press New Track when the second one starts.",
+  doc: "2. The first song is recording. Press Add Marker when the second one starts.",
   left: 1160px,
   top: 0px,
 
@@ -52,7 +52,7 @@ TwoTrackFirstSong = frame : deck.DeckRecording {
 
     display {
       detail {
-        contents: "77:30 left on the disc"
+        contents: "77:27 left on the disc"
       }
 
       timeDigits {
@@ -103,7 +103,7 @@ TwoTrackSecondSong = frame : deck.DeckRecording {
 
     display {
       detail {
-        contents: "74:08 left on the disc"
+        contents: "74:05 left on the disc"
       }
 
       trackDigits {
@@ -360,8 +360,8 @@ TwoTrackReady = frame : deck.DeckReady {
       track6 {
         overrides: [
           remove(deck.DeckReady.panel.tracks.track6.time),
-          remove(deck.DeckReady.panel.tracks.track6.artist),
           remove(deck.DeckReady.panel.tracks.track6.song),
+          remove(deck.DeckReady.panel.tracks.track6.artist),
           remove(deck.DeckReady.panel.tracks.track6.number)
         ]
       }
@@ -369,8 +369,8 @@ TwoTrackReady = frame : deck.DeckReady {
       track5 {
         overrides: [
           remove(deck.DeckReady.panel.tracks.track5.time),
-          remove(deck.DeckReady.panel.tracks.track5.artist),
           remove(deck.DeckReady.panel.tracks.track5.song),
+          remove(deck.DeckReady.panel.tracks.track5.artist),
           remove(deck.DeckReady.panel.tracks.track5.number)
         ]
       }
@@ -483,8 +483,8 @@ TwoTrackBurning = frame : deck.DeckBurning {
 
       track5 {
         overrides: [
-          remove(deck.DeckBurning.panel.tracks.track5.artist),
           remove(deck.DeckBurning.panel.tracks.track5.time),
+          remove(deck.DeckBurning.panel.tracks.track5.artist),
           remove(deck.DeckBurning.panel.tracks.track5.song),
           remove(deck.DeckBurning.panel.tracks.track5.number)
         ]
@@ -492,8 +492,8 @@ TwoTrackBurning = frame : deck.DeckBurning {
 
       track4 {
         overrides: [
-          remove(deck.DeckBurning.panel.tracks.track4.artist),
           remove(deck.DeckBurning.panel.tracks.track4.time),
+          remove(deck.DeckBurning.panel.tracks.track4.artist),
           remove(deck.DeckBurning.panel.tracks.track4.song),
           remove(deck.DeckBurning.panel.tracks.track4.number)
         ]
@@ -501,8 +501,8 @@ TwoTrackBurning = frame : deck.DeckBurning {
 
       track3 {
         overrides: [
-          remove(deck.DeckBurning.panel.tracks.track3.state),
           remove(deck.DeckBurning.panel.tracks.track3.artist),
+          remove(deck.DeckBurning.panel.tracks.track3.state),
           remove(deck.DeckBurning.panel.tracks.track3.song),
           remove(deck.DeckBurning.panel.tracks.track3.number)
         ]
@@ -625,18 +625,18 @@ TwoTrackDone = frame : deck.DeckDone {
 
       track4 {
         overrides: [
-          remove(deck.DeckDone.panel.tracks.track4.tick),
           remove(deck.DeckDone.panel.tracks.track4.artist),
           remove(deck.DeckDone.panel.tracks.track4.song),
+          remove(deck.DeckDone.panel.tracks.track4.tick),
           remove(deck.DeckDone.panel.tracks.track4.number)
         ]
       }
 
       track3 {
         overrides: [
-          remove(deck.DeckDone.panel.tracks.track3.tick),
-          remove(deck.DeckDone.panel.tracks.track3.song),
           remove(deck.DeckDone.panel.tracks.track3.artist),
+          remove(deck.DeckDone.panel.tracks.track3.song),
+          remove(deck.DeckDone.panel.tracks.track3.tick),
           remove(deck.DeckDone.panel.tracks.track3.number)
         ]
       }
