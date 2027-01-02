@@ -1,0 +1,7 @@
+import "blocks/MetalIconParts.elyx" as metalParts
+
+export AppIcon = frame : metalParts.IconWell {
+  doc: "The app icon. scripts/make-icon.sh turns it into App/Sideburn.icns.",
+  left: 0px,
+  top: 0px
+}

@@ -1,0 +1,619 @@
+import "resources/assets/brushed.svg" as brushedTexture
+import "blocks/IconParts.elyx" as iconParts
+
+export BurningDisc = frame {
+  doc: "The CD with one side burning. Resize the instance to fit.",
+  left: 0px,
+  top: 1000px,
+  width: 320px,
+  height: 320px,
+  children: [disc, heat, clear, hole],
+
+  disc = frame : iconParts.Disc {
+    left: 0%,
+    top: 0%,
+    width: 100%,
+    height: 100%
+  }
+
+  heat = shape {
+    left: 0%,
+    top: 0%,
+    width: 100%,
+    height: 100%,
+    fill: {
+      linear-gradient: {
+        angle: 90deg,
+        stops: [
+          stop(0%, rgb(100%, 47.8431%, 10.1961%, 0%)),
+          stop(46%, rgb(100%, 78.8235%, 30.1961%, 0%)),
+          stop(64%, rgb(100%, 70.9804%, 18.0392%, 80%)),
+          stop(81%, rgb(100%, 35.2941%, 7.8431%, 94.902%)),
+          stop(94%, rgb(76.8627%, 11.7647%, 3.1373%)),
+          stop(100%, rgb(36.8627%, 5.098%, 2.3529%))
+        ]
+      }
+    },
+    type: .ellipse
+  }
+
+  clear = shape {
+    left: 35%,
+    top: 35%,
+    width: 30%,
+    height: 30%,
+    fill: rgb(91.3726%, 92.9412%, 94.5098%),
+    border: {color: rgb(47.8431%, 50.9804%, 54.902%), width: 3px},
+    type: .ellipse
+  }
+
+  hole = shape {
+    left: 42.5%,
+    top: 42.5%,
+    width: 15%,
+    height: 15%,
+    fill: rgb(10.5882%, 11.3725%, 12.549%),
+    border: {color: rgb(41.9608%, 44.7059%, 48.2353%), width: 2px},
+    type: .ellipse
+  }
+}
+
+export IconSlot = frame {
+  doc: "The disc goes into a slot drive and burns as it enters.",
+  left: 0px,
+  top: 400px,
+  width: 512px,
+  height: 512px,
+  children: tile,
+
+  tile = frame {
+    left: 50px,
+    top: 50px,
+    width: 412px,
+    height: 412px,
+    fill: {
+      linear-gradient: {
+        angle: 165deg,
+        stops: [
+          stop(0%, rgb(95.6863%, 95.6863%, 95.6863%)),
+          stop(38%, rgb(74.5098%, 74.5098%, 74.5098%)),
+          stop(56%, .gainsboro),
+          stop(100%, rgb(55.6863%, 55.6863%, 55.6863%))
+        ]
+      }
+    },
+    shadow: [
+      {
+        drop-shadow: {
+          color: rgb(0%, 0%, 0%, 35%),
+          offset: point(0px, 10px),
+          blur-radius: 18px
+        }
+      },
+      {
+        inner-shadow: {
+          color: rgb(100%, 100%, 100%, 45%),
+          offset: point(0px, 3px),
+          blur-radius: 3px
+        }
+      },
+      {
+        inner-shadow: {
+          color: rgb(0%, 0%, 0%, 35%),
+          offset: point(0px, -4px),
+          blur-radius: 6px
+        }
+      }
+    ],
+    corner-radius: 92px,
+    corner-smoothing: 0.6,
+    overflow: .clip,
+    children: [metal, glow, slot, opening, light],
+
+    metal = frame {
+      left: 0px,
+      top: 0px,
+      width: 840px,
+      height: 540px,
+      fill: {image: {ref: brushedTexture}}
+    }
+
+    glow = shape {
+      left: 26px,
+      top: 214px,
+      width: 360px,
+      height: 110px,
+      fill: rgb(100%, 35.2941%, 12.1569%),
+      filter: {type: .gaussian-blur, radius: 26px},
+      type: .ellipse
+    }
+
+    slot = frame {
+      left: 24px,
+      top: 262px,
+      width: 364px,
+      height: 26px,
+      fill: rgb(9.0196%, 9.4118%, 10.1961%),
+      shadow: [
+        {
+          inner-shadow: {
+            color: rgb(0%, 0%, 0%, 90%),
+            offset: point(0px, 4px),
+            blur-radius: 6px
+          }
+        },
+        {
+          drop-shadow: {
+            color: rgb(100%, 100%, 100%, 85%),
+            offset: point(0px, 3px),
+            blur-radius: 1px
+          }
+        }
+      ],
+      corner-radius: 13px
+    }
+
+    opening = frame {
+      left: 0px,
+      top: 0px,
+      width: 412px,
+      height: 275px,
+      overflow: .clip,
+      children: [disc, heat, clear, hole],
+
+      disc = frame : iconParts.Disc {
+        left: 46px,
+        top: 40px,
+        width: 320px,
+        height: 320px
+      }
+
+      heat = shape {
+        left: 46px,
+        top: 40px,
+        width: 320px,
+        height: 320px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, rgb(100%, 47.8431%, 10.1961%, 0%)),
+              stop(36%, rgb(100%, 78.8235%, 30.1961%, 0%)),
+              stop(54%, rgb(100%, 70.9804%, 18.0392%, 80%)),
+              stop(66%, rgb(100%, 35.2941%, 7.8431%, 94.902%)),
+              stop(74%, rgb(72.1569%, 10.1961%, 2.3529%))
+            ]
+          }
+        },
+        type: .ellipse
+      }
+
+      clear = shape {
+        left: 158px,
+        top: 152px,
+        width: 96px,
+        height: 96px,
+        fill: rgb(91.3726%, 92.9412%, 94.5098%),
+        border: {color: rgb(47.8431%, 50.9804%, 54.902%), width: 3px},
+        type: .ellipse
+      }
+
+      hole = shape {
+        left: 182px,
+        top: 176px,
+        width: 48px,
+        height: 48px,
+        fill: rgb(43.1373%, 43.9216%, 45.098%),
+        border: {color: rgb(41.9608%, 44.7059%, 48.2353%), width: 2px},
+        type: .ellipse
+      }
+    }
+
+    light = shape {
+      left: 188px,
+      top: 318px,
+      width: 36px,
+      height: 36px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(100%, 47.8431%, 40%)),
+            stop(100%, rgb(82.7451%, 8.6275%, 4.7059%))
+          ]
+        }
+      },
+      border: {color: rgb(41.5686%, 8.2353%, 6.2745%), width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: rgb(100%, 16.4706%, 10.1961%),
+          offset: point(0px, 0px),
+          blur-radius: 18px
+        }
+      },
+      type: .ellipse
+    }
+  }
+}
+
+export IconWell = frame {
+  doc: "The burning disc sits in a brushed metal well.",
+  left: 700px,
+  top: 400px,
+  width: 512px,
+  height: 512px,
+  children: tile,
+
+  tile = frame {
+    left: 50px,
+    top: 50px,
+    width: 412px,
+    height: 412px,
+    fill: {
+      linear-gradient: {
+        angle: 165deg,
+        stops: [
+          stop(0%, rgb(95.6863%, 95.6863%, 95.6863%)),
+          stop(38%, rgb(74.5098%, 74.5098%, 74.5098%)),
+          stop(56%, .gainsboro),
+          stop(100%, rgb(55.6863%, 55.6863%, 55.6863%))
+        ]
+      }
+    },
+    shadow: [
+      {
+        drop-shadow: {
+          color: rgb(0%, 0%, 0%, 35%),
+          offset: point(0px, 10px),
+          blur-radius: 18px
+        }
+      },
+      {
+        inner-shadow: {
+          color: rgb(100%, 100%, 100%, 45%),
+          offset: point(0px, 3px),
+          blur-radius: 3px
+        }
+      },
+      {
+        inner-shadow: {
+          color: rgb(0%, 0%, 0%, 35%),
+          offset: point(0px, -4px),
+          blur-radius: 6px
+        }
+      }
+    ],
+    corner-radius: 92px,
+    corner-smoothing: 0.6,
+    overflow: .clip,
+    children: [metal, well, glow, disc],
+
+    metal = frame {
+      left: 0px,
+      top: 0px,
+      width: 840px,
+      height: 540px,
+      fill: {image: {ref: brushedTexture}}
+    }
+
+    well = shape {
+      left: 26px,
+      top: 26px,
+      width: 360px,
+      height: 360px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(16.4706%, 17.2549%, 18.4314%)),
+            stop(100%, rgb(35.2941%, 36.4706%, 38.0392%))
+          ]
+        }
+      },
+      shadow: [
+        {
+          inner-shadow: {
+            color: rgb(0%, 0%, 0%, 70%),
+            offset: point(0px, 8px),
+            blur-radius: 14px
+          }
+        },
+        {
+          drop-shadow: {
+            color: rgb(100%, 100%, 100%, 85%),
+            offset: point(0px, 3px),
+            blur-radius: 1px
+          }
+        }
+      ],
+      type: .ellipse
+    }
+
+    glow = shape {
+      left: 130px,
+      top: 60px,
+      width: 236px,
+      height: 292px,
+      fill: rgb(100%, 35.2941%, 12.1569%),
+      filter: {type: .gaussian-blur, radius: 11px},
+      type: .ellipse
+    }
+
+    disc = frame : BurningDisc {
+      left: 42px,
+      top: 42px,
+      width: 328px,
+      height: 328px
+    }
+  }
+}
+
+export IconPlayer = frame {
+  doc: "A disc player lid: the app's LCD above the burning disc.",
+  left: 1400px,
+  top: 400px,
+  width: 512px,
+  height: 512px,
+  children: tile,
+
+  tile = frame {
+    left: 50px,
+    top: 50px,
+    width: 412px,
+    height: 412px,
+    fill: {
+      linear-gradient: {
+        angle: 165deg,
+        stops: [
+          stop(0%, rgb(95.6863%, 95.6863%, 95.6863%)),
+          stop(38%, rgb(74.5098%, 74.5098%, 74.5098%)),
+          stop(56%, .gainsboro),
+          stop(100%, rgb(55.6863%, 55.6863%, 55.6863%))
+        ]
+      }
+    },
+    shadow: [
+      {
+        drop-shadow: {
+          color: rgb(0%, 0%, 0%, 35%),
+          offset: point(0px, 10px),
+          blur-radius: 18px
+        }
+      },
+      {
+        inner-shadow: {
+          color: rgb(100%, 100%, 100%, 45%),
+          offset: point(0px, 3px),
+          blur-radius: 3px
+        }
+      },
+      {
+        inner-shadow: {
+          color: rgb(0%, 0%, 0%, 35%),
+          offset: point(0px, -4px),
+          blur-radius: 6px
+        }
+      }
+    ],
+    corner-radius: 92px,
+    corner-smoothing: 0.6,
+    overflow: .clip,
+    children: [metal, well, glow, disc, lcd],
+
+    metal = frame {
+      left: 0px,
+      top: 0px,
+      width: 840px,
+      height: 540px,
+      fill: {image: {ref: brushedTexture}}
+    }
+
+    well = shape {
+      left: 16px,
+      top: 150px,
+      width: 380px,
+      height: 380px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(16.4706%, 17.2549%, 18.4314%)),
+            stop(100%, rgb(35.2941%, 36.4706%, 38.0392%))
+          ]
+        }
+      },
+      shadow: [
+        {
+          inner-shadow: {
+            color: rgb(0%, 0%, 0%, 70%),
+            offset: point(0px, 8px),
+            blur-radius: 14px
+          }
+        },
+        {
+          drop-shadow: {
+            color: rgb(100%, 100%, 100%, 85%),
+            offset: point(0px, 3px),
+            blur-radius: 1px
+          }
+        }
+      ],
+      type: .ellipse
+    }
+
+    glow = shape {
+      left: 130px,
+      top: 190px,
+      width: 246px,
+      height: 300px,
+      fill: rgb(100%, 35.2941%, 12.1569%),
+      filter: {type: .gaussian-blur, radius: 11px},
+      type: .ellipse
+    }
+
+    disc = frame : BurningDisc {
+      left: 32px,
+      top: 166px,
+      width: 348px,
+      height: 348px
+    }
+
+    lcd = frame {
+      left: 40px,
+      top: 38px,
+      width: 332px,
+      height: 96px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(75.2941%, 79.2157%, 63.1373%)),
+            stop(50%, rgb(83.9216%, 87.451%, 72.1569%)),
+            stop(100%, rgb(89.4118%, 92.1569%, 78.8235%))
+          ]
+        }
+      },
+      border: {color: rgb(23.9216%, 27.0588%, 21.1765%), width: 6px},
+      shadow: [
+        {
+          inner-shadow: {
+            color: rgb(0%, 0%, 0%, 40%),
+            offset: point(0px, 6px),
+            blur-radius: 10px
+          }
+        },
+        {
+          drop-shadow: {
+            color: rgb(100%, 100%, 100%, 85%),
+            offset: point(0px, 3px),
+            blur-radius: 1px
+          }
+        }
+      ],
+      corner-radius: [46px, 46px, 16px, 16px],
+      children: [
+        bar1,
+        bar2,
+        bar3,
+        bar4,
+        bar5,
+        bar6,
+        bar7,
+        bar8,
+        bar9,
+        bar10,
+        bar11
+      ],
+
+      bar1 = shape {
+        left: 50px,
+        top: 39px,
+        width: 12px,
+        height: 18px,
+        fill: rgb(12.549%, 15.6863%, 10.1961%),
+        type: .rect,
+        corner-radius: 2px
+      }
+
+      bar2 = shape {
+        left: 72px,
+        top: 31px,
+        width: 12px,
+        height: 34px,
+        fill: rgb(12.549%, 15.6863%, 10.1961%),
+        type: .rect,
+        corner-radius: 2px
+      }
+
+      bar3 = shape {
+        left: 94px,
+        top: 35px,
+        width: 12px,
+        height: 26px,
+        fill: rgb(12.549%, 15.6863%, 10.1961%),
+        type: .rect,
+        corner-radius: 2px
+      }
+
+      bar4 = shape {
+        left: 116px,
+        top: 23px,
+        width: 12px,
+        height: 50px,
+        fill: rgb(12.549%, 15.6863%, 10.1961%),
+        type: .rect,
+        corner-radius: 2px
+      }
+
+      bar5 = shape {
+        left: 138px,
+        top: 28px,
+        width: 12px,
+        height: 40px,
+        fill: rgb(12.549%, 15.6863%, 10.1961%),
+        type: .rect,
+        corner-radius: 2px
+      }
+
+      bar6 = shape {
+        left: 160px,
+        top: 20px,
+        width: 12px,
+        height: 56px,
+        fill: rgb(12.549%, 15.6863%, 10.1961%),
+        type: .rect,
+        corner-radius: 2px
+      }
+
+      bar7 = shape {
+        left: 182px,
+        top: 33px,
+        width: 12px,
+        height: 30px,
+        fill: rgb(12.549%, 15.6863%, 10.1961%),
+        type: .rect,
+        corner-radius: 2px
+      }
+
+      bar8 = shape {
+        left: 204px,
+        top: 25px,
+        width: 12px,
+        height: 46px,
+        fill: rgb(12.549%, 15.6863%, 10.1961%),
+        type: .rect,
+        corner-radius: 2px
+      }
+
+      bar9 = shape {
+        left: 226px,
+        top: 37px,
+        width: 12px,
+        height: 22px,
+        fill: rgb(12.549%, 15.6863%, 10.1961%),
+        type: .rect,
+        corner-radius: 2px
+      }
+
+      bar10 = shape {
+        left: 248px,
+        top: 29px,
+        width: 12px,
+        height: 38px,
+        fill: rgb(12.549%, 15.6863%, 10.1961%),
+        type: .rect,
+        corner-radius: 2px
+      }
+
+      bar11 = shape {
+        left: 270px,
+        top: 40px,
+        width: 12px,
+        height: 16px,
+        fill: rgb(12.549%, 15.6863%, 10.1961%),
+        type: .rect,
+        corner-radius: 2px
+      }
+    }
+  }
+}

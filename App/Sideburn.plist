@@ -8,6 +8,8 @@
 	<string>Sideburn</string>
 	<key>CFBundleExecutable</key>
 	<string>Sideburn</string>
+	<key>CFBundleIconFile</key>
+	<string>Sideburn</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

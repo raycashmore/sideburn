@@ -1,0 +1,733 @@
+use "resources/fonts/DSEG7Classic-Bold.ttf"
+
+import "resources/assets/brushed.svg" as brushedTexture
+import "resources/assets/icon-hair.svg" as hairShape
+
+export Disc = frame {
+  doc: "The CD every icon shares. Resize the instance and the rings follow.",
+  left: 0px,
+  top: 0px,
+  width: 300px,
+  height: 300px,
+  children: [face, sheen, edge, groove, clear, hole],
+
+  face = shape {
+    left: 0%,
+    top: 0%,
+    width: 100%,
+    height: 100%,
+    fill: {
+      linear-gradient: {
+        angle: 160deg,
+        stops: [
+          stop(0%, rgb(96.8627%, 97.2549%, 98.0392%)),
+          stop(50%, rgb(76.4706%, 78.0392%, 80.3922%)),
+          stop(100%, rgb(60.3922%, 62.7451%, 65.8824%))
+        ]
+      }
+    },
+    type: .ellipse
+  }
+
+  sheen = shape {
+    left: 0%,
+    top: 0%,
+    width: 100%,
+    height: 100%,
+    fill: {
+      angular-gradient: {
+        at: point(50%, 50%),
+        angle: 20deg,
+        stops: [
+          stop(0%, rgb(100%, 100%, 100%, 90.1961%)),
+          stop(7%, rgb(74.902%, 91.3726%, 94.902%, 85.098%)),
+          stop(13%, rgb(79.6078%, 72.549%, 94.1176%, 80%)),
+          stop(19%, rgb(95.2941%, 74.902%, 81.5686%, 70.1961%)),
+          stop(26%, rgb(100%, 100%, 100%, 0%)),
+          stop(42%, rgb(37.2549%, 40%, 43.5294%, 33.3333%)),
+          stop(50%, rgb(100%, 100%, 100%, 90.1961%)),
+          stop(57%, rgb(96.8627%, 90.1961%, 65.8824%, 85.098%)),
+          stop(63%, rgb(71.3726%, 92.1569%, 76.8627%, 80%)),
+          stop(69%, rgb(66.2745%, 82.7451%, 96.0784%, 70.1961%)),
+          stop(76%, rgb(100%, 100%, 100%, 0%)),
+          stop(92%, rgb(37.2549%, 40%, 43.5294%, 33.3333%)),
+          stop(100%, rgb(100%, 100%, 100%, 90.1961%))
+        ]
+      }
+    },
+    type: .ellipse
+  }
+
+  edge = shape {
+    left: 0%,
+    top: 0%,
+    width: 100%,
+    height: 100%,
+    border: {color: rgb(100%, 100%, 100%, 70.1961%), width: 3px},
+    type: .ellipse
+  }
+
+  groove = shape {
+    left: 32%,
+    top: 32%,
+    width: 36%,
+    height: 36%,
+    border: {color: rgb(35.2941%, 38.0392%, 41.9608%, 50.1961%), width: 2px},
+    type: .ellipse
+  }
+
+  clear = shape {
+    left: 35%,
+    top: 35%,
+    width: 30%,
+    height: 30%,
+    fill: rgb(91.3726%, 92.9412%, 94.5098%, 85.098%),
+    border: {color: rgb(47.8431%, 50.9804%, 54.902%, 60%), width: 2px},
+    type: .ellipse
+  }
+
+  hole = shape {
+    left: 43%,
+    top: 43%,
+    width: 14%,
+    height: 14%,
+    fill: rgb(10.5882%, 11.3725%, 12.549%),
+    border: {color: rgb(41.9608%, 44.7059%, 48.2353%), width: 2px},
+    type: .ellipse
+  }
+}
+
+export IconHotSide = frame {
+  doc: "One side of the disc is burning.",
+  left: 0px,
+  top: 400px,
+  width: 512px,
+  height: 512px,
+  children: tile,
+
+  tile = frame {
+    left: 50px,
+    top: 50px,
+    width: 412px,
+    height: 412px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, rgb(29.0196%, 30.5882%, 33.3333%)),
+          stop(55%, rgb(14.5098%, 15.6863%, 17.6471%)),
+          stop(100%, rgb(7.451%, 8.2353%, 9.4118%))
+        ]
+      }
+    },
+    shadow: [
+      {
+        drop-shadow: {
+          color: rgb(0%, 0%, 0%, 35%),
+          offset: point(0px, 10px),
+          blur-radius: 18px
+        }
+      },
+      {
+        inner-shadow: {
+          color: rgb(100%, 100%, 100%, 45%),
+          offset: point(0px, 3px),
+          blur-radius: 3px
+        }
+      },
+      {
+        inner-shadow: {
+          color: rgb(0%, 0%, 0%, 35%),
+          offset: point(0px, -4px),
+          blur-radius: 6px
+        }
+      }
+    ],
+    corner-radius: 92px,
+    corner-smoothing: 0.6,
+    overflow: .clip,
+    children: [glow, disc, heat, spark, hub],
+
+    glow = shape {
+      left: 96px,
+      top: 66px,
+      width: 280px,
+      height: 280px,
+      fill: rgb(100%, 35.2941%, 12.1569%),
+      filter: {type: .gaussian-blur, radius: 30px},
+      type: .ellipse
+    }
+
+    disc = frame : Disc {
+      left: 46px,
+      top: 46px,
+      width: 320px,
+      height: 320px
+    }
+
+    heat = shape {
+      left: 46px,
+      top: 46px,
+      width: 320px,
+      height: 320px,
+      fill: {
+        linear-gradient: {
+          angle: 90deg,
+          stops: [
+            stop(0%, rgb(100%, 47.8431%, 10.1961%, 0%)),
+            stop(42%, rgb(100%, 78.8235%, 30.1961%, 0%)),
+            stop(62%, rgb(100%, 70.9804%, 18.0392%, 80%)),
+            stop(80%, rgb(100%, 35.2941%, 7.8431%, 94.902%)),
+            stop(93%, rgb(76.8627%, 11.7647%, 3.1373%)),
+            stop(100%, rgb(36.8627%, 5.098%, 2.3529%))
+          ]
+        }
+      },
+      type: .ellipse
+    }
+
+    spark = shape {
+      left: 158px,
+      top: 158px,
+      width: 96px,
+      height: 96px,
+      fill: rgb(91.3726%, 92.9412%, 94.5098%),
+      border: {color: rgb(47.8431%, 50.9804%, 54.902%), width: 3px},
+      type: .ellipse
+    }
+
+    hub = shape {
+      left: 183px,
+      top: 183px,
+      width: 46px,
+      height: 46px,
+      fill: rgb(10.5882%, 11.3725%, 12.549%),
+      border: {color: rgb(41.9608%, 44.7059%, 48.2353%), width: 2px},
+      type: .ellipse
+    }
+  }
+}
+
+export IconSideburns = frame {
+  doc: "The disc wears sideburns.",
+  left: 700px,
+  top: 400px,
+  width: 512px,
+  height: 512px,
+  children: tile,
+
+  tile = frame {
+    left: 50px,
+    top: 50px,
+    width: 412px,
+    height: 412px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, rgb(75.2941%, 79.2157%, 63.1373%)),
+          stop(50%, rgb(83.9216%, 87.451%, 72.1569%)),
+          stop(100%, rgb(89.4118%, 92.1569%, 78.8235%))
+        ]
+      }
+    },
+    shadow: [
+      {
+        drop-shadow: {
+          color: rgb(0%, 0%, 0%, 35%),
+          offset: point(0px, 10px),
+          blur-radius: 18px
+        }
+      },
+      {
+        inner-shadow: {
+          color: rgb(100%, 100%, 100%, 45%),
+          offset: point(0px, 3px),
+          blur-radius: 3px
+        }
+      },
+      {
+        inner-shadow: {
+          color: rgb(0%, 0%, 0%, 35%),
+          offset: point(0px, -4px),
+          blur-radius: 6px
+        }
+      }
+    ],
+    corner-radius: 92px,
+    corner-smoothing: 0.6,
+    overflow: .clip,
+    children: [earLeft, earRight, disc, hair],
+
+    disc = frame : Disc {
+      left: 70px,
+      top: 86px,
+      width: 272px,
+      height: 272px,
+
+      hole {
+        fill[0].color: rgb(13.7255%, 16.8627%, 10.1961%)
+      }
+    }
+
+    earLeft = shape {
+      left: 42px,
+      top: 190px,
+      width: 52px,
+      height: 72px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(85.4902%, 86.6667%, 88.6274%)),
+            stop(100%, rgb(60.3922%, 62.7451%, 65.8824%))
+          ]
+        }
+      },
+      border: {color: rgb(47.8431%, 50.9804%, 54.902%, 60%), width: 2px},
+      type: .rect,
+      corner-radius: 26px
+    }
+
+    earRight = shape {
+      left: 318px,
+      top: 190px,
+      width: 52px,
+      height: 72px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(85.4902%, 86.6667%, 88.6274%)),
+            stop(100%, rgb(60.3922%, 62.7451%, 65.8824%))
+          ]
+        }
+      },
+      border: {color: rgb(47.8431%, 50.9804%, 54.902%, 60%), width: 2px},
+      type: .rect,
+      corner-radius: 26px
+    }
+
+    hair = asset {
+      left: 0px,
+      top: 0px,
+      width: 412px,
+      height: 412px,
+      fill: rgb(12.549%, 15.6863%, 10.1961%),
+      contents: hairShape
+    }
+  }
+}
+
+export IconDeck = frame {
+  doc: "The deck in miniature: its LCD and the lit Record key.",
+  left: 1400px,
+  top: 400px,
+  width: 512px,
+  height: 512px,
+  children: tile,
+
+  tile = frame {
+    left: 50px,
+    top: 50px,
+    width: 412px,
+    height: 412px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, rgb(90.1961%, 90.1961%, 90.1961%)),
+          stop(50%, rgb(77.6471%, 77.6471%, 77.6471%)),
+          stop(100%, rgb(64.3137%, 64.3137%, 64.3137%))
+        ]
+      }
+    },
+    shadow: [
+      {
+        drop-shadow: {
+          color: rgb(0%, 0%, 0%, 35%),
+          offset: point(0px, 10px),
+          blur-radius: 18px
+        }
+      },
+      {
+        inner-shadow: {
+          color: rgb(100%, 100%, 100%, 45%),
+          offset: point(0px, 3px),
+          blur-radius: 3px
+        }
+      },
+      {
+        inner-shadow: {
+          color: rgb(0%, 0%, 0%, 35%),
+          offset: point(0px, -4px),
+          blur-radius: 6px
+        }
+      }
+    ],
+    corner-radius: 92px,
+    corner-smoothing: 0.6,
+    overflow: .clip,
+    children: [metal, lcd, key],
+
+    metal = frame {
+      left: 0px,
+      top: 0px,
+      width: 840px,
+      height: 540px,
+      fill: {image: {ref: brushedTexture}}
+    }
+
+    lcd = frame {
+      left: 36px,
+      top: 40px,
+      width: 340px,
+      height: 218px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(75.2941%, 79.2157%, 63.1373%)),
+            stop(50%, rgb(83.9216%, 87.451%, 72.1569%)),
+            stop(100%, rgb(89.4118%, 92.1569%, 78.8235%))
+          ]
+        }
+      },
+      border: {color: rgb(23.9216%, 27.0588%, 21.1765%), width: 7px},
+      shadow: [
+        {
+          inner-shadow: {
+            color: rgb(0%, 0%, 0%, 40%),
+            offset: point(0px, 8px),
+            blur-radius: 14px
+          }
+        },
+        {
+          drop-shadow: {
+            color: rgb(100%, 100%, 100%, 80%),
+            offset: point(0px, 3px),
+            blur-radius: 0px
+          }
+        }
+      ],
+      corner-radius: 34px,
+      children: [ghost, letters],
+
+      ghost = text {
+        left: 58px,
+        top: 34px,
+        fill: rgb(12.549%, 15.6863%, 10.1961%, 7.0588%),
+        contents: "88",
+        font-size: 150,
+        font-family: "DSEG7 Classic",
+        font-style: "Bold"
+      }
+
+      letters = text {
+        left: 58px,
+        top: 34px,
+        fill: rgb(12.549%, 15.6863%, 10.1961%),
+        contents: "5b",
+        font-size: 150,
+        font-family: "DSEG7 Classic",
+        font-style: "Bold"
+      }
+    }
+
+    key = frame {
+      left: 36px,
+      top: 280px,
+      width: 340px,
+      height: 92px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, .darkgray),
+            stop(100%, rgb(85.4902%, 85.4902%, 85.4902%))
+          ]
+        }
+      },
+      border: {color: rgb(33.3333%, 34.5098%, 36.0784%), width: 4px},
+      shadow: [
+        {
+          inner-shadow: {
+            color: rgb(0%, 0%, 0%, 45%),
+            offset: point(0px, 6px),
+            blur-radius: 10px
+          }
+        },
+        {
+          drop-shadow: {
+            color: rgb(100%, 100%, 100%, 80%),
+            offset: point(0px, 3px),
+            blur-radius: 0px
+          }
+        }
+      ],
+      corner-radius: [22px, 22px, 48px, 48px],
+      children: light,
+
+      light = shape {
+        left: 144px,
+        top: 20px,
+        width: 52px,
+        height: 52px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, rgb(100%, 41.5686%, 33.3333%)),
+              stop(100%, rgb(82.7451%, 8.6275%, 4.7059%))
+            ]
+          }
+        },
+        shadow: {
+          drop-shadow: {
+            color: rgb(100%, 16.4706%, 10.1961%),
+            offset: point(0px, 0px),
+            blur-radius: 22px
+          }
+        },
+        type: .ellipse
+      }
+    }
+  }
+}
+
+export IconFlame = frame {
+  doc: "A waveform in the shape of a flame.",
+  left: 2100px,
+  top: 400px,
+  width: 512px,
+  height: 512px,
+  children: tile,
+
+  tile = frame {
+    left: 50px,
+    top: 50px,
+    width: 412px,
+    height: 412px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, rgb(29.0196%, 30.5882%, 33.3333%)),
+          stop(55%, rgb(14.5098%, 15.6863%, 17.6471%)),
+          stop(100%, rgb(7.451%, 8.2353%, 9.4118%))
+        ]
+      }
+    },
+    shadow: [
+      {
+        drop-shadow: {
+          color: rgb(0%, 0%, 0%, 35%),
+          offset: point(0px, 10px),
+          blur-radius: 18px
+        }
+      },
+      {
+        inner-shadow: {
+          color: rgb(100%, 100%, 100%, 45%),
+          offset: point(0px, 3px),
+          blur-radius: 3px
+        }
+      },
+      {
+        inner-shadow: {
+          color: rgb(0%, 0%, 0%, 35%),
+          offset: point(0px, -4px),
+          blur-radius: 6px
+        }
+      }
+    ],
+    corner-radius: 92px,
+    corner-smoothing: 0.6,
+    overflow: .clip,
+    children: [flame, core],
+
+    flame = boolean {
+      left: 67px,
+      top: 76px,
+      width: 278px,
+      height: 264px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(100%, 76.0784%, 23.9216%)),
+            stop(45%, rgb(100%, 41.5686%, 10.9804%)),
+            stop(100%, rgb(84.7059%, 11.7647%, 4.7059%))
+          ]
+        }
+      },
+      shadow: {
+        drop-shadow: {
+          color: rgb(100%, 29.0196%, 7.8431%, 60%),
+          offset: point(0px, 0px),
+          blur-radius: 26px
+        }
+      },
+      operation: .union,
+      children: [bar1, bar2, bar3, bar4, bar5, bar6, bar7, bar8, bar9],
+
+      bar1 = shape {
+        left: 0px,
+        top: 146px,
+        width: 22px,
+        height: 62px,
+        fill: .white,
+        type: .rect,
+        corner-radius: 11px
+      }
+
+      bar2 = shape {
+        left: 32px,
+        top: 100px,
+        width: 22px,
+        height: 136px,
+        fill: .white,
+        type: .rect,
+        corner-radius: 11px
+      }
+
+      bar3 = shape {
+        left: 64px,
+        top: 128px,
+        width: 22px,
+        height: 124px,
+        fill: .white,
+        type: .rect,
+        corner-radius: 11px
+      }
+
+      bar4 = shape {
+        left: 96px,
+        top: 56px,
+        width: 22px,
+        height: 204px,
+        fill: .white,
+        type: .rect,
+        corner-radius: 11px
+      }
+
+      bar5 = shape {
+        left: 128px,
+        top: 0px,
+        width: 22px,
+        height: 264px,
+        fill: .white,
+        type: .rect,
+        corner-radius: 11px
+      }
+
+      bar6 = shape {
+        left: 160px,
+        top: 36px,
+        width: 22px,
+        height: 224px,
+        fill: .white,
+        type: .rect,
+        corner-radius: 11px
+      }
+
+      bar7 = shape {
+        left: 192px,
+        top: 102px,
+        width: 22px,
+        height: 150px,
+        fill: .white,
+        type: .rect,
+        corner-radius: 11px
+      }
+
+      bar8 = shape {
+        left: 224px,
+        top: 70px,
+        width: 22px,
+        height: 166px,
+        fill: .white,
+        type: .rect,
+        corner-radius: 11px
+      }
+
+      bar9 = shape {
+        left: 256px,
+        top: 138px,
+        width: 22px,
+        height: 70px,
+        fill: .white,
+        type: .rect,
+        corner-radius: 11px
+      }
+    }
+
+    core = boolean {
+      left: 131px,
+      top: 196px,
+      width: 150px,
+      height: 130px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(100%, 96.4706%, 78.0392%)),
+            stop(100%, rgb(100%, 76.4706%, 21.9608%))
+          ]
+        }
+      },
+      operation: .union,
+      children: [bar3, bar4, bar5, bar6, bar7],
+
+      bar3 = shape {
+        left: 0px,
+        top: 80px,
+        width: 22px,
+        height: 38px,
+        fill: .white,
+        type: .rect,
+        corner-radius: 11px
+      }
+
+      bar4 = shape {
+        left: 32px,
+        top: 40px,
+        width: 22px,
+        height: 86px,
+        fill: .white,
+        type: .rect,
+        corner-radius: 11px
+      }
+
+      bar5 = shape {
+        left: 64px,
+        top: 0px,
+        width: 22px,
+        height: 130px,
+        fill: .white,
+        type: .rect,
+        corner-radius: 11px
+      }
+
+      bar6 = shape {
+        left: 96px,
+        top: 26px,
+        width: 22px,
+        height: 100px,
+        fill: .white,
+        type: .rect,
+        corner-radius: 11px
+      }
+
+      bar7 = shape {
+        left: 128px,
+        top: 66px,
+        width: 22px,
+        height: 52px,
+        fill: .white,
+        type: .rect,
+        corner-radius: 11px
+      }
+    }
+  }
+}

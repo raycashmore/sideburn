@@ -6,6 +6,9 @@ every screen follows. `screens/TwoTrackWalkthrough.elyx` shows the same screens
 with two songs, as instances that override only what differs. The other screens are studies kept as history, including the
 ones that still say Mixtape.
 
+`screens/AppIcon.elyx` is the agreed app icon. After changing it, run `scripts/make-icon.sh`.
+The other `AppIcon…` screens are studies.
+
 ## The deck
 
 - The LCD leads every step. The display and keys keep their places; a panel opens
