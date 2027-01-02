@@ -1,0 +1,354 @@
+import "blocks/MetalIconParts.elyx" as parts
+
+Slot = frame {
+  doc: "E. Slot: the disc burns as it goes in.",
+  left: 0px,
+  top: 0px,
+  width: 600px,
+  height: 680px,
+  fill: rgb(94.902%, 94.902%, 95.6863%),
+  children: [large, at128, at64, at32, at16],
+
+  large = frame : parts.IconSlot {
+    left: 44px,
+    top: 0px
+  }
+
+  at128 = frame {
+    left: 94px,
+    top: 512px,
+    width: 128px,
+    height: 128px,
+    children: art,
+
+    art = frame : parts.IconSlot {
+      left: 0px,
+      top: 0px,
+      transform: [0.3107, 0, -15.534, 0, 0.3107, -15.534]
+    }
+  }
+
+  at64 = frame {
+    left: 262px,
+    top: 576px,
+    width: 64px,
+    height: 64px,
+    children: art,
+
+    art = frame : parts.IconSlot {
+      left: 0px,
+      top: 0px,
+      transform: [0.1553, 0, -7.767, 0, 0.1553, -7.767]
+    }
+  }
+
+  at32 = frame {
+    left: 366px,
+    top: 608px,
+    width: 32px,
+    height: 32px,
+    children: art,
+
+    art = frame : parts.IconSlot {
+      left: 0px,
+      top: 0px,
+      transform: [0.0777, 0, -3.883, 0, 0.0777, -3.883]
+    }
+  }
+
+  at16 = frame {
+    left: 438px,
+    top: 624px,
+    width: 16px,
+    height: 16px,
+    children: art,
+
+    art = frame : parts.IconSlot {
+      left: 0px,
+      top: 0px,
+      transform: [0.0388, 0, -1.942, 0, 0.0388, -1.942]
+    }
+  }
+}
+
+Well = frame {
+  doc: "F. Well: a burning disc set in brushed metal.",
+  left: 960px,
+  top: 0px,
+  width: 600px,
+  height: 680px,
+  fill: rgb(94.902%, 94.902%, 95.6863%),
+  children: [large, at128, at64, at32, at16],
+
+  large = frame : parts.IconWell {
+    left: 44px,
+    top: 0px
+  }
+
+  at128 = frame {
+    left: 94px,
+    top: 512px,
+    width: 128px,
+    height: 128px,
+    children: art,
+
+    art = frame : parts.IconWell {
+      left: 0px,
+      top: 0px,
+      transform: [0.3107, 0, -15.534, 0, 0.3107, -15.534]
+    }
+  }
+
+  at64 = frame {
+    left: 262px,
+    top: 576px,
+    width: 64px,
+    height: 64px,
+    children: art,
+
+    art = frame : parts.IconWell {
+      left: 0px,
+      top: 0px,
+      transform: [0.1553, 0, -7.767, 0, 0.1553, -7.767]
+    }
+  }
+
+  at32 = frame {
+    left: 366px,
+    top: 608px,
+    width: 32px,
+    height: 32px,
+    children: art,
+
+    art = frame : parts.IconWell {
+      left: 0px,
+      top: 0px,
+      transform: [0.0777, 0, -3.883, 0, 0.0777, -3.883]
+    }
+  }
+
+  at16 = frame {
+    left: 438px,
+    top: 624px,
+    width: 16px,
+    height: 16px,
+    children: art,
+
+    art = frame : parts.IconWell {
+      left: 0px,
+      top: 0px,
+      transform: [0.0388, 0, -1.942, 0, 0.0388, -1.942]
+    }
+  }
+}
+
+Player = frame {
+  doc: "G. Player: the LCD above the disc.",
+  left: 1920px,
+  top: 0px,
+  width: 600px,
+  height: 680px,
+  fill: rgb(94.902%, 94.902%, 95.6863%),
+  children: [large, at128, at64, at32, at16],
+
+  large = frame : parts.IconPlayer {
+    left: 44px,
+    top: 0px
+  }
+
+  at128 = frame {
+    left: 94px,
+    top: 512px,
+    width: 128px,
+    height: 128px,
+    children: art,
+
+    art = frame : parts.IconPlayer {
+      left: 0px,
+      top: 0px,
+      transform: [0.3107, 0, -15.534, 0, 0.3107, -15.534]
+    }
+  }
+
+  at64 = frame {
+    left: 262px,
+    top: 576px,
+    width: 64px,
+    height: 64px,
+    children: art,
+
+    art = frame : parts.IconPlayer {
+      left: 0px,
+      top: 0px,
+      transform: [0.1553, 0, -7.767, 0, 0.1553, -7.767]
+    }
+  }
+
+  at32 = frame {
+    left: 366px,
+    top: 608px,
+    width: 32px,
+    height: 32px,
+    children: art,
+
+    art = frame : parts.IconPlayer {
+      left: 0px,
+      top: 0px,
+      transform: [0.0777, 0, -3.883, 0, 0.0777, -3.883]
+    }
+  }
+
+  at16 = frame {
+    left: 438px,
+    top: 624px,
+    width: 16px,
+    height: 16px,
+    children: art,
+
+    art = frame : parts.IconPlayer {
+      left: 0px,
+      top: 0px,
+      transform: [0.0388, 0, -1.942, 0, 0.0388, -1.942]
+    }
+  }
+}
+
+DockLight = frame {
+  doc: "In the Dock, light.",
+  left: 0px,
+  top: 860px,
+  width: 600px,
+  height: 220px,
+  fill: {
+    linear-gradient: {
+      angle: 150deg,
+      stops: [
+        stop(0%, rgb(74.902%, 85.098%, 93.3333%)),
+        stop(100%, rgb(94.1176%, 85.098%, 78.4314%))
+      ]
+    }
+  },
+  children: dock,
+
+  dock = frame {
+    left: 129px,
+    top: 52px,
+    width: 342px,
+    height: 116px,
+    fill: rgb(100%, 100%, 100%, 50.1961%),
+    corner-radius: 32px,
+    children: [a, b, c],
+
+    a = frame {
+      left: 20px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : parts.IconSlot {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+
+    b = frame {
+      left: 126px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : parts.IconWell {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+
+    c = frame {
+      left: 232px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : parts.IconPlayer {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+  }
+}
+
+DockDark = frame {
+  doc: "In the Dock, dark.",
+  left: 960px,
+  top: 860px,
+  width: 600px,
+  height: 220px,
+  fill: {
+    linear-gradient: {
+      angle: 150deg,
+      stops: [
+        stop(0%, rgb(10.5882%, 15.2941%, 25.098%)),
+        stop(100%, rgb(26.2745%, 18.8235%, 29.0196%))
+      ]
+    }
+  },
+  children: dock,
+
+  dock = frame {
+    left: 129px,
+    top: 52px,
+    width: 342px,
+    height: 116px,
+    fill: rgb(0%, 0%, 0%, 30.1961%),
+    corner-radius: 32px,
+    children: [a, b, c],
+
+    a = frame {
+      left: 20px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : parts.IconSlot {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+
+    b = frame {
+      left: 126px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : parts.IconWell {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+
+    c = frame {
+      left: 232px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : parts.IconPlayer {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+  }
+}

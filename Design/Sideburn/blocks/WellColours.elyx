@@ -1,0 +1,204 @@
+import "blocks/MetalIconParts.elyx" as metalParts
+
+export WellTangerine = frame : metalParts.IconWell {
+  doc: "Tangerine: the original burn.",
+  left: 0px,
+  top: 0px,
+
+  tile {
+    glow {
+      fill[0].color: rgb(100%, 35.2941%, 7.8431%)
+    }
+
+    disc {
+      heat {
+        fill[0].linear-gradient.stops[0].color: rgb(100%, 78.8235%, 30.1961%, 0%),
+        fill[0].linear-gradient.stops[2].color: rgb(100%, 70.9804%, 18.0392%, 85.098%),
+        fill[0].linear-gradient.stops[3].color: rgb(100%, 35.2941%, 7.8431%, 94.902%),
+        fill[0].linear-gradient.stops[4].color: rgb(76.8627%, 11.7647%, 3.1373%),
+        fill[0].linear-gradient.stops[5].color: rgb(36.8627%, 5.098%, 2.3529%)
+      }
+    }
+  }
+}
+
+export WellStrawberry = frame : metalParts.IconWell {
+  doc: "Strawberry: hot pink to deep red.",
+  left: 700px,
+  top: 0px,
+
+  tile {
+    glow {
+      fill[0].color: rgb(94.1176%, 14.902%, 36.8627%)
+    }
+
+    disc {
+      heat {
+        fill[0].linear-gradient.stops[0].color: rgb(100%, 70.1961%, 76.8627%, 0%),
+        fill[0].linear-gradient.stops[1].color: rgb(100%, 70.1961%, 76.8627%, 0%),
+        fill[0].linear-gradient.stops[2].color: rgb(100%, 56.0784%, 67.0588%, 85.098%),
+        fill[0].linear-gradient.stops[3].color: rgb(94.1176%, 14.902%, 36.8627%, 94.902%),
+        fill[0].linear-gradient.stops[4].color: rgb(69.0196%, 3.9216%, 23.5294%),
+        fill[0].linear-gradient.stops[5].color: rgb(30.5882%, 1.5686%, 12.549%)
+      }
+    }
+  }
+}
+
+export WellGrape = frame : metalParts.IconWell {
+  doc: "Grape: violet.",
+  left: 1400px,
+  top: 0px,
+
+  tile {
+    glow {
+      fill[0].color: rgb(54.1176%, 20.7843%, 87.8431%)
+    }
+
+    disc {
+      heat {
+        fill[0].linear-gradient.stops[0].color: rgb(89.0196%, 72.1569%, 100%, 0%),
+        fill[0].linear-gradient.stops[1].color: rgb(89.0196%, 72.1569%, 100%, 0%),
+        fill[0].linear-gradient.stops[2].color: rgb(78.8235%, 54.5098%, 100%, 85.098%),
+        fill[0].linear-gradient.stops[3].color: rgb(54.1176%, 20.7843%, 87.8431%, 94.902%),
+        fill[0].linear-gradient.stops[4].color: rgb(33.3333%, 7.8431%, 65.098%),
+        fill[0].linear-gradient.stops[5].color: rgb(14.5098%, 2.7451%, 30.9804%)
+      }
+    }
+  }
+}
+
+export WellBlueberry = frame : metalParts.IconWell {
+  doc: "Blueberry: Aqua blue.",
+  left: 2100px,
+  top: 0px,
+
+  tile {
+    glow {
+      fill[0].color: rgb(12.1569%, 43.5294%, 92.1569%)
+    }
+
+    disc {
+      heat {
+        fill[0].linear-gradient.stops[0].color: rgb(66.2745%, 83.1373%, 100%, 0%),
+        fill[0].linear-gradient.stops[1].color: rgb(66.2745%, 83.1373%, 100%, 0%),
+        fill[0].linear-gradient.stops[2].color: rgb(43.5294%, 70.5882%, 100%, 85.098%),
+        fill[0].linear-gradient.stops[3].color: rgb(12.1569%, 43.5294%, 92.1569%, 94.902%),
+        fill[0].linear-gradient.stops[4].color: rgb(5.4902%, 24.7059%, 65.8824%),
+        fill[0].linear-gradient.stops[5].color: rgb(2.3529%, 10.5882%, 32.1569%)
+      }
+    }
+  }
+}
+
+export WellBondi = frame : metalParts.IconWell {
+  doc: "Bondi: the first iMac's blue-green.",
+  left: 2800px,
+  top: 0px,
+
+  tile {
+    glow {
+      fill[0].color: rgb(4.7059%, 64.7059%, 68.2353%)
+    }
+
+    disc {
+      heat {
+        fill[0].linear-gradient.stops[0].color: rgb(65.098%, 94.902%, 92.549%, 0%),
+        fill[0].linear-gradient.stops[1].color: rgb(65.098%, 94.902%, 92.549%, 0%),
+        fill[0].linear-gradient.stops[2].color: rgb(37.2549%, 87.8431%, 84.7059%, 85.098%),
+        fill[0].linear-gradient.stops[3].color: rgb(4.7059%, 64.7059%, 68.2353%, 94.902%),
+        fill[0].linear-gradient.stops[4].color: rgb(2.3529%, 41.9608%, 48.6275%),
+        fill[0].linear-gradient.stops[5].color: rgb(1.1765%, 19.6078%, 23.9216%)
+      }
+    }
+  }
+}
+
+export WellLime = frame : metalParts.IconWell {
+  doc: "Lime: close to the app's LCD.",
+  left: 3500px,
+  top: 0px,
+
+  tile {
+    glow {
+      fill[0].color: rgb(49.0196%, 72.1569%, 10.1961%)
+    }
+
+    disc {
+      heat {
+        fill[0].linear-gradient.stops[0].color: rgb(90.1961%, 96.0784%, 60.3922%, 0%),
+        fill[0].linear-gradient.stops[1].color: rgb(90.1961%, 96.0784%, 60.3922%, 0%),
+        fill[0].linear-gradient.stops[2].color: rgb(80.3922%, 92.1569%, 30.5882%, 85.098%),
+        fill[0].linear-gradient.stops[3].color: rgb(49.0196%, 72.1569%, 10.1961%, 94.902%),
+        fill[0].linear-gradient.stops[4].color: rgb(27.8431%, 47.8431%, 4.7059%),
+        fill[0].linear-gradient.stops[5].color: rgb(11.7647%, 22.7451%, 1.9608%)
+      }
+    }
+  }
+}
+
+export WellSpectrum = frame : metalParts.IconWell {
+  doc: "Spectrum: the burn runs through the whole rainbow.",
+  left: 4200px,
+  top: 0px,
+
+  tile {
+    disc {
+      heat {
+        fill[0].linear-gradient.stops[7].position: 100%,
+        fill[0].linear-gradient.stops[6].position: 90%,
+        fill[0].linear-gradient.stops[5].position: 79%,
+        fill[0].linear-gradient.stops[4].position: 68%,
+        fill[0].linear-gradient.stops[3].position: 56%,
+        fill[0].linear-gradient.stops[2].position: 44%,
+        fill[0].linear-gradient.stops[1].position: 30%,
+        fill[0].linear-gradient.stops[7].color: rgb(16.8627%, 18.4314%, 65.8824%),
+        fill[0].linear-gradient.stops[6].color: rgb(60.3922%, 16.8627%, 83.9216%),
+        fill[0].linear-gradient.stops[5].color: rgb(94.1176%, 18.8235%, 29.0196%, 94.902%),
+        fill[0].linear-gradient.stops[4].color: rgb(100%, 54.1176%, 12.1569%, 94.902%),
+        fill[0].linear-gradient.stops[3].color: rgb(100%, 85.098%, 23.1373%, 90.1961%),
+        fill[0].linear-gradient.stops[2].color: rgb(20.7843%, 76.8627%, 43.5294%, 80%),
+        fill[0].linear-gradient.stops[1].color: rgb(24.7059%, 76.8627%, 41.5686%, 0%),
+        fill[0].linear-gradient.stops[0].color: rgb(100%, 87.8431%, 30.1961%, 0%)
+      }
+    }
+
+    glow {
+      fill[0].color: rgb(94.1176%, 18.8235%, 29.0196%)
+    }
+  }
+}
+
+export WellGold = frame : metalParts.IconWell {
+  doc: "Gold: a gold CD-R with the original burn.",
+  left: 4900px,
+  top: 0px,
+
+  tile {
+    glow {
+      fill[0].color: rgb(100%, 35.2941%, 7.8431%)
+    }
+
+    disc {
+      heat {
+        fill[0].linear-gradient.stops[0].color: rgb(100%, 78.8235%, 30.1961%, 0%),
+        fill[0].linear-gradient.stops[2].color: rgb(100%, 70.9804%, 18.0392%, 85.098%),
+        fill[0].linear-gradient.stops[3].color: rgb(100%, 35.2941%, 7.8431%, 94.902%),
+        fill[0].linear-gradient.stops[4].color: rgb(76.8627%, 11.7647%, 3.1373%),
+        fill[0].linear-gradient.stops[5].color: rgb(36.8627%, 5.098%, 2.3529%)
+      }
+
+      disc {
+        face {
+          fill[0].linear-gradient.stops[0].color: rgb(100%, 94.1176%, 72.1569%),
+          fill[0].linear-gradient.stops[1].color: rgb(88.6274%, 71.3726%, 29.0196%),
+          fill[0].linear-gradient.stops[2].color: rgb(65.8824%, 47.8431%, 11.7647%)
+        }
+
+        sheen {
+          opacity: 0.55
+        }
+      }
+    }
+  }
+}

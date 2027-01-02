@@ -1,0 +1,827 @@
+import "blocks/WellColours.elyx" as colours
+
+Tangerine = frame {
+  doc: "1. Tangerine: the original burn.",
+  left: 0px,
+  top: 0px,
+  width: 400px,
+  height: 440px,
+  fill: rgb(94.902%, 94.902%, 95.6863%),
+  children: [large, at64, at32, at16],
+
+  large = frame {
+    left: 60px,
+    top: 32px,
+    width: 280px,
+    height: 280px,
+    children: art,
+
+    art = frame : colours.WellTangerine {
+      left: 0px,
+      top: 0px,
+      transform: [0.6796, 0, -33.981, 0, 0.6796, -33.981]
+    }
+  }
+
+  at64 = frame {
+    left: 112px,
+    top: 346px,
+    width: 64px,
+    height: 64px,
+    children: art,
+
+    art = frame : colours.WellTangerine {
+      left: 0px,
+      top: 0px,
+      transform: [0.1553, 0, -7.767, 0, 0.1553, -7.767]
+    }
+  }
+
+  at32 = frame {
+    left: 208px,
+    top: 378px,
+    width: 32px,
+    height: 32px,
+    children: art,
+
+    art = frame : colours.WellTangerine {
+      left: 0px,
+      top: 0px,
+      transform: [0.0777, 0, -3.883, 0, 0.0777, -3.883]
+    }
+  }
+
+  at16 = frame {
+    left: 272px,
+    top: 394px,
+    width: 16px,
+    height: 16px,
+    children: art,
+
+    art = frame : colours.WellTangerine {
+      left: 0px,
+      top: 0px,
+      transform: [0.0388, 0, -1.942, 0, 0.0388, -1.942]
+    }
+  }
+}
+
+Strawberry = frame {
+  doc: "2. Strawberry: hot pink to deep red.",
+  left: 720px,
+  top: 0px,
+  width: 400px,
+  height: 440px,
+  fill: rgb(94.902%, 94.902%, 95.6863%),
+  children: [large, at64, at32, at16],
+
+  large = frame {
+    left: 60px,
+    top: 32px,
+    width: 280px,
+    height: 280px,
+    children: art,
+
+    art = frame : colours.WellStrawberry {
+      left: 0px,
+      top: 0px,
+      transform: [0.6796, 0, -33.981, 0, 0.6796, -33.981]
+    }
+  }
+
+  at64 = frame {
+    left: 112px,
+    top: 346px,
+    width: 64px,
+    height: 64px,
+    children: art,
+
+    art = frame : colours.WellStrawberry {
+      left: 0px,
+      top: 0px,
+      transform: [0.1553, 0, -7.767, 0, 0.1553, -7.767]
+    }
+  }
+
+  at32 = frame {
+    left: 208px,
+    top: 378px,
+    width: 32px,
+    height: 32px,
+    children: art,
+
+    art = frame : colours.WellStrawberry {
+      left: 0px,
+      top: 0px,
+      transform: [0.0777, 0, -3.883, 0, 0.0777, -3.883]
+    }
+  }
+
+  at16 = frame {
+    left: 272px,
+    top: 394px,
+    width: 16px,
+    height: 16px,
+    children: art,
+
+    art = frame : colours.WellStrawberry {
+      left: 0px,
+      top: 0px,
+      transform: [0.0388, 0, -1.942, 0, 0.0388, -1.942]
+    }
+  }
+}
+
+Grape = frame {
+  doc: "3. Grape: violet.",
+  left: 1440px,
+  top: 0px,
+  width: 400px,
+  height: 440px,
+  fill: rgb(94.902%, 94.902%, 95.6863%),
+  children: [large, at64, at32, at16],
+
+  large = frame {
+    left: 60px,
+    top: 32px,
+    width: 280px,
+    height: 280px,
+    children: art,
+
+    art = frame : colours.WellGrape {
+      left: 0px,
+      top: 0px,
+      transform: [0.6796, 0, -33.981, 0, 0.6796, -33.981]
+    }
+  }
+
+  at64 = frame {
+    left: 112px,
+    top: 346px,
+    width: 64px,
+    height: 64px,
+    children: art,
+
+    art = frame : colours.WellGrape {
+      left: 0px,
+      top: 0px,
+      transform: [0.1553, 0, -7.767, 0, 0.1553, -7.767]
+    }
+  }
+
+  at32 = frame {
+    left: 208px,
+    top: 378px,
+    width: 32px,
+    height: 32px,
+    children: art,
+
+    art = frame : colours.WellGrape {
+      left: 0px,
+      top: 0px,
+      transform: [0.0777, 0, -3.883, 0, 0.0777, -3.883]
+    }
+  }
+
+  at16 = frame {
+    left: 272px,
+    top: 394px,
+    width: 16px,
+    height: 16px,
+    children: art,
+
+    art = frame : colours.WellGrape {
+      left: 0px,
+      top: 0px,
+      transform: [0.0388, 0, -1.942, 0, 0.0388, -1.942]
+    }
+  }
+}
+
+Blueberry = frame {
+  doc: "4. Blueberry: Aqua blue.",
+  left: 2160px,
+  top: 0px,
+  width: 400px,
+  height: 440px,
+  fill: rgb(94.902%, 94.902%, 95.6863%),
+  children: [large, at64, at32, at16],
+
+  large = frame {
+    left: 60px,
+    top: 32px,
+    width: 280px,
+    height: 280px,
+    children: art,
+
+    art = frame : colours.WellBlueberry {
+      left: 0px,
+      top: 0px,
+      transform: [0.6796, 0, -33.981, 0, 0.6796, -33.981]
+    }
+  }
+
+  at64 = frame {
+    left: 112px,
+    top: 346px,
+    width: 64px,
+    height: 64px,
+    children: art,
+
+    art = frame : colours.WellBlueberry {
+      left: 0px,
+      top: 0px,
+      transform: [0.1553, 0, -7.767, 0, 0.1553, -7.767]
+    }
+  }
+
+  at32 = frame {
+    left: 208px,
+    top: 378px,
+    width: 32px,
+    height: 32px,
+    children: art,
+
+    art = frame : colours.WellBlueberry {
+      left: 0px,
+      top: 0px,
+      transform: [0.0777, 0, -3.883, 0, 0.0777, -3.883]
+    }
+  }
+
+  at16 = frame {
+    left: 272px,
+    top: 394px,
+    width: 16px,
+    height: 16px,
+    children: art,
+
+    art = frame : colours.WellBlueberry {
+      left: 0px,
+      top: 0px,
+      transform: [0.0388, 0, -1.942, 0, 0.0388, -1.942]
+    }
+  }
+}
+
+Bondi = frame {
+  doc: "5. Bondi: the first iMac's blue-green.",
+  left: 0px,
+  top: 560px,
+  width: 400px,
+  height: 440px,
+  fill: rgb(94.902%, 94.902%, 95.6863%),
+  children: [large, at64, at32, at16],
+
+  large = frame {
+    left: 60px,
+    top: 32px,
+    width: 280px,
+    height: 280px,
+    children: art,
+
+    art = frame : colours.WellBondi {
+      left: 0px,
+      top: 0px,
+      transform: [0.6796, 0, -33.981, 0, 0.6796, -33.981]
+    }
+  }
+
+  at64 = frame {
+    left: 112px,
+    top: 346px,
+    width: 64px,
+    height: 64px,
+    children: art,
+
+    art = frame : colours.WellBondi {
+      left: 0px,
+      top: 0px,
+      transform: [0.1553, 0, -7.767, 0, 0.1553, -7.767]
+    }
+  }
+
+  at32 = frame {
+    left: 208px,
+    top: 378px,
+    width: 32px,
+    height: 32px,
+    children: art,
+
+    art = frame : colours.WellBondi {
+      left: 0px,
+      top: 0px,
+      transform: [0.0777, 0, -3.883, 0, 0.0777, -3.883]
+    }
+  }
+
+  at16 = frame {
+    left: 272px,
+    top: 394px,
+    width: 16px,
+    height: 16px,
+    children: art,
+
+    art = frame : colours.WellBondi {
+      left: 0px,
+      top: 0px,
+      transform: [0.0388, 0, -1.942, 0, 0.0388, -1.942]
+    }
+  }
+}
+
+Lime = frame {
+  doc: "6. Lime: close to the app's LCD.",
+  left: 720px,
+  top: 560px,
+  width: 400px,
+  height: 440px,
+  fill: rgb(94.902%, 94.902%, 95.6863%),
+  children: [large, at64, at32, at16],
+
+  large = frame {
+    left: 60px,
+    top: 32px,
+    width: 280px,
+    height: 280px,
+    children: art,
+
+    art = frame : colours.WellLime {
+      left: 0px,
+      top: 0px,
+      transform: [0.6796, 0, -33.981, 0, 0.6796, -33.981]
+    }
+  }
+
+  at64 = frame {
+    left: 112px,
+    top: 346px,
+    width: 64px,
+    height: 64px,
+    children: art,
+
+    art = frame : colours.WellLime {
+      left: 0px,
+      top: 0px,
+      transform: [0.1553, 0, -7.767, 0, 0.1553, -7.767]
+    }
+  }
+
+  at32 = frame {
+    left: 208px,
+    top: 378px,
+    width: 32px,
+    height: 32px,
+    children: art,
+
+    art = frame : colours.WellLime {
+      left: 0px,
+      top: 0px,
+      transform: [0.0777, 0, -3.883, 0, 0.0777, -3.883]
+    }
+  }
+
+  at16 = frame {
+    left: 272px,
+    top: 394px,
+    width: 16px,
+    height: 16px,
+    children: art,
+
+    art = frame : colours.WellLime {
+      left: 0px,
+      top: 0px,
+      transform: [0.0388, 0, -1.942, 0, 0.0388, -1.942]
+    }
+  }
+}
+
+Spectrum = frame {
+  doc: "7. Spectrum: the burn runs through the whole rainbow.",
+  left: 1440px,
+  top: 560px,
+  width: 400px,
+  height: 440px,
+  fill: rgb(94.902%, 94.902%, 95.6863%),
+  children: [large, at64, at32, at16],
+
+  large = frame {
+    left: 60px,
+    top: 32px,
+    width: 280px,
+    height: 280px,
+    children: art,
+
+    art = frame : colours.WellSpectrum {
+      left: 0px,
+      top: 0px,
+      transform: [0.6796, 0, -33.981, 0, 0.6796, -33.981]
+    }
+  }
+
+  at64 = frame {
+    left: 112px,
+    top: 346px,
+    width: 64px,
+    height: 64px,
+    children: art,
+
+    art = frame : colours.WellSpectrum {
+      left: 0px,
+      top: 0px,
+      transform: [0.1553, 0, -7.767, 0, 0.1553, -7.767]
+    }
+  }
+
+  at32 = frame {
+    left: 208px,
+    top: 378px,
+    width: 32px,
+    height: 32px,
+    children: art,
+
+    art = frame : colours.WellSpectrum {
+      left: 0px,
+      top: 0px,
+      transform: [0.0777, 0, -3.883, 0, 0.0777, -3.883]
+    }
+  }
+
+  at16 = frame {
+    left: 272px,
+    top: 394px,
+    width: 16px,
+    height: 16px,
+    children: art,
+
+    art = frame : colours.WellSpectrum {
+      left: 0px,
+      top: 0px,
+      transform: [0.0388, 0, -1.942, 0, 0.0388, -1.942]
+    }
+  }
+}
+
+Gold = frame {
+  doc: "8. Gold: a gold CD-R with the original burn.",
+  left: 2160px,
+  top: 560px,
+  width: 400px,
+  height: 440px,
+  fill: rgb(94.902%, 94.902%, 95.6863%),
+  children: [large, at64, at32, at16],
+
+  large = frame {
+    left: 60px,
+    top: 32px,
+    width: 280px,
+    height: 280px,
+    children: art,
+
+    art = frame : colours.WellGold {
+      left: 0px,
+      top: 0px,
+      transform: [0.6796, 0, -33.981, 0, 0.6796, -33.981]
+    }
+  }
+
+  at64 = frame {
+    left: 112px,
+    top: 346px,
+    width: 64px,
+    height: 64px,
+    children: art,
+
+    art = frame : colours.WellGold {
+      left: 0px,
+      top: 0px,
+      transform: [0.1553, 0, -7.767, 0, 0.1553, -7.767]
+    }
+  }
+
+  at32 = frame {
+    left: 208px,
+    top: 378px,
+    width: 32px,
+    height: 32px,
+    children: art,
+
+    art = frame : colours.WellGold {
+      left: 0px,
+      top: 0px,
+      transform: [0.0777, 0, -3.883, 0, 0.0777, -3.883]
+    }
+  }
+
+  at16 = frame {
+    left: 272px,
+    top: 394px,
+    width: 16px,
+    height: 16px,
+    children: art,
+
+    art = frame : colours.WellGold {
+      left: 0px,
+      top: 0px,
+      transform: [0.0388, 0, -1.942, 0, 0.0388, -1.942]
+    }
+  }
+}
+
+DockLight = frame {
+  doc: "In the Dock, light.",
+  left: 0px,
+  top: 1120px,
+  width: 1120px,
+  height: 220px,
+  fill: {
+    linear-gradient: {
+      angle: 150deg,
+      stops: [
+        stop(0%, rgb(74.902%, 85.098%, 93.3333%)),
+        stop(100%, rgb(94.1176%, 85.098%, 78.4314%))
+      ]
+    }
+  },
+  children: dock,
+
+  dock = frame {
+    left: 124px,
+    top: 52px,
+    width: 872px,
+    height: 116px,
+    fill: rgb(100%, 100%, 100%, 50.1961%),
+    corner-radius: 32px,
+    children: [
+      iTangerine,
+      iStrawberry,
+      iGrape,
+      iBlueberry,
+      iBondi,
+      iLime,
+      iSpectrum,
+      iGold
+    ],
+
+    iTangerine = frame {
+      left: 20px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : colours.WellTangerine {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+
+    iStrawberry = frame {
+      left: 126px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : colours.WellStrawberry {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+
+    iGrape = frame {
+      left: 232px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : colours.WellGrape {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+
+    iBlueberry = frame {
+      left: 338px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : colours.WellBlueberry {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+
+    iBondi = frame {
+      left: 444px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : colours.WellBondi {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+
+    iLime = frame {
+      left: 550px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : colours.WellLime {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+
+    iSpectrum = frame {
+      left: 656px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : colours.WellSpectrum {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+
+    iGold = frame {
+      left: 762px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : colours.WellGold {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+  }
+}
+
+DockDark = frame {
+  doc: "In the Dock, dark.",
+  left: 1440px,
+  top: 1120px,
+  width: 1120px,
+  height: 220px,
+  fill: {
+    linear-gradient: {
+      angle: 150deg,
+      stops: [
+        stop(0%, rgb(10.5882%, 15.2941%, 25.098%)),
+        stop(100%, rgb(26.2745%, 18.8235%, 29.0196%))
+      ]
+    }
+  },
+  children: dock,
+
+  dock = frame {
+    left: 124px,
+    top: 52px,
+    width: 872px,
+    height: 116px,
+    fill: rgb(0%, 0%, 0%, 30.1961%),
+    corner-radius: 32px,
+    children: [
+      iTangerine,
+      iStrawberry,
+      iGrape,
+      iBlueberry,
+      iBondi,
+      iLime,
+      iSpectrum,
+      iGold
+    ],
+
+    iTangerine = frame {
+      left: 20px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : colours.WellTangerine {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+
+    iStrawberry = frame {
+      left: 126px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : colours.WellStrawberry {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+
+    iGrape = frame {
+      left: 232px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : colours.WellGrape {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+
+    iBlueberry = frame {
+      left: 338px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : colours.WellBlueberry {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+
+    iBondi = frame {
+      left: 444px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : colours.WellBondi {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+
+    iLime = frame {
+      left: 550px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : colours.WellLime {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+
+    iSpectrum = frame {
+      left: 656px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : colours.WellSpectrum {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+
+    iGold = frame {
+      left: 762px,
+      top: 13px,
+      width: 90px,
+      height: 90px,
+      children: art,
+
+      art = frame : colours.WellGold {
+        left: 0px,
+        top: 0px,
+        transform: [0.2184, 0, -10.922, 0, 0.2184, -10.922]
+      }
+    }
+  }
+}
